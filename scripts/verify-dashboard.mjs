@@ -89,7 +89,7 @@ function validateLinks(definitions) {
 export async function main(argv = process.argv.slice(2)) {
   const { DASHBOARDS } = await import('./dashboard-model.mjs');
   const { values } = parseArgs({ args: argv, options: {
-    from: { type: 'string' }, to: { type: 'string' }, 'output-dir': { type: 'string' }, 'session-dir': { type: 'string' },
+    from: { type: 'string' }, to: { type: 'string' }, 'output-dir': { type: 'string' }, 'session-dir': { type: 'string' }, port: { type: 'string', default: '3001' },
   } });
   assert.equal(values.from !== undefined, values.to !== undefined, 'Informe --from e --to juntos, em formato ISO 8601');
   assert.ok(!values['session-dir'] || values.from === undefined, 'Use --session-dir ou --from/--to.');
@@ -117,7 +117,8 @@ export async function main(argv = process.argv.slice(2)) {
   };
   const browser = await chromium.launch({ headless: true });
   try {
-    const context = await browser.newContext({ viewport: { width: 1366, height: 1000 }, baseURL: 'http://localhost:3001' });
+    assert.match(values.port, /^\d{1,5}$/);
+    const context = await browser.newContext({ viewport: { width: 1366, height: 1000 }, locale: 'pt-BR', timezoneId: 'America/Sao_Paulo', baseURL: 'http://127.0.0.1:' + values.port });
     const login = await context.request.post('/login', { data: { user: 'admin', password: env.GRAFANA_PASSWORD } });
     assert.equal(login.status(), 200, 'Login do Grafana deve funcionar');
     const preferences = await context.request.get('/api/user/preferences');
@@ -148,7 +149,11 @@ export async function main(argv = process.argv.slice(2)) {
       if (type === 'loki') {
         const params = new URLSearchParams({ query: expr, start: String(BigInt(Math.trunc(begin)) * 1000000n),
           end: String(BigInt(Math.trunc(end)) * 1000000n), limit: String(target.maxLines ?? 200), step: '15' });
-        const response = await context.request.get(`/api/datasources/proxy/uid/loki/loki/api/v1/query_range?${params}`);
+        const instant = target.queryType === 'instant';
+        if (instant) params.set('time', String(BigInt(Math.trunc(end)) * 1000000n));
+        const endpoint = instant ? 'query' : 'query_range';
+        const response = await context.request.get(`/api/datasources/proxy/uid/loki/loki/api/v1/${endpoint}?${params}`);
+        assert.ok(response.ok(), panel.title + ': ' + (response.ok() ? '' : await response.text()));
         const body = await response.json();
         assert.ok(response.ok() && body.status === 'success', `${panel.title}: ${body.error ?? response.status()}`);
         return { kind: 'logs', expression: expr, ...body.data };
@@ -175,7 +180,7 @@ export async function main(argv = process.argv.slice(2)) {
         assert.ok(block.panelIds.length > 0, `Bloco sem painéis: ${block.id}`);
         for (const id of block.panelIds) assert.ok(served.some(p => p.id === id), `Bloco ${block.id}: painel ${id} ausente`);
       }
-      assert.equal(contract.blocks.length, key === 'executive' ? 8 : 9);
+      assert.equal(contract.blocks.length, 8);
       const summary = { uid: contract.uid, title: definition.title, blocks: contract.blocks.length, panels: served.length,
         analytical_queries: 0, metric_queries: 0, log_queries: 0, details: [] };
       result.dashboards[key] = summary;
@@ -192,7 +197,7 @@ export async function main(argv = process.argv.slice(2)) {
             if (checked.kind === 'metrics') summary.metric_queries++;
             if (checked.kind === 'logs') {
               summary.log_queries++;
-              if (!sampleLog && checked.resultType === 'streams' && checked.result[0]?.values[0]) sampleLog = JSON.parse(checked.result[0].values[0][1]);
+              if (panel.id === 420 && !sampleLog && checked.resultType === 'streams' && checked.result[0]?.values[0]) sampleLog = JSON.parse(checked.result[0].values[0][1]);
             }
           } catch (error) { result.expression_errors.push({ dashboard: contract.uid, panel: panel.id, message: error.message }); }
         }
@@ -215,18 +220,19 @@ export async function main(argv = process.argv.slice(2)) {
     const filterCases = [{ name: 'servico', value: 'api' }, { name: 'evento', value: 'authentication' },
       { name: 'correlacao', value: 'cypark-sem-correlacao-"\\-verificacao' }, { name: 'instancia', value: 'cypark-sem-instancia' }];
     for (const testCase of filterCases) {
-      const affected = technicalPanels.flatMap(panel => (panel.targets ?? []).filter(t => t.expr?.includes(testCase.name)).map(target => ({ panel, target })));
+      const definition = testCase.name === 'servico' ? snapshots.get('infrastructure') : technical;
+      const affected = flattenPanels(definition.panels).flatMap(panel => (panel.targets ?? []).filter(t => t.expr?.includes(testCase.name)).map(target => ({ panel, target })));
       assert.ok(affected.length, `Filtro sem consultas associadas: ${testCase.name}`);
       let checked = 0;
       for (const { panel, target } of affected) {
-        const data = await executeTarget(technical, panel, target, from, to, { [testCase.name]: testCase.value });
+        const data = await executeTarget(definition, panel, target, from, to, { [testCase.name]: testCase.value });
         if (testCase.name === 'servico') {
           for (const series of data.result ?? []) {
             const service = series.metric?.container_label_com_docker_compose_service;
             if (service !== undefined) assert.equal(service, 'api', 'Filtro de infraestrutura deve isolar o serviço');
           }
         }
-        if (testCase.name === 'evento' && data.resultType === 'streams') {
+        if (testCase.name === 'evento' && panel.id === 420 && data.resultType === 'streams') {
           for (const stream of data.result) for (const [, line] of stream.values) assert.equal(JSON.parse(line).event, 'authentication');
         }
         if (['correlacao', 'instancia'].includes(testCase.name) && data.resultType === 'streams') {
@@ -295,7 +301,7 @@ export async function main(argv = process.argv.slice(2)) {
       const panel = options.panelId === undefined ? definition.panels.find(p => p.type !== 'row' && p.title) : flattenPanels(definition.panels).find(p => p.id === options.panelId);
       if (panel?.title) await page.getByText(panel.title, { exact: true }).first().waitFor({ state: 'visible' });
       if (!options.kiosk) {
-        const closeMenu = page.getByRole('button', { name: 'Close menu', exact: true });
+        const closeMenu = page.getByRole('button', { name: /^(Close menu|Fechar menu)$/i });
         if (await closeMenu.isVisible()) await closeMenu.click();
       }
       await page.waitForTimeout(1200);
@@ -318,6 +324,13 @@ export async function main(argv = process.argv.slice(2)) {
         }
       }
     }
+    // Include every primary block in a single presentation screenshot.
+    for (const [key, contract] of entries) {
+      const rows = contract.rows.reduce((total, [height]) => total + height, 2);
+      await page.setViewportSize({ width: 1920, height: 160 + 40 * rows });
+      await show(snapshots.get(key), from, to, { kiosk: true });
+      await capture(`${key}-overview.png`);
+    }
     await page.setViewportSize({ width: 1366, height: 1000 });
     for (const [key] of entries) {
       const definition = snapshots.get(key);
@@ -331,7 +344,8 @@ export async function main(argv = process.argv.slice(2)) {
 
     // Exercise actual visible navigation in both normal and kiosk mode.
     for (const kiosk of [false, true]) {
-      for (const [sourceKey, targetKey] of [['executive', 'technical'], ['technical', 'executive']]) {
+      for (const [i, [sourceKey]] of entries.entries()) {
+        const targetKey = entries[(i + 1) % entries.length][0];
         const source = snapshots.get(sourceKey);
         const target = snapshots.get(targetKey);
         const variables = { servico: 'api', evento: 'authentication', correlacao: 'cypark-sem-correlacao', instancia: '.*' };
@@ -368,7 +382,7 @@ export async function main(argv = process.argv.slice(2)) {
     }
     await Promise.all(browserQueries);
     assert.deepEqual(result.expression_errors, [], 'As consultas executadas pelo navegador devem ser válidas');
-    assert.deepEqual(result.javascript_errors, [], 'As duas visões devem abrir sem erros JavaScript');
+    assert.deepEqual(result.javascript_errors, [], 'As cinco visões devem abrir sem erros JavaScript');
     result.analytical_queries = Object.values(result.dashboards).reduce((sum, d) => sum + d.analytical_queries, 0);
     result.metric_queries = Object.values(result.dashboards).reduce((sum, d) => sum + d.metric_queries, 0);
     result.log_queries = Object.values(result.dashboards).reduce((sum, d) => sum + d.log_queries, 0);
@@ -377,7 +391,7 @@ export async function main(argv = process.argv.slice(2)) {
     assert.equal(result.indicators, 18);
     assert.equal(result.sprint3_indicators, 12);
     result.result = 'passed';
-    console.log(`CyPark validado: duas visões, filtros, navegação, períodos e capturas em ${output}.`);
+    console.log(`CyPark validado: cinco visões, filtros, navegação, períodos e capturas em ${output}.`);
   } catch (error) {
     result.result = 'failed';
     result.error = error.message;

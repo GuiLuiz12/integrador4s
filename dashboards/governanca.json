@@ -1,0 +1,3070 @@
+{
+  "uid": "cypark-governanca",
+  "title": "CyPark · Governança e privacidade",
+  "tags": [
+    "cypark",
+    "saude",
+    "sprint-3"
+  ],
+  "schemaVersion": 39,
+  "version": 5,
+  "editable": false,
+  "timezone": "America/Sao_Paulo",
+  "refresh": "15s",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "graphTooltip": 1,
+  "panels": [
+    {
+      "id": 90,
+      "title": "",
+      "type": "text",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 2
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 2,
+          "noValue": "Sem dados",
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Sem dados",
+                  "color": "#8E8E8E"
+                }
+              }
+            }
+          ],
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#00E5E5"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "mode": "markdown",
+        "content": "**CyPark · Governança e privacidade**　·　Operação no período selecionado　·　Checkpoint de governança em 16/11/2026"
+      },
+      "targets": [],
+      "transparent": true
+    },
+    {
+      "id": 601,
+      "title": "Aderência interna",
+      "type": "gauge",
+      "gridPos": {
+        "x": 0,
+        "y": 2,
+        "w": 6,
+        "h": 5
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 0,
+          "noValue": "Sem dados",
+          "mappings": [],
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#00E5E5"
+          },
+          "min": 0,
+          "max": 100
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "colorMode": "value",
+        "orientation": "auto",
+        "showThresholdMarkers": false
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "sprint2-analysis"
+          },
+          "scenarioId": "csv_content",
+          "csvContent": "\"6/10 controles\"\n\"60\""
+        }
+      ],
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "sprint2-analysis"
+      },
+      "description": "Fonte: analysis/sprint3/analysis.json · counts.implemented / counts.applicable × 100. Recorte: checkpoint de 16/11/2026 · n=10. Meta/limiar: 100%. Responsável: Operação / Segurança de TI. Decisão: Priorizar controles parciais e pendentes.",
+      "links": [
+        {
+          "title": "Consultar fontes e localizadores",
+          "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
+          "targetBlank": false
+        }
+      ]
+    },
+    {
+      "id": 602,
+      "title": "Gaps críticos",
+      "type": "stat",
+      "gridPos": {
+        "x": 6,
+        "y": 2,
+        "w": 6,
+        "h": 5
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "noValue": "Sem dados",
+          "mappings": [],
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#00E5E5"
+          },
+          "min": 0,
+          "links": [
+            {
+              "title": "Consultar gaps prioritários",
+              "url": "/d/saude-v01?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-15",
+              "targetBlank": false
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "colorMode": "value",
+        "orientation": "auto",
+        "showThresholdMarkers": false
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "sprint2-analysis"
+          },
+          "scenarioId": "csv_content",
+          "csvContent": "\"Controles incompletos\"\n\"4\""
+        }
+      ],
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "sprint2-analysis"
+      },
+      "description": "Fonte: analysis/sprint3/analysis.json · counts.critical_gaps · CT-03, CT-04, CT-09, CT-10. Recorte: checkpoint de 16/11/2026 · n=10. Meta/limiar: zero gaps. Responsável: Operação / Segurança de TI. Decisão: Tratar os controles incompletos com risco alto/crítico.",
+      "links": [
+        {
+          "title": "Consultar gaps prioritários",
+          "url": "/d/saude-v01?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-15",
+          "targetBlank": false
+        },
+        {
+          "title": "Consultar fontes e localizadores",
+          "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
+          "targetBlank": false
+        }
+      ]
+    },
+    {
+      "id": 603,
+      "title": "Controles de acesso",
+      "type": "gauge",
+      "gridPos": {
+        "x": 12,
+        "y": 2,
+        "w": 6,
+        "h": 5
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 0,
+          "noValue": "Sem dados",
+          "mappings": [],
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#00E5E5"
+          },
+          "min": 0,
+          "max": 100
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "colorMode": "value",
+        "orientation": "auto",
+        "showThresholdMarkers": false
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "sprint2-analysis"
+          },
+          "scenarioId": "csv_content",
+          "csvContent": "\"2/4 controles\"\n\"50\""
+        }
+      ],
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "sprint2-analysis"
+      },
+      "description": "Fonte: analysis/sprint3/analysis.json · controls[CT-01 a CT-04] · implementados / aplicáveis × 100. Recorte: checkpoint de 16/11/2026 · n=4. Meta/limiar: Sem limiar definido. Responsável: Operação / Segurança de TI. Decisão: Verificar os critérios dos controles de acesso.",
+      "links": [
+        {
+          "title": "Consultar fontes e localizadores",
+          "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
+          "targetBlank": false
+        }
+      ]
+    },
+    {
+      "id": 605,
+      "title": "Ações P1 concluídas",
+      "type": "bargauge",
+      "gridPos": {
+        "x": 18,
+        "y": 2,
+        "w": 6,
+        "h": 5
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 0,
+          "noValue": "Sem dados",
+          "mappings": [],
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#00E5E5"
+          },
+          "min": 0,
+          "max": 100
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "colorMode": "value",
+        "orientation": "horizontal",
+        "showThresholdMarkers": false,
+        "displayMode": "basic",
+        "namePlacement": "top"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "sprint2-analysis"
+          },
+          "scenarioId": "csv_content",
+          "csvContent": "\"1/4 ações\"\n\"25\""
+        }
+      ],
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "sprint2-analysis"
+      },
+      "description": "Fonte: analysis/sprint3/analysis.json · actions[priority=P1] · concluídas com completion_evidence / total P1 × 100. Recorte: checkpoint de 16/11/2026 · n=4. Meta/limiar: Sem limiar definido. Responsável: Operação / Segurança de TI. Decisão: Inspecionar evidências de conclusão e decisões pendentes.",
+      "links": [
+        {
+          "title": "Consultar fontes e localizadores",
+          "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
+          "targetBlank": false
+        }
+      ]
+    },
+    {
+      "id": 402,
+      "title": "Evolução dos controles · checkpoints",
+      "type": "barchart",
+      "gridPos": {
+        "x": 0,
+        "y": 7,
+        "w": 12,
+        "h": 7
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 0,
+          "noValue": "Sem dados",
+          "mappings": [],
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#00E5E5"
+          },
+          "min": 0,
+          "max": 100
+        },
+        "overrides": []
+      },
+      "options": {
+        "xField": "Checkpoint",
+        "orientation": "horizontal",
+        "showValue": "always",
+        "stacking": "none",
+        "legend": {
+          "showLegend": false,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "sprint2-analysis"
+          },
+          "scenarioId": "csv_content",
+          "csvContent": "\"Checkpoint\",\"Implementados (%)\"\n\"S3-INI · 16/11/2026\",\"40\"\n\"S3-VAL · 16/11/2026\",\"60\""
+        }
+      ],
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "sprint2-analysis"
+      },
+      "description": "Fonte: analysis/sprint3/analysis.json · checkpoints[].implemented / applicable × 100 e source. Recorte: checkpoint de 16/11/2026 · n=2. Meta/limiar: 100% de implementação. Responsável: Operação / Segurança de TI. Decisão: Comparar somente os checkpoints preservados.",
+      "links": [
+        {
+          "title": "Consultar fontes e localizadores",
+          "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
+          "targetBlank": false
+        }
+      ]
+    },
+    {
+      "id": 606,
+      "title": "Minimização, retenção e preservação",
+      "type": "table",
+      "gridPos": {
+        "x": 12,
+        "y": 7,
+        "w": 12,
+        "h": 7
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 2,
+          "noValue": "Sem dados",
+          "mappings": [],
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#00E5E5"
+          },
+          "custom": {
+            "minWidth": 40,
+            "align": "auto",
+            "wrapText": true,
+            "wrapHeaderText": true,
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ID"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 66
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Controle e configuração"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 240
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Situação"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 110
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "sprint2-analysis"
+          },
+          "scenarioId": "csv_content",
+          "csvContent": "\"ID\",\"Controle e configuração\",\"Situação\",\"Evidência\"\n\"CT-06\",\"Logs estruturados e minimizados\",\"Implementado\",\"S3-VAL\"\n\"CT-07\",\"Centralização e retenção · Loki 168 h · Docker 10 MB × 3\",\"Implementado\",\"S3-VAL\"\n\"CT-08\",\"Exportação íntegra\",\"Implementado\",\"S3-VAL\""
+        }
+      ],
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "sprint2-analysis"
+      },
+      "description": "Fonte: analysis/sprint3/analysis.json · controls[CT-06, CT-07, CT-08].technical_evidence · logging/loki.yml e infra/compose.yaml. Recorte: checkpoint de 16/11/2026 · n=3. Meta/limiar: Sem limiar definido. Responsável: Operação / Segurança de TI. Decisão: Conferir retenção configurada de 168 h e rotação Docker de 10 MB × 3. A observação efetiva depende das evidências.",
+      "links": [
+        {
+          "title": "Consultar fontes e localizadores",
+          "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
+          "targetBlank": false
+        }
+      ]
+    },
+    {
+      "id": 401,
+      "title": "Controles técnicos de proteção de dados",
+      "type": "table",
+      "gridPos": {
+        "x": 0,
+        "y": 14,
+        "w": 24,
+        "h": 9
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 2,
+          "noValue": "Sem dados",
+          "mappings": [],
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#00E5E5"
+          },
+          "custom": {
+            "minWidth": 40,
+            "align": "auto",
+            "wrapText": true,
+            "wrapHeaderText": true,
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ID"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 72
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Objetivo técnico"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 165
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Controle"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 220
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Status"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 115
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Responsável"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 140
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Critério"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 300
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Status"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "Implementado": {
+                        "text": "Implementado",
+                        "color": "#73BF69"
+                      },
+                      "Parcial": {
+                        "text": "Parcial",
+                        "color": "#FADE2A"
+                      },
+                      "Pendente": {
+                        "text": "Pendente",
+                        "color": "#F2495C"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "sprint2-analysis"
+          },
+          "scenarioId": "csv_content",
+          "csvContent": "\"ID\",\"Objetivo técnico\",\"Controle\",\"Status\",\"Responsável\",\"Critério\",\"Evidências\"\n\"CT-01\",\"Segurança e prevenção\",\"Autenticação obrigatória\",\"Implementado\",\"Desenvolvimento\",\"A consulta exige JWT válido.\",\"S3-VAL\"\n\"CT-02\",\"Segurança e prevenção\",\"Privilégio de leitura no banco\",\"Implementado\",\"Operação de TI\",\"Conta da aplicação possui SELECT, sem escrita clínica.\",\"S3-VAL\"\n\"CT-03\",\"Segurança e prevenção\",\"Autorização por prontuário\",\"Pendente\",\"Desenvolvimento\",\"O vínculo profissional–prontuário é aplicado e testado.\",\"S3-VAL\"\n\"CT-04\",\"Segurança e prevenção\",\"Limitação de tentativas\",\"Pendente\",\"Segurança de TI\",\"Tentativas repetidas são bloqueadas ou limitadas.\",\"S3-VAL\"\n\"CT-05\",\"Monitoramento e evidência\",\"Detecção de falhas de login\",\"Implementado\",\"Segurança de TI\",\"Alerta funcional, disparo e resolução preservados.\",\"S3-VAL\"\n\"CT-06\",\"Minimização\",\"Logs estruturados e minimizados\",\"Implementado\",\"Operação de TI\",\"Eventos exportados têm somente campos permitidos.\",\"S3-VAL\"\n\"CT-07\",\"Monitoramento e evidência\",\"Centralização e retenção\",\"Implementado\",\"Operação de TI\",\"Eventos consultáveis, persistentes após reinício; retenção de sete dias configurada.\",\"S3-VAL\"\n\"CT-08\",\"Monitoramento e evidência\",\"Exportação íntegra\",\"Implementado\",\"Operação de TI\",\"Fontes, consultas e eventos exportados com hashes válidos.\",\"S3-VAL\"\n\"CT-09\",\"Recuperação e prevenção\",\"Restauração de backup ensaiada\",\"Pendente\",\"Operação de TI\",\"Backup restaurado e conteúdo recuperado conferido.\",\"S3-VAL\"\n\"CT-10\",\"Recuperação e prevenção\",\"Observação independente do host\",\"Pendente\",\"Operação de TI\",\"Disponibilidade observada por fonte externa ao host.\",\"S3-VAL\""
+        }
+      ],
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "sprint2-analysis"
+      },
+      "description": "Fonte: analysis/sprint3/analysis.json · controls[].criterion, status, technical_evidence, owner. Recorte: checkpoint de 16/11/2026 · n=10. Meta/limiar: Sem limiar definido. Responsável: Operação / Segurança de TI. Decisão: Verificar critérios internos por objetivo técnico. Agrupamento proposto, sem avaliação jurídica.",
+      "links": [
+        {
+          "title": "Consultar fontes e localizadores",
+          "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
+          "targetBlank": false
+        }
+      ]
+    },
+    {
+      "id": 403,
+      "title": "Plano de ação · execução e conclusão",
+      "type": "table",
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "sprint2-analysis"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 23,
+        "w": 24,
+        "h": 9
+      },
+      "description": "Avaliação em 2026-11-16T22:24:19.831708+00:00. Diretriz interna do projeto; não representa certificação ou conformidade legal. Recortes fixos: INC-03: 2026-11-16T22:17:05.165095+00:00 a 2026-11-16T22:19:39.700898+00:00; INC-04: 2026-11-16T22:20:26.861220+00:00 a 2026-11-16T22:23:08.017920+00:00. O seletor de tempo afeta somente painéis de operação e logs. Fonte: analysis/sprint3/analysis.json · actions[].priority, owner, deadline_days, status, completion_evidence. Recorte: checkpoint de 16/11/2026 · n=10. Meta/limiar: Sem limiar definido. Responsável: Operação / Segurança de TI. Decisão: Verificar cada conclusão e manter prazos relativos à aprovação.",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "sprint2-analysis"
+          },
+          "scenarioId": "csv_content",
+          "csvContent": "\"ID\",\"Risco\",\"Ação\",\"Prioridade / esforço\",\"Responsável\",\"Prazo\",\"Status\",\"Conclusão\"\n\"AC-01\",\"R-01\",\"Ensaiar restauração de backup\",\"P1 / Médio\",\"Operação de TI\",\"D+7\",\"Planejada\",\"Sem execução comprovada\"\n\"AC-02\",\"R-02\",\"Implementar autorização por vínculo\",\"P1 / Médio\",\"Desenvolvimento\",\"D+14\",\"Planejada\",\"Sem execução comprovada\"\n\"AC-03\",\"R-03\",\"Limitar tentativas de autenticação\",\"P1 / Baixo\",\"Segurança de TI\",\"D+7\",\"Planejada\",\"Sem execução comprovada\"\n\"AC-04\",\"R-03\",\"Detectar falhas repetidas e validar resposta\",\"P1 / Baixo\",\"Segurança de TI\",\"D+7\",\"Concluída\",\"Verificado · S3-VAL\"\n\"AC-05\",\"R-04\",\"Adicionar verificação externa ao host\",\"P2 / Médio\",\"Operação de TI\",\"D+14\",\"Planejada\",\"Sem execução comprovada\"\n\"AC-06\",\"R-04\",\"Adicionar canal externo de notificação\",\"P2 / Médio\",\"Operação de TI\",\"D+14\",\"Planejada\",\"Sem execução comprovada\"\n\"AC-07\",\"R-05\",\"Centralizar eventos estruturados\",\"P2 / Médio\",\"Operação de TI\",\"D+21\",\"Concluída\",\"Verificado · S3-VAL\"\n\"AC-08\",\"R-05\",\"Configurar retenção de sete dias\",\"P2 / Baixo\",\"Operação de TI\",\"D+21\",\"Concluída\",\"Verificado · S3-VAL\"\n\"AC-09\",\"R-05\",\"Automatizar exportação das simulações com integridade\",\"P2 / Baixo\",\"Operação de TI\",\"D+21\",\"Concluída\",\"Verificado · S3-VAL\"\n\"AC-10\",\"R-05\",\"Preservar cópia de evidências fora do host\",\"P2 / Médio\",\"Operação de TI\",\"D+21\",\"Planejada\",\"Sem execução comprovada\"",
+          "dropPercent": 0
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "noValue": "—",
+          "unit": "short",
+          "decimals": 0,
+          "custom": {
+            "minWidth": 50,
+            "align": "auto",
+            "wrapText": true,
+            "wrapHeaderText": true,
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ID"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 65
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Risco"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 60
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Prioridade / esforço"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 130
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Responsável"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 145
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Prazo"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 65
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Status"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 105
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Conclusão"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 190
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false
+        }
+      },
+      "links": [
+        {
+          "title": "Consultar fontes e localizadores",
+          "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
+          "targetBlank": false
+        }
+      ]
+    },
+    {
+      "id": 409,
+      "title": "Fontes e indicadores da Sprint 3",
+      "type": "row",
+      "collapsed": true,
+      "gridPos": {
+        "x": 0,
+        "y": 32,
+        "w": 24,
+        "h": 1
+      },
+      "panels": [
+        {
+          "id": 423,
+          "title": "Sustentação técnica · fontes e observações",
+          "type": "table",
+          "gridPos": {
+            "x": 0,
+            "y": 33,
+            "w": 24,
+            "h": 20
+          },
+          "fieldConfig": {
+            "defaults": {
+              "unit": "short",
+              "decimals": 2,
+              "noValue": "Sem dados",
+              "mappings": [],
+              "color": {
+                "mode": "fixed",
+                "fixedColor": "#00E5E5"
+              },
+              "custom": {
+                "minWidth": 40,
+                "align": "auto",
+                "wrapText": true,
+                "wrapHeaderText": true,
+                "cellOptions": {
+                  "type": "auto"
+                },
+                "inspect": false
+              }
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Registro"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 175
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Fonte"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 105
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Arquivo preservado"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 300
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Localizador"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 250
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Observação"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 450
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Registro"
+                },
+                "properties": [
+                  {
+                    "id": "custom.filterable",
+                    "value": true
+                  }
+                ]
+              }
+            ]
+          },
+          "options": {
+            "showHeader": true,
+            "cellHeight": "sm",
+            "footer": {
+              "show": false
+            }
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "datasource": {
+                "type": "grafana-testdata-datasource",
+                "uid": "sprint2-analysis"
+              },
+              "scenarioId": "csv_content",
+              "csvContent": "\"Registro\",\"Fonte\",\"Arquivo preservado\",\"Localizador\",\"Observação\"\n\"CT-01\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/authenticated_flow\",\"{\"\"command\"\": \"\"npm run check; GET /prontuarios/1 sem JWT\"\", \"\"result\"\": {\"\"valid_flow\"\": \"\"Login e consulta funcionam; token e conteúdo omitidos\"\", \"\"unauthenticated_status\"\": 401}}\"\n\"CT-02\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/db_read_only\",\"{\"\"command\"\": \"\"SELECT has_table_privilege clinical_reader SELECT/INSERT/UPDATE/DELETE\"\", \"\"result\"\": \"\"t|f|f|f\"\"}\"\n\"CT-03\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/record_authorization\",\"{\"\"method\"\": \"\"Revisão estática e limites do escopo\"\", \"\"result\"\": \"\"API valida JWT sem vínculo profissional-prontuário.\"\"}\"\n\"CT-04\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/rate_limiting\",\"{\"\"method\"\": \"\"Revisão estática e limites do escopo\"\", \"\"result\"\": \"\"Sem limite; ensaios observaram respostas401 repetidas, sem429.\"\"}\"\n\"CT-05\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/auth_alert\",\"{\"\"command\"\": \"\"summarize valida eventos, firing, cronologia, resolução e coleta final\"\", \"\"result\"\": [{\"\"session_id\"\": \"\"fdfd7283-2b60-4779-8b6e-c387b6751bf3\"\", \"\"result\"\": \"\"passed\"\"}, {\"\"session_id\"\": \"\"10a17da0-bdc9-4ff1-9ef0-7ddd285817cf\"\", \"\"result\"\": \"\"passed\"\"}]}\"\n\"CT-06\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/logs_allowlist\",\"{\"\"command\"\": \"\"Conferência das linhas originais consultadas no Loki\"\", \"\"result\"\": {\"\"events\"\": 70, \"\"fields\"\": [\"\"correlation_id\"\", \"\"duration_ms\"\", \"\"event\"\", \"\"instance_id\"\", \"\"level\"\", \"\"service\"\", \"\"status\"\", \"\"time\"\", \"\"traffic\"\"], \"\"unexpected_fields\"\": []}}\"\n\"CT-07\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/loki_query\",\"{\"\"command\"\": \"\"Loki query_range janela fixa60s\"\", \"\"result\"\": {\"\"logql\"\": \"\"{project=\\\"\"governanca-saude\\\"\",service=\\\"\"api\\\"\"}\"\", \"\"range_start\"\": \"\"2026-11-16T22:22:45.899646+00:00\"\", \"\"range_end\"\": \"\"2026-11-16T22:23:45.899646+00:00\"\", \"\"entries\"\": 70, \"\"requests\"\": 1}}\"\n\"CT-07\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/loki_persistence\",\"{\"\"command\"\": \"\"Reiniciar Loki/Alloy e repetir mesma consulta/intervalo\"\", \"\"result\"\": {\"\"before\"\": 70, \"\"after\"\": 70, \"\"same_original_entries\"\": true}}\"\n\"CT-07\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/retention_config\",\"{\"\"command\"\": \"\"Revisão configuração Loki validada pelo binário\"\", \"\"result\"\": {\"\"retention_hours\"\": 168, \"\"compactor_retention_enabled\"\": true, \"\"index_period_hours\"\": 24, \"\"empirical_7_days\"\": false}}\"\n\"CT-08\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/evidence_integrity\",\"{\"\"command\"\": \"\"evidence_analysis.summarize por sessão\"\", \"\"result\"\": [{\"\"session_id\"\": \"\"fdfd7283-2b60-4779-8b6e-c387b6751bf3\"\", \"\"result\"\": \"\"passed\"\", \"\"started_at\"\": \"\"2026-11-16T22:17:05.165095+00:00\"\", \"\"completed_at\"\": \"\"2026-11-16T22:19:39.700898+00:00\"\", \"\"observations\"\": 10, \"\"successful_probes\"\": 10, \"\"invalid_login_events\"\": 14}, {\"\"session_id\"\": \"\"10a17da0-bdc9-4ff1-9ef0-7ddd285817cf\"\", \"\"result\"\": \"\"passed\"\", \"\"started_at\"\": \"\"2026-11-16T22:20:26.861220+00:00\"\", \"\"completed_at\"\": \"\"2026-11-16T22:23:08.017920+00:00\"\", \"\"observations\"\": 11, \"\"successful_probes\"\": 11, \"\"invalid_login_events\"\": 17}]}\"\n\"CT-09\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/backup_restore\",\"{\"\"method\"\": \"\"Revisão estática e limites do escopo\"\", \"\"result\"\": \"\"Nenhum ensaio de restauração de backup realizado.\"\"}\"\n\"CT-10\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/independent_monitoring\",\"{\"\"method\"\": \"\"Revisão estática e limites do escopo\"\", \"\"result\"\": \"\"Componentes executam no mesmo host.\"\"}\"\n\"AC-01\",\"C01\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/configuration/infra/compose.yaml\",\"linhas 14–16\",\"postgres:\n<<: *common\nimage: postgres:17.6-bookworm\"\n\"AC-01\",\"E05\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/session.json\",\"/8 · event=postgres_outage_confirmed\",\"2026-10-26T23:27:04.964592+00:00 · postgres_outage_confirmed\"\n\"AC-01\",\"E04\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/events.jsonl\",\"status=503; event=record_access (traffic=clinical) ou authentication\",\"23 consultas e 106 autenticações indisponíveis\"\n\"AC-01\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/evidence_integrity\",\"{\"\"command\"\": \"\"evidence_analysis.summarize por sessão\"\", \"\"result\"\": [{\"\"session_id\"\": \"\"fdfd7283-2b60-4779-8b6e-c387b6751bf3\"\", \"\"result\"\": \"\"passed\"\", \"\"started_at\"\": \"\"2026-11-16T22:17:05.165095+00:00\"\", \"\"completed_at\"\": \"\"2026-11-16T22:19:39.700898+00:00\"\", \"\"observations\"\": 10, \"\"successful_probes\"\": 10, \"\"invalid_login_events\"\": 14}, {\"\"session_id\"\": \"\"10a17da0-bdc9-4ff1-9ef0-7ddd285817cf\"\", \"\"result\"\": \"\"passed\"\", \"\"started_at\"\": \"\"2026-11-16T22:20:26.861220+00:00\"\", \"\"completed_at\"\": \"\"2026-11-16T22:23:08.017920+00:00\"\", \"\"observations\"\": 11, \"\"successful_probes\"\": 11, \"\"invalid_login_events\"\": 17}]}\"\n\"AC-01\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/backup_restore\",\"{\"\"method\"\": \"\"Revisão estática e limites do escopo\"\", \"\"result\"\": \"\"Nenhum ensaio de restauração de backup realizado.\"\"}\"\n\"AC-02\",\"C02\",\"analysis/sprint2/sources/C02-app.ts\",\"linhas 89–90\",\"await request.jwtVerify();\nif (!['clinical', 'probe'].includes(request.user.kind) || !request.user.sub) throw new Error('Invalid principal');\"\n\"AC-02\",\"C02\",\"analysis/sprint2/sources/C02-app.ts\",\"linhas 98–98\",\"const record = await repository.record(request.params.id);\"\n\"AC-02\",\"C03\",\"analysis/sprint2/sources/C03-repository.ts\",\"linhas 23–23\",\"return (await pool.query<RecordData>('SELECT id, paciente, resumo FROM prontuarios WHERE id = $1', [id])).rows[0];\"\n\"AC-02\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/authenticated_flow\",\"{\"\"command\"\": \"\"npm run check; GET /prontuarios/1 sem JWT\"\", \"\"result\"\": {\"\"valid_flow\"\": \"\"Login e consulta funcionam; token e conteúdo omitidos\"\", \"\"unauthenticated_status\"\": 401}}\"\n\"AC-02\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/db_read_only\",\"{\"\"command\"\": \"\"SELECT has_table_privilege clinical_reader SELECT/INSERT/UPDATE/DELETE\"\", \"\"result\"\": \"\"t|f|f|f\"\"}\"\n\"AC-02\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/record_authorization\",\"{\"\"method\"\": \"\"Revisão estática e limites do escopo\"\", \"\"result\"\": \"\"API valida JWT sem vínculo profissional-prontuário.\"\"}\"\n\"AC-03\",\"C02\",\"analysis/sprint2/sources/C02-app.ts\",\"linhas 68–68\",\"app.post<{ Body: { username: string; password: string } }>('/auth/login', {\"\n\"AC-03\",\"C02\",\"analysis/sprint2/sources/C02-app.ts\",\"linhas 75–78\",\"if (!professional || !valid) {\nauthFailures.labels('login').inc();\nreturn reply.code(401).send({ error: 'invalid_credentials' });\n}\"\n\"AC-03\",\"E04\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/events.jsonl\",\"event=authentication; status=401 (respostas únicas)\",\"10 tentativas recusadas\"\n\"AC-03\",\"E05\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/session.json\",\"/6 · event=ten_invalid_logins_completed\",\"2026-10-26T23:22:05.315123+00:00 · ten_invalid_logins_completed\"\n\"AC-03\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/rate_limiting\",\"{\"\"method\"\": \"\"Revisão estática e limites do escopo\"\", \"\"result\"\": \"\"Sem limite; ensaios observaram respostas401 repetidas, sem429.\"\"}\"\n\"AC-03\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/auth_alert\",\"{\"\"command\"\": \"\"summarize valida eventos, firing, cronologia, resolução e coleta final\"\", \"\"result\"\": [{\"\"session_id\"\": \"\"fdfd7283-2b60-4779-8b6e-c387b6751bf3\"\", \"\"result\"\": \"\"passed\"\"}, {\"\"session_id\"\": \"\"10a17da0-bdc9-4ff1-9ef0-7ddd285817cf\"\", \"\"result\"\": \"\"passed\"\"}]}\"\n\"AC-03\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/evidence_integrity\",\"{\"\"command\"\": \"\"evidence_analysis.summarize por sessão\"\", \"\"result\"\": [{\"\"session_id\"\": \"\"fdfd7283-2b60-4779-8b6e-c387b6751bf3\"\", \"\"result\"\": \"\"passed\"\", \"\"started_at\"\": \"\"2026-11-16T22:17:05.165095+00:00\"\", \"\"completed_at\"\": \"\"2026-11-16T22:19:39.700898+00:00\"\", \"\"observations\"\": 10, \"\"successful_probes\"\": 10, \"\"invalid_login_events\"\": 14}, {\"\"session_id\"\": \"\"10a17da0-bdc9-4ff1-9ef0-7ddd285817cf\"\", \"\"result\"\": \"\"passed\"\", \"\"started_at\"\": \"\"2026-11-16T22:20:26.861220+00:00\"\", \"\"completed_at\"\": \"\"2026-11-16T22:23:08.017920+00:00\"\", \"\"observations\"\": 11, \"\"successful_probes\"\": 11, \"\"invalid_login_events\"\": 17}]}\"\n\"AC-04\",\"C02\",\"analysis/sprint2/sources/C02-app.ts\",\"linhas 68–68\",\"app.post<{ Body: { username: string; password: string } }>('/auth/login', {\"\n\"AC-04\",\"C02\",\"analysis/sprint2/sources/C02-app.ts\",\"linhas 75–78\",\"if (!professional || !valid) {\nauthFailures.labels('login').inc();\nreturn reply.code(401).send({ error: 'invalid_credentials' });\n}\"\n\"AC-04\",\"E04\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/events.jsonl\",\"event=authentication; status=401 (respostas únicas)\",\"10 tentativas recusadas\"\n\"AC-04\",\"E05\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/session.json\",\"/6 · event=ten_invalid_logins_completed\",\"2026-10-26T23:22:05.315123+00:00 · ten_invalid_logins_completed\"\n\"AC-04\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/rate_limiting\",\"{\"\"method\"\": \"\"Revisão estática e limites do escopo\"\", \"\"result\"\": \"\"Sem limite; ensaios observaram respostas401 repetidas, sem429.\"\"}\"\n\"AC-04\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/auth_alert\",\"{\"\"command\"\": \"\"summarize valida eventos, firing, cronologia, resolução e coleta final\"\", \"\"result\"\": [{\"\"session_id\"\": \"\"fdfd7283-2b60-4779-8b6e-c387b6751bf3\"\", \"\"result\"\": \"\"passed\"\"}, {\"\"session_id\"\": \"\"10a17da0-bdc9-4ff1-9ef0-7ddd285817cf\"\", \"\"result\"\": \"\"passed\"\"}]}\"\n\"AC-04\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/evidence_integrity\",\"{\"\"command\"\": \"\"evidence_analysis.summarize por sessão\"\", \"\"result\"\": [{\"\"session_id\"\": \"\"fdfd7283-2b60-4779-8b6e-c387b6751bf3\"\", \"\"result\"\": \"\"passed\"\", \"\"started_at\"\": \"\"2026-11-16T22:17:05.165095+00:00\"\", \"\"completed_at\"\": \"\"2026-11-16T22:19:39.700898+00:00\"\", \"\"observations\"\": 10, \"\"successful_probes\"\": 10, \"\"invalid_login_events\"\": 14}, {\"\"session_id\"\": \"\"10a17da0-bdc9-4ff1-9ef0-7ddd285817cf\"\", \"\"result\"\": \"\"passed\"\", \"\"started_at\"\": \"\"2026-11-16T22:20:26.861220+00:00\"\", \"\"completed_at\"\": \"\"2026-11-16T22:23:08.017920+00:00\"\", \"\"observations\"\": 11, \"\"successful_probes\"\": 11, \"\"invalid_login_events\"\": 17}]}\"\n\"AC-04\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/auth_alert\",\"{\"\"command\"\": \"\"summarize valida eventos, firing, cronologia, resolução e coleta final\"\", \"\"result\"\": [{\"\"session_id\"\": \"\"fdfd7283-2b60-4779-8b6e-c387b6751bf3\"\", \"\"result\"\": \"\"passed\"\"}, {\"\"session_id\"\": \"\"10a17da0-bdc9-4ff1-9ef0-7ddd285817cf\"\", \"\"result\"\": \"\"passed\"\"}]}\"\n\"AC-05\",\"C01\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/configuration/infra/compose.yaml\",\"linhas 77–79\",\"prometheus:\n<<: *common\nimage: prom/prometheus:v3.14.0\"\n\"AC-05\",\"C01\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/configuration/infra/compose.yaml\",\"linhas 93–95\",\"grafana:\n<<: *common\nimage: grafana/grafana:13.2.1\"\n\"AC-05\",\"E03\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/series.json\",\"/queries/targets · job=probe\",\"6 amostras up=0; cobertura mínima 85,71%\"\n\"AC-05\",\"E05\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/session.json\",\"/13 · event=probe_outage_confirmed\",\"2026-10-26T23:37:05.016169+00:00 · probe_outage_confirmed\"\n\"AC-05\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/evidence_integrity\",\"{\"\"command\"\": \"\"evidence_analysis.summarize por sessão\"\", \"\"result\"\": [{\"\"session_id\"\": \"\"fdfd7283-2b60-4779-8b6e-c387b6751bf3\"\", \"\"result\"\": \"\"passed\"\", \"\"started_at\"\": \"\"2026-11-16T22:17:05.165095+00:00\"\", \"\"completed_at\"\": \"\"2026-11-16T22:19:39.700898+00:00\"\", \"\"observations\"\": 10, \"\"successful_probes\"\": 10, \"\"invalid_login_events\"\": 14}, {\"\"session_id\"\": \"\"10a17da0-bdc9-4ff1-9ef0-7ddd285817cf\"\", \"\"result\"\": \"\"passed\"\", \"\"started_at\"\": \"\"2026-11-16T22:20:26.861220+00:00\"\", \"\"completed_at\"\": \"\"2026-11-16T22:23:08.017920+00:00\"\", \"\"observations\"\": 11, \"\"successful_probes\"\": 11, \"\"invalid_login_events\"\": 17}]}\"\n\"AC-05\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/independent_monitoring\",\"{\"\"method\"\": \"\"Revisão estática e limites do escopo\"\", \"\"result\"\": \"\"Componentes executam no mesmo host.\"\"}\"\n\"AC-06\",\"C01\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/configuration/infra/compose.yaml\",\"linhas 77–79\",\"prometheus:\n<<: *common\nimage: prom/prometheus:v3.14.0\"\n\"AC-06\",\"C01\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/configuration/infra/compose.yaml\",\"linhas 93–95\",\"grafana:\n<<: *common\nimage: grafana/grafana:13.2.1\"\n\"AC-06\",\"E03\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/series.json\",\"/queries/targets · job=probe\",\"6 amostras up=0; cobertura mínima 85,71%\"\n\"AC-06\",\"E05\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/session.json\",\"/13 · event=probe_outage_confirmed\",\"2026-10-26T23:37:05.016169+00:00 · probe_outage_confirmed\"\n\"AC-06\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/evidence_integrity\",\"{\"\"command\"\": \"\"evidence_analysis.summarize por sessão\"\", \"\"result\"\": [{\"\"session_id\"\": \"\"fdfd7283-2b60-4779-8b6e-c387b6751bf3\"\", \"\"result\"\": \"\"passed\"\", \"\"started_at\"\": \"\"2026-11-16T22:17:05.165095+00:00\"\", \"\"completed_at\"\": \"\"2026-11-16T22:19:39.700898+00:00\"\", \"\"observations\"\": 10, \"\"successful_probes\"\": 10, \"\"invalid_login_events\"\": 14}, {\"\"session_id\"\": \"\"10a17da0-bdc9-4ff1-9ef0-7ddd285817cf\"\", \"\"result\"\": \"\"passed\"\", \"\"started_at\"\": \"\"2026-11-16T22:20:26.861220+00:00\"\", \"\"completed_at\"\": \"\"2026-11-16T22:23:08.017920+00:00\"\", \"\"observations\"\": 11, \"\"successful_probes\"\": 11, \"\"invalid_login_events\"\": 17}]}\"\n\"AC-06\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/independent_monitoring\",\"{\"\"method\"\": \"\"Revisão estática e limites do escopo\"\", \"\"result\"\": \"\"Componentes executam no mesmo host.\"\"}\"\n\"AC-07\",\"C01\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/configuration/infra/compose.yaml\",\"linhas 4–7\",\"driver: json-file\noptions:\nmax-size: \"\"10m\"\"\nmax-file: \"\"3\"\"\"\n\"AC-07\",\"C05\",\"analysis/sprint2/sources/C05-README.md\",\"linhas 13–13\",\"Os logs continuam locais nesta etapa.\"\n\"AC-07\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/logs_allowlist\",\"{\"\"command\"\": \"\"Conferência das linhas originais consultadas no Loki\"\", \"\"result\"\": {\"\"events\"\": 70, \"\"fields\"\": [\"\"correlation_id\"\", \"\"duration_ms\"\", \"\"event\"\", \"\"instance_id\"\", \"\"level\"\", \"\"service\"\", \"\"status\"\", \"\"time\"\", \"\"traffic\"\"], \"\"unexpected_fields\"\": []}}\"\n\"AC-07\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/loki_query\",\"{\"\"command\"\": \"\"Loki query_range janela fixa60s\"\", \"\"result\"\": {\"\"logql\"\": \"\"{project=\\\"\"governanca-saude\\\"\",service=\\\"\"api\\\"\"}\"\", \"\"range_start\"\": \"\"2026-11-16T22:22:45.899646+00:00\"\", \"\"range_end\"\": \"\"2026-11-16T22:23:45.899646+00:00\"\", \"\"entries\"\": 70, \"\"requests\"\": 1}}\"\n\"AC-07\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/loki_persistence\",\"{\"\"command\"\": \"\"Reiniciar Loki/Alloy e repetir mesma consulta/intervalo\"\", \"\"result\"\": {\"\"before\"\": 70, \"\"after\"\": 70, \"\"same_original_entries\"\": true}}\"\n\"AC-07\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/retention_config\",\"{\"\"command\"\": \"\"Revisão configuração Loki validada pelo binário\"\", \"\"result\"\": {\"\"retention_hours\"\": 168, \"\"compactor_retention_enabled\"\": true, \"\"index_period_hours\"\": 24, \"\"empirical_7_days\"\": false}}\"\n\"AC-07\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/evidence_integrity\",\"{\"\"command\"\": \"\"evidence_analysis.summarize por sessão\"\", \"\"result\"\": [{\"\"session_id\"\": \"\"fdfd7283-2b60-4779-8b6e-c387b6751bf3\"\", \"\"result\"\": \"\"passed\"\", \"\"started_at\"\": \"\"2026-11-16T22:17:05.165095+00:00\"\", \"\"completed_at\"\": \"\"2026-11-16T22:19:39.700898+00:00\"\", \"\"observations\"\": 10, \"\"successful_probes\"\": 10, \"\"invalid_login_events\"\": 14}, {\"\"session_id\"\": \"\"10a17da0-bdc9-4ff1-9ef0-7ddd285817cf\"\", \"\"result\"\": \"\"passed\"\", \"\"started_at\"\": \"\"2026-11-16T22:20:26.861220+00:00\"\", \"\"completed_at\"\": \"\"2026-11-16T22:23:08.017920+00:00\"\", \"\"observations\"\": 11, \"\"successful_probes\"\": 11, \"\"invalid_login_events\"\": 17}]}\"\n\"AC-07\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/loki_query\",\"{\"\"command\"\": \"\"Loki query_range janela fixa60s\"\", \"\"result\"\": {\"\"logql\"\": \"\"{project=\\\"\"governanca-saude\\\"\",service=\\\"\"api\\\"\"}\"\", \"\"range_start\"\": \"\"2026-11-16T22:22:45.899646+00:00\"\", \"\"range_end\"\": \"\"2026-11-16T22:23:45.899646+00:00\"\", \"\"entries\"\": 70, \"\"requests\"\": 1}}\"\n\"AC-07\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/loki_persistence\",\"{\"\"command\"\": \"\"Reiniciar Loki/Alloy e repetir mesma consulta/intervalo\"\", \"\"result\"\": {\"\"before\"\": 70, \"\"after\"\": 70, \"\"same_original_entries\"\": true}}\"\n\"AC-08\",\"C01\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/configuration/infra/compose.yaml\",\"linhas 4–7\",\"driver: json-file\noptions:\nmax-size: \"\"10m\"\"\nmax-file: \"\"3\"\"\"\n\"AC-08\",\"C05\",\"analysis/sprint2/sources/C05-README.md\",\"linhas 13–13\",\"Os logs continuam locais nesta etapa.\"\n\"AC-08\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/logs_allowlist\",\"{\"\"command\"\": \"\"Conferência das linhas originais consultadas no Loki\"\", \"\"result\"\": {\"\"events\"\": 70, \"\"fields\"\": [\"\"correlation_id\"\", \"\"duration_ms\"\", \"\"event\"\", \"\"instance_id\"\", \"\"level\"\", \"\"service\"\", \"\"status\"\", \"\"time\"\", \"\"traffic\"\"], \"\"unexpected_fields\"\": []}}\"\n\"AC-08\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/loki_query\",\"{\"\"command\"\": \"\"Loki query_range janela fixa60s\"\", \"\"result\"\": {\"\"logql\"\": \"\"{project=\\\"\"governanca-saude\\\"\",service=\\\"\"api\\\"\"}\"\", \"\"range_start\"\": \"\"2026-11-16T22:22:45.899646+00:00\"\", \"\"range_end\"\": \"\"2026-11-16T22:23:45.899646+00:00\"\", \"\"entries\"\": 70, \"\"requests\"\": 1}}\"\n\"AC-08\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/loki_persistence\",\"{\"\"command\"\": \"\"Reiniciar Loki/Alloy e repetir mesma consulta/intervalo\"\", \"\"result\"\": {\"\"before\"\": 70, \"\"after\"\": 70, \"\"same_original_entries\"\": true}}\"\n\"AC-08\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/retention_config\",\"{\"\"command\"\": \"\"Revisão configuração Loki validada pelo binário\"\", \"\"result\"\": {\"\"retention_hours\"\": 168, \"\"compactor_retention_enabled\"\": true, \"\"index_period_hours\"\": 24, \"\"empirical_7_days\"\": false}}\"\n\"AC-08\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/evidence_integrity\",\"{\"\"command\"\": \"\"evidence_analysis.summarize por sessão\"\", \"\"result\"\": [{\"\"session_id\"\": \"\"fdfd7283-2b60-4779-8b6e-c387b6751bf3\"\", \"\"result\"\": \"\"passed\"\", \"\"started_at\"\": \"\"2026-11-16T22:17:05.165095+00:00\"\", \"\"completed_at\"\": \"\"2026-11-16T22:19:39.700898+00:00\"\", \"\"observations\"\": 10, \"\"successful_probes\"\": 10, \"\"invalid_login_events\"\": 14}, {\"\"session_id\"\": \"\"10a17da0-bdc9-4ff1-9ef0-7ddd285817cf\"\", \"\"result\"\": \"\"passed\"\", \"\"started_at\"\": \"\"2026-11-16T22:20:26.861220+00:00\"\", \"\"completed_at\"\": \"\"2026-11-16T22:23:08.017920+00:00\"\", \"\"observations\"\": 11, \"\"successful_probes\"\": 11, \"\"invalid_login_events\"\": 17}]}\"\n\"AC-08\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/retention_config\",\"{\"\"command\"\": \"\"Revisão configuração Loki validada pelo binário\"\", \"\"result\"\": {\"\"retention_hours\"\": 168, \"\"compactor_retention_enabled\"\": true, \"\"index_period_hours\"\": 24, \"\"empirical_7_days\"\": false}}\"\n\"AC-09\",\"C01\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/configuration/infra/compose.yaml\",\"linhas 4–7\",\"driver: json-file\noptions:\nmax-size: \"\"10m\"\"\nmax-file: \"\"3\"\"\"\n\"AC-09\",\"C05\",\"analysis/sprint2/sources/C05-README.md\",\"linhas 13–13\",\"Os logs continuam locais nesta etapa.\"\n\"AC-09\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/logs_allowlist\",\"{\"\"command\"\": \"\"Conferência das linhas originais consultadas no Loki\"\", \"\"result\"\": {\"\"events\"\": 70, \"\"fields\"\": [\"\"correlation_id\"\", \"\"duration_ms\"\", \"\"event\"\", \"\"instance_id\"\", \"\"level\"\", \"\"service\"\", \"\"status\"\", \"\"time\"\", \"\"traffic\"\"], \"\"unexpected_fields\"\": []}}\"\n\"AC-09\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/loki_query\",\"{\"\"command\"\": \"\"Loki query_range janela fixa60s\"\", \"\"result\"\": {\"\"logql\"\": \"\"{project=\\\"\"governanca-saude\\\"\",service=\\\"\"api\\\"\"}\"\", \"\"range_start\"\": \"\"2026-11-16T22:22:45.899646+00:00\"\", \"\"range_end\"\": \"\"2026-11-16T22:23:45.899646+00:00\"\", \"\"entries\"\": 70, \"\"requests\"\": 1}}\"\n\"AC-09\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/loki_persistence\",\"{\"\"command\"\": \"\"Reiniciar Loki/Alloy e repetir mesma consulta/intervalo\"\", \"\"result\"\": {\"\"before\"\": 70, \"\"after\"\": 70, \"\"same_original_entries\"\": true}}\"\n\"AC-09\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/retention_config\",\"{\"\"command\"\": \"\"Revisão configuração Loki validada pelo binário\"\", \"\"result\"\": {\"\"retention_hours\"\": 168, \"\"compactor_retention_enabled\"\": true, \"\"index_period_hours\"\": 24, \"\"empirical_7_days\"\": false}}\"\n\"AC-09\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/evidence_integrity\",\"{\"\"command\"\": \"\"evidence_analysis.summarize por sessão\"\", \"\"result\"\": [{\"\"session_id\"\": \"\"fdfd7283-2b60-4779-8b6e-c387b6751bf3\"\", \"\"result\"\": \"\"passed\"\", \"\"started_at\"\": \"\"2026-11-16T22:17:05.165095+00:00\"\", \"\"completed_at\"\": \"\"2026-11-16T22:19:39.700898+00:00\"\", \"\"observations\"\": 10, \"\"successful_probes\"\": 10, \"\"invalid_login_events\"\": 14}, {\"\"session_id\"\": \"\"10a17da0-bdc9-4ff1-9ef0-7ddd285817cf\"\", \"\"result\"\": \"\"passed\"\", \"\"started_at\"\": \"\"2026-11-16T22:20:26.861220+00:00\"\", \"\"completed_at\"\": \"\"2026-11-16T22:23:08.017920+00:00\"\", \"\"observations\"\": 11, \"\"successful_probes\"\": 11, \"\"invalid_login_events\"\": 17}]}\"\n\"AC-09\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/evidence_integrity\",\"{\"\"command\"\": \"\"evidence_analysis.summarize por sessão\"\", \"\"result\"\": [{\"\"session_id\"\": \"\"fdfd7283-2b60-4779-8b6e-c387b6751bf3\"\", \"\"result\"\": \"\"passed\"\", \"\"started_at\"\": \"\"2026-11-16T22:17:05.165095+00:00\"\", \"\"completed_at\"\": \"\"2026-11-16T22:19:39.700898+00:00\"\", \"\"observations\"\": 10, \"\"successful_probes\"\": 10, \"\"invalid_login_events\"\": 14}, {\"\"session_id\"\": \"\"10a17da0-bdc9-4ff1-9ef0-7ddd285817cf\"\", \"\"result\"\": \"\"passed\"\", \"\"started_at\"\": \"\"2026-11-16T22:20:26.861220+00:00\"\", \"\"completed_at\"\": \"\"2026-11-16T22:23:08.017920+00:00\"\", \"\"observations\"\": 11, \"\"successful_probes\"\": 11, \"\"invalid_login_events\"\": 17}]}\"\n\"AC-10\",\"C01\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/configuration/infra/compose.yaml\",\"linhas 4–7\",\"driver: json-file\noptions:\nmax-size: \"\"10m\"\"\nmax-file: \"\"3\"\"\"\n\"AC-10\",\"C05\",\"analysis/sprint2/sources/C05-README.md\",\"linhas 13–13\",\"Os logs continuam locais nesta etapa.\"\n\"AC-10\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/logs_allowlist\",\"{\"\"command\"\": \"\"Conferência das linhas originais consultadas no Loki\"\", \"\"result\"\": {\"\"events\"\": 70, \"\"fields\"\": [\"\"correlation_id\"\", \"\"duration_ms\"\", \"\"event\"\", \"\"instance_id\"\", \"\"level\"\", \"\"service\"\", \"\"status\"\", \"\"time\"\", \"\"traffic\"\"], \"\"unexpected_fields\"\": []}}\"\n\"AC-10\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/loki_query\",\"{\"\"command\"\": \"\"Loki query_range janela fixa60s\"\", \"\"result\"\": {\"\"logql\"\": \"\"{project=\\\"\"governanca-saude\\\"\",service=\\\"\"api\\\"\"}\"\", \"\"range_start\"\": \"\"2026-11-16T22:22:45.899646+00:00\"\", \"\"range_end\"\": \"\"2026-11-16T22:23:45.899646+00:00\"\", \"\"entries\"\": 70, \"\"requests\"\": 1}}\"\n\"AC-10\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/loki_persistence\",\"{\"\"command\"\": \"\"Reiniciar Loki/Alloy e repetir mesma consulta/intervalo\"\", \"\"result\"\": {\"\"before\"\": 70, \"\"after\"\": 70, \"\"same_original_entries\"\": true}}\"\n\"AC-10\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/retention_config\",\"{\"\"command\"\": \"\"Revisão configuração Loki validada pelo binário\"\", \"\"result\"\": {\"\"retention_hours\"\": 168, \"\"compactor_retention_enabled\"\": true, \"\"index_period_hours\"\": 24, \"\"empirical_7_days\"\": false}}\"\n\"AC-10\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/evidence_integrity\",\"{\"\"command\"\": \"\"evidence_analysis.summarize por sessão\"\", \"\"result\"\": [{\"\"session_id\"\": \"\"fdfd7283-2b60-4779-8b6e-c387b6751bf3\"\", \"\"result\"\": \"\"passed\"\", \"\"started_at\"\": \"\"2026-11-16T22:17:05.165095+00:00\"\", \"\"completed_at\"\": \"\"2026-11-16T22:19:39.700898+00:00\"\", \"\"observations\"\": 10, \"\"successful_probes\"\": 10, \"\"invalid_login_events\"\": 14}, {\"\"session_id\"\": \"\"10a17da0-bdc9-4ff1-9ef0-7ddd285817cf\"\", \"\"result\"\": \"\"passed\"\", \"\"started_at\"\": \"\"2026-11-16T22:20:26.861220+00:00\"\", \"\"completed_at\"\": \"\"2026-11-16T22:23:08.017920+00:00\"\", \"\"observations\"\": 11, \"\"successful_probes\"\": 11, \"\"invalid_login_events\"\": 17}]}\"\n\"R-01\",\"C01\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/configuration/infra/compose.yaml\",\"linhas 14–16\",\"postgres:\n<<: *common\nimage: postgres:17.6-bookworm\"\n\"R-01\",\"E05\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/session.json\",\"/8 · event=postgres_outage_confirmed\",\"2026-10-26T23:27:04.964592+00:00 · postgres_outage_confirmed\"\n\"R-01\",\"E04\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/events.jsonl\",\"status=503; event=record_access (traffic=clinical) ou authentication\",\"23 consultas e 106 autenticações indisponíveis\"\n\"R-01\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/evidence_integrity\",\"{\"\"command\"\": \"\"evidence_analysis.summarize por sessão\"\", \"\"result\"\": [{\"\"session_id\"\": \"\"fdfd7283-2b60-4779-8b6e-c387b6751bf3\"\", \"\"result\"\": \"\"passed\"\", \"\"started_at\"\": \"\"2026-11-16T22:17:05.165095+00:00\"\", \"\"completed_at\"\": \"\"2026-11-16T22:19:39.700898+00:00\"\", \"\"observations\"\": 10, \"\"successful_probes\"\": 10, \"\"invalid_login_events\"\": 14}, {\"\"session_id\"\": \"\"10a17da0-bdc9-4ff1-9ef0-7ddd285817cf\"\", \"\"result\"\": \"\"passed\"\", \"\"started_at\"\": \"\"2026-11-16T22:20:26.861220+00:00\"\", \"\"completed_at\"\": \"\"2026-11-16T22:23:08.017920+00:00\"\", \"\"observations\"\": 11, \"\"successful_probes\"\": 11, \"\"invalid_login_events\"\": 17}]}\"\n\"R-01\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/backup_restore\",\"{\"\"method\"\": \"\"Revisão estática e limites do escopo\"\", \"\"result\"\": \"\"Nenhum ensaio de restauração de backup realizado.\"\"}\"\n\"R-02\",\"C02\",\"analysis/sprint2/sources/C02-app.ts\",\"linhas 89–90\",\"await request.jwtVerify();\nif (!['clinical', 'probe'].includes(request.user.kind) || !request.user.sub) throw new Error('Invalid principal');\"\n\"R-02\",\"C02\",\"analysis/sprint2/sources/C02-app.ts\",\"linhas 98–98\",\"const record = await repository.record(request.params.id);\"\n\"R-02\",\"C03\",\"analysis/sprint2/sources/C03-repository.ts\",\"linhas 23–23\",\"return (await pool.query<RecordData>('SELECT id, paciente, resumo FROM prontuarios WHERE id = $1', [id])).rows[0];\"\n\"R-02\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/authenticated_flow\",\"{\"\"command\"\": \"\"npm run check; GET /prontuarios/1 sem JWT\"\", \"\"result\"\": {\"\"valid_flow\"\": \"\"Login e consulta funcionam; token e conteúdo omitidos\"\", \"\"unauthenticated_status\"\": 401}}\"\n\"R-02\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/db_read_only\",\"{\"\"command\"\": \"\"SELECT has_table_privilege clinical_reader SELECT/INSERT/UPDATE/DELETE\"\", \"\"result\"\": \"\"t|f|f|f\"\"}\"\n\"R-02\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/record_authorization\",\"{\"\"method\"\": \"\"Revisão estática e limites do escopo\"\", \"\"result\"\": \"\"API valida JWT sem vínculo profissional-prontuário.\"\"}\"\n\"R-03\",\"C02\",\"analysis/sprint2/sources/C02-app.ts\",\"linhas 68–68\",\"app.post<{ Body: { username: string; password: string } }>('/auth/login', {\"\n\"R-03\",\"C02\",\"analysis/sprint2/sources/C02-app.ts\",\"linhas 75–78\",\"if (!professional || !valid) {\nauthFailures.labels('login').inc();\nreturn reply.code(401).send({ error: 'invalid_credentials' });\n}\"\n\"R-03\",\"E04\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/events.jsonl\",\"event=authentication; status=401 (respostas únicas)\",\"10 tentativas recusadas\"\n\"R-03\",\"E05\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/session.json\",\"/6 · event=ten_invalid_logins_completed\",\"2026-10-26T23:22:05.315123+00:00 · ten_invalid_logins_completed\"\n\"R-03\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/rate_limiting\",\"{\"\"method\"\": \"\"Revisão estática e limites do escopo\"\", \"\"result\"\": \"\"Sem limite; ensaios observaram respostas401 repetidas, sem429.\"\"}\"\n\"R-03\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/auth_alert\",\"{\"\"command\"\": \"\"summarize valida eventos, firing, cronologia, resolução e coleta final\"\", \"\"result\"\": [{\"\"session_id\"\": \"\"fdfd7283-2b60-4779-8b6e-c387b6751bf3\"\", \"\"result\"\": \"\"passed\"\"}, {\"\"session_id\"\": \"\"10a17da0-bdc9-4ff1-9ef0-7ddd285817cf\"\", \"\"result\"\": \"\"passed\"\"}]}\"\n\"R-03\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/evidence_integrity\",\"{\"\"command\"\": \"\"evidence_analysis.summarize por sessão\"\", \"\"result\"\": [{\"\"session_id\"\": \"\"fdfd7283-2b60-4779-8b6e-c387b6751bf3\"\", \"\"result\"\": \"\"passed\"\", \"\"started_at\"\": \"\"2026-11-16T22:17:05.165095+00:00\"\", \"\"completed_at\"\": \"\"2026-11-16T22:19:39.700898+00:00\"\", \"\"observations\"\": 10, \"\"successful_probes\"\": 10, \"\"invalid_login_events\"\": 14}, {\"\"session_id\"\": \"\"10a17da0-bdc9-4ff1-9ef0-7ddd285817cf\"\", \"\"result\"\": \"\"passed\"\", \"\"started_at\"\": \"\"2026-11-16T22:20:26.861220+00:00\"\", \"\"completed_at\"\": \"\"2026-11-16T22:23:08.017920+00:00\"\", \"\"observations\"\": 11, \"\"successful_probes\"\": 11, \"\"invalid_login_events\"\": 17}]}\"\n\"R-04\",\"C01\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/configuration/infra/compose.yaml\",\"linhas 77–79\",\"prometheus:\n<<: *common\nimage: prom/prometheus:v3.14.0\"\n\"R-04\",\"C01\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/configuration/infra/compose.yaml\",\"linhas 93–95\",\"grafana:\n<<: *common\nimage: grafana/grafana:13.2.1\"\n\"R-04\",\"E03\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/series.json\",\"/queries/targets · job=probe\",\"6 amostras up=0; cobertura mínima 85,71%\"\n\"R-04\",\"E05\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/session.json\",\"/13 · event=probe_outage_confirmed\",\"2026-10-26T23:37:05.016169+00:00 · probe_outage_confirmed\"\n\"R-04\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/evidence_integrity\",\"{\"\"command\"\": \"\"evidence_analysis.summarize por sessão\"\", \"\"result\"\": [{\"\"session_id\"\": \"\"fdfd7283-2b60-4779-8b6e-c387b6751bf3\"\", \"\"result\"\": \"\"passed\"\", \"\"started_at\"\": \"\"2026-11-16T22:17:05.165095+00:00\"\", \"\"completed_at\"\": \"\"2026-11-16T22:19:39.700898+00:00\"\", \"\"observations\"\": 10, \"\"successful_probes\"\": 10, \"\"invalid_login_events\"\": 14}, {\"\"session_id\"\": \"\"10a17da0-bdc9-4ff1-9ef0-7ddd285817cf\"\", \"\"result\"\": \"\"passed\"\", \"\"started_at\"\": \"\"2026-11-16T22:20:26.861220+00:00\"\", \"\"completed_at\"\": \"\"2026-11-16T22:23:08.017920+00:00\"\", \"\"observations\"\": 11, \"\"successful_probes\"\": 11, \"\"invalid_login_events\"\": 17}]}\"\n\"R-04\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/independent_monitoring\",\"{\"\"method\"\": \"\"Revisão estática e limites do escopo\"\", \"\"result\"\": \"\"Componentes executam no mesmo host.\"\"}\"\n\"R-05\",\"C01\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/configuration/infra/compose.yaml\",\"linhas 4–7\",\"driver: json-file\noptions:\nmax-size: \"\"10m\"\"\nmax-file: \"\"3\"\"\"\n\"R-05\",\"C05\",\"analysis/sprint2/sources/C05-README.md\",\"linhas 13–13\",\"Os logs continuam locais nesta etapa.\"\n\"R-05\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/logs_allowlist\",\"{\"\"command\"\": \"\"Conferência das linhas originais consultadas no Loki\"\", \"\"result\"\": {\"\"events\"\": 70, \"\"fields\"\": [\"\"correlation_id\"\", \"\"duration_ms\"\", \"\"event\"\", \"\"instance_id\"\", \"\"level\"\", \"\"service\"\", \"\"status\"\", \"\"time\"\", \"\"traffic\"\"], \"\"unexpected_fields\"\": []}}\"\n\"R-05\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/loki_query\",\"{\"\"command\"\": \"\"Loki query_range janela fixa60s\"\", \"\"result\"\": {\"\"logql\"\": \"\"{project=\\\"\"governanca-saude\\\"\",service=\\\"\"api\\\"\"}\"\", \"\"range_start\"\": \"\"2026-11-16T22:22:45.899646+00:00\"\", \"\"range_end\"\": \"\"2026-11-16T22:23:45.899646+00:00\"\", \"\"entries\"\": 70, \"\"requests\"\": 1}}\"\n\"R-05\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/loki_persistence\",\"{\"\"command\"\": \"\"Reiniciar Loki/Alloy e repetir mesma consulta/intervalo\"\", \"\"result\"\": {\"\"before\"\": 70, \"\"after\"\": 70, \"\"same_original_entries\"\": true}}\"\n\"R-05\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/retention_config\",\"{\"\"command\"\": \"\"Revisão configuração Loki validada pelo binário\"\", \"\"result\"\": {\"\"retention_hours\"\": 168, \"\"compactor_retention_enabled\"\": true, \"\"index_period_hours\"\": 24, \"\"empirical_7_days\"\": false}}\"\n\"R-05\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/evidence_integrity\",\"{\"\"command\"\": \"\"evidence_analysis.summarize por sessão\"\", \"\"result\"\": [{\"\"session_id\"\": \"\"fdfd7283-2b60-4779-8b6e-c387b6751bf3\"\", \"\"result\"\": \"\"passed\"\", \"\"started_at\"\": \"\"2026-11-16T22:17:05.165095+00:00\"\", \"\"completed_at\"\": \"\"2026-11-16T22:19:39.700898+00:00\"\", \"\"observations\"\": 10, \"\"successful_probes\"\": 10, \"\"invalid_login_events\"\": 14}, {\"\"session_id\"\": \"\"10a17da0-bdc9-4ff1-9ef0-7ddd285817cf\"\", \"\"result\"\": \"\"passed\"\", \"\"started_at\"\": \"\"2026-11-16T22:20:26.861220+00:00\"\", \"\"completed_at\"\": \"\"2026-11-16T22:23:08.017920+00:00\"\", \"\"observations\"\": 11, \"\"successful_probes\"\": 11, \"\"invalid_login_events\"\": 17}]}\"\n\"VUL-01\",\"C02\",\"analysis/sprint2/sources/C02-app.ts\",\"linhas 89–90\",\"await request.jwtVerify();\nif (!['clinical', 'probe'].includes(request.user.kind) || !request.user.sub) throw new Error('Invalid principal');\"\n\"VUL-01\",\"C02\",\"analysis/sprint2/sources/C02-app.ts\",\"linhas 98–98\",\"const record = await repository.record(request.params.id);\"\n\"VUL-01\",\"C03\",\"analysis/sprint2/sources/C03-repository.ts\",\"linhas 23–23\",\"return (await pool.query<RecordData>('SELECT id, paciente, resumo FROM prontuarios WHERE id = $1', [id])).rows[0];\"\n\"VUL-02\",\"C02\",\"analysis/sprint2/sources/C02-app.ts\",\"linhas 68–68\",\"app.post<{ Body: { username: string; password: string } }>('/auth/login', {\"\n\"VUL-02\",\"C02\",\"analysis/sprint2/sources/C02-app.ts\",\"linhas 75–78\",\"if (!professional || !valid) {\nauthFailures.labels('login').inc();\nreturn reply.code(401).send({ error: 'invalid_credentials' });\n}\"\n\"VUL-02\",\"E04\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/events.jsonl\",\"event=authentication; status=401 (respostas únicas)\",\"10 tentativas recusadas\"\n\"VUL-02\",\"E05\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/session.json\",\"/6 · event=ten_invalid_logins_completed\",\"2026-10-26T23:22:05.315123+00:00 · ten_invalid_logins_completed\"\n\"VUL-03\",\"C01\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/configuration/infra/compose.yaml\",\"linhas 14–16\",\"postgres:\n<<: *common\nimage: postgres:17.6-bookworm\"\n\"VUL-03\",\"E05\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/session.json\",\"/8 · event=postgres_outage_confirmed\",\"2026-10-26T23:27:04.964592+00:00 · postgres_outage_confirmed\"\n\"VUL-03\",\"E04\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/events.jsonl\",\"status=503; event=record_access (traffic=clinical) ou authentication\",\"23 consultas e 106 autenticações indisponíveis\"\n\"VUL-04\",\"C01\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/configuration/infra/compose.yaml\",\"linhas 77–79\",\"prometheus:\n<<: *common\nimage: prom/prometheus:v3.14.0\"\n\"VUL-04\",\"C01\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/configuration/infra/compose.yaml\",\"linhas 93–95\",\"grafana:\n<<: *common\nimage: grafana/grafana:13.2.1\"\n\"VUL-04\",\"E03\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/series.json\",\"/queries/targets · job=probe\",\"6 amostras up=0; cobertura mínima 85,71%\"\n\"VUL-04\",\"E05\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/session.json\",\"/13 · event=probe_outage_confirmed\",\"2026-10-26T23:37:05.016169+00:00 · probe_outage_confirmed\"\n\"VUL-05\",\"C01\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/configuration/infra/compose.yaml\",\"linhas 4–7\",\"driver: json-file\noptions:\nmax-size: \"\"10m\"\"\nmax-file: \"\"3\"\"\"\n\"VUL-05\",\"C05\",\"analysis/sprint2/sources/C05-README.md\",\"linhas 13–13\",\"Os logs continuam locais nesta etapa.\"\n\"INC-01\",\"E05\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/session.json\",\"/8 · event=postgres_outage_confirmed\",\"2026-10-26T23:27:04.964592+00:00 · postgres_outage_confirmed\"\n\"INC-01\",\"E05\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/session.json\",\"/9 · event=postgres_restart_requested\",\"2026-10-26T23:29:04.966495+00:00 · postgres_restart_requested\"\n\"INC-01\",\"E03\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/series.json\",\"/queries/alert_history\",\"ConsultaAssistencialIndisponivel · primeiro firing 2026-10-26T23:28:35.747000+00:00\"\n\"INC-01\",\"E03\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/series.json\",\"/queries/probe_history\",\"primeira amostra = 1 após restauração: 2026-10-26T23:29:16.790000+00:00\"\n\"INC-02\",\"E05\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/session.json\",\"/13 · event=probe_outage_confirmed\",\"2026-10-26T23:37:05.016169+00:00 · probe_outage_confirmed\"\n\"INC-02\",\"E05\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/session.json\",\"/14 · event=probe_restore_requested\",\"2026-10-26T23:38:35.018003+00:00 · probe_restore_requested\"\n\"INC-02\",\"E03\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/series.json\",\"/queries/alert_history\",\"FalhaDeColeta · primeiro firing 2026-10-26T23:38:35.747000+00:00\"\n\"INC-02\",\"E03\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/series.json\",\"/queries/targets\",\"primeira amostra = 1 após restauração: 2026-10-26T23:38:46.790000+00:00\"\n\"INC-03\",\"S3-E1-TIM\",\"evidence/sprint3/auth-01/session.json\",\"/timeline/2\",\"auth_failure_confirmed · 2026-11-16T22:18:05.241000+00:00\"\n\"INC-03\",\"S3-E1-TIM\",\"evidence/sprint3/auth-01/session.json\",\"/timeline/3\",\"auth_alert_firing · 2026-11-16T22:18:34.495000+00:00\"\n\"INC-03\",\"S3-E1-TIM\",\"evidence/sprint3/auth-01/session.json\",\"/timeline/4\",\"auth_generator_stopped · 2026-11-16T22:18:36.567839+00:00\"\n\"INC-03\",\"S3-E1-TIM\",\"evidence/sprint3/auth-01/session.json\",\"/timeline/5\",\"auth_recovery_confirmed · 2026-11-16T22:19:39.700496+00:00\"\n\"INC-03\",\"S3-E1-LOG\",\"evidence/sprint3/auth-01/events.jsonl\",\"event=authentication; status=401\",\"14 respostas recusadas; contagem por serviço/instância/correlação\"\n\"INC-03\",\"S3-E1-SER\",\"evidence/sprint3/auth-01/series.json\",\"/queries/alert_history\",\"FalhasDeLoginRepetidas em firing\"\n\"INC-04\",\"S3-E2-TIM\",\"evidence/sprint3/auth-02/session.json\",\"/timeline/2\",\"auth_failure_confirmed · 2026-11-16T22:21:26.924000+00:00\"\n\"INC-04\",\"S3-E2-TIM\",\"evidence/sprint3/auth-02/session.json\",\"/timeline/3\",\"auth_alert_firing · 2026-11-16T22:22:04.495000+00:00\"\n\"INC-04\",\"S3-E2-TIM\",\"evidence/sprint3/auth-02/session.json\",\"/timeline/4\",\"auth_generator_stopped · 2026-11-16T22:22:04.889670+00:00\"\n\"INC-04\",\"S3-E2-TIM\",\"evidence/sprint3/auth-02/session.json\",\"/timeline/5\",\"auth_recovery_confirmed · 2026-11-16T22:23:08.017535+00:00\"\n\"INC-04\",\"S3-E2-LOG\",\"evidence/sprint3/auth-02/events.jsonl\",\"event=authentication; status=401\",\"17 respostas recusadas; contagem por serviço/instância/correlação\"\n\"INC-04\",\"S3-E2-SER\",\"evidence/sprint3/auth-02/series.json\",\"/queries/alert_history\",\"FalhasDeLoginRepetidas em firing\"\n\"KPI · Disponibilidade assistencial\",\"E03\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/series.json\",\"/queries/probe_history\",\"226/234 verificações bem-sucedidas\"\n\"KPI · CPU APP-01 · média / pico\",\"E02\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/derived.json\",\"/queries/container_cpu_cores\",\"Média e máximo das amostras; denominador e conversões em §3.\"\n\"KPI · Memória APP-01 · média / pico\",\"E03\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/series.json\",\"/queries/container_memory\",\"Média e máximo das amostras; denominador e conversões em §3.\"\n\"KPI · CPU DB-01 · média / pico\",\"E02\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/derived.json\",\"/queries/container_cpu_cores\",\"Média e máximo das amostras; denominador e conversões em §3.\"\n\"KPI · Memória DB-01 · média / pico\",\"E03\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/series.json\",\"/queries/container_memory\",\"Média e máximo das amostras; denominador e conversões em §3.\"\n\"KPI · CPU HOST-01 · média / pico\",\"E02\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/derived.json\",\"/queries/host_cpu_percent\",\"Média e máximo das amostras; denominador e conversões em §3.\"\n\"KPI · Memória HOST-01 · média / pico\",\"E02\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/derived.json\",\"/queries/host_memory_percent\",\"Média e máximo das amostras; denominador e conversões em §3.\"\n\"KPI · Pico de latência p95\",\"E02\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/derived.json\",\"/queries/clinical_p95\",\"Máximo da curva p95 de cinco minutos; apenas respostas 200.\"\n\"KPI · Cobertura ao final\",\"E03\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/series.json\",\"/queries/coverage\",\"Última amostra e mínimo de lab:collection_coverage_percent.\"\n\"KPI · Alertas por criticidade\",\"E03\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/series.json\",\"/queries/alert_history\",\"Agrupamento por labels, lacuna máxima de 30 s; pending excluído.\"\n\"KRI · Vulnerabilidades por severidade\",\"C07\",\"analysis/sprint2/registers.json\",\"/vulnerabilities\",\"Contagem por severity; fontes técnicas por achado em §5.\"\n\"KRI · Ativos com maior exposição\",\"C07\",\"analysis/sprint2/registers.json\",\"/vulnerabilities\",\"Agrupamento por asset e severity, contexto de exposure; sustentação técnica em §5.\"\n\"KPI · Incidentes abertos / fechados\",\"E03\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/series.json\",\"/queries/probe_history e /queries/targets\",\"Recuperação observada após as ações de E05; timeline em §7.\"\n\"KPI · MTTD (n=2)\",\"E03\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/series.json\",\"/queries/alert_history\",\"Média da primeira amostra firing menos início confirmado em E05.\"\n\"KPI · MTTR após detecção (n=2)\",\"E03\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/series.json\",\"/queries/probe_history e /queries/targets\",\"Média da primeira amostra saudável após restauração de E05 menos detecção.\"\n\"KRI · Falhas de login no cenário\",\"E04\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/events.jsonl\",\"event=authentication; status=401\",\"Contagem de respostas únicas; intervalo de execução em E05.\"\n\"KRI · Riscos altos/críticos\",\"C07\",\"analysis/sprint2/registers.json\",\"/risks\",\"P × I: alto 10–16, crítico 17–25; 4 de 5 riscos.\"\n\"KPI · Riscos com tratamento definido\",\"C07\",\"analysis/sprint2/registers.json\",\"/risks\",\"Percentual com estratégia, ação, responsável e prazo definidos; não significa mitigação.\"\n\"S3-K01\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations\",\"Resultados técnicos, comandos e fontes do checkpoint final\"\n\"S3-K02\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations\",\"Resultados técnicos, comandos e fontes do checkpoint final\"\n\"S3-K03\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations\",\"Resultados técnicos, comandos e fontes do checkpoint final\"\n\"S3-K04\",\"C01\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/configuration/infra/compose.yaml\",\"linhas 14–16\",\"postgres:\n<<: *common\nimage: postgres:17.6-bookworm\"\n\"S3-K04\",\"E05\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/session.json\",\"/8 · event=postgres_outage_confirmed\",\"2026-10-26T23:27:04.964592+00:00 · postgres_outage_confirmed\"\n\"S3-K04\",\"E04\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/events.jsonl\",\"status=503; event=record_access (traffic=clinical) ou authentication\",\"23 consultas e 106 autenticações indisponíveis\"\n\"S3-K04\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/evidence_integrity\",\"{\"\"command\"\": \"\"evidence_analysis.summarize por sessão\"\", \"\"result\"\": [{\"\"session_id\"\": \"\"fdfd7283-2b60-4779-8b6e-c387b6751bf3\"\", \"\"result\"\": \"\"passed\"\", \"\"started_at\"\": \"\"2026-11-16T22:17:05.165095+00:00\"\", \"\"completed_at\"\": \"\"2026-11-16T22:19:39.700898+00:00\"\", \"\"observations\"\": 10, \"\"successful_probes\"\": 10, \"\"invalid_login_events\"\": 14}, {\"\"session_id\"\": \"\"10a17da0-bdc9-4ff1-9ef0-7ddd285817cf\"\", \"\"result\"\": \"\"passed\"\", \"\"started_at\"\": \"\"2026-11-16T22:20:26.861220+00:00\"\", \"\"completed_at\"\": \"\"2026-11-16T22:23:08.017920+00:00\"\", \"\"observations\"\": 11, \"\"successful_probes\"\": 11, \"\"invalid_login_events\"\": 17}]}\"\n\"S3-K04\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/backup_restore\",\"{\"\"method\"\": \"\"Revisão estática e limites do escopo\"\", \"\"result\"\": \"\"Nenhum ensaio de restauração de backup realizado.\"\"}\"\n\"S3-K04\",\"C02\",\"analysis/sprint2/sources/C02-app.ts\",\"linhas 89–90\",\"await request.jwtVerify();\nif (!['clinical', 'probe'].includes(request.user.kind) || !request.user.sub) throw new Error('Invalid principal');\"\n\"S3-K04\",\"C02\",\"analysis/sprint2/sources/C02-app.ts\",\"linhas 98–98\",\"const record = await repository.record(request.params.id);\"\n\"S3-K04\",\"C03\",\"analysis/sprint2/sources/C03-repository.ts\",\"linhas 23–23\",\"return (await pool.query<RecordData>('SELECT id, paciente, resumo FROM prontuarios WHERE id = $1', [id])).rows[0];\"\n\"S3-K04\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/authenticated_flow\",\"{\"\"command\"\": \"\"npm run check; GET /prontuarios/1 sem JWT\"\", \"\"result\"\": {\"\"valid_flow\"\": \"\"Login e consulta funcionam; token e conteúdo omitidos\"\", \"\"unauthenticated_status\"\": 401}}\"\n\"S3-K04\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/db_read_only\",\"{\"\"command\"\": \"\"SELECT has_table_privilege clinical_reader SELECT/INSERT/UPDATE/DELETE\"\", \"\"result\"\": \"\"t|f|f|f\"\"}\"\n\"S3-K04\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/record_authorization\",\"{\"\"method\"\": \"\"Revisão estática e limites do escopo\"\", \"\"result\"\": \"\"API valida JWT sem vínculo profissional-prontuário.\"\"}\"\n\"S3-K04\",\"C02\",\"analysis/sprint2/sources/C02-app.ts\",\"linhas 68–68\",\"app.post<{ Body: { username: string; password: string } }>('/auth/login', {\"\n\"S3-K04\",\"C02\",\"analysis/sprint2/sources/C02-app.ts\",\"linhas 75–78\",\"if (!professional || !valid) {\nauthFailures.labels('login').inc();\nreturn reply.code(401).send({ error: 'invalid_credentials' });\n}\"\n\"S3-K04\",\"E04\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/events.jsonl\",\"event=authentication; status=401 (respostas únicas)\",\"10 tentativas recusadas\"\n\"S3-K04\",\"E05\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/session.json\",\"/6 · event=ten_invalid_logins_completed\",\"2026-10-26T23:22:05.315123+00:00 · ten_invalid_logins_completed\"\n\"S3-K04\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/rate_limiting\",\"{\"\"method\"\": \"\"Revisão estática e limites do escopo\"\", \"\"result\"\": \"\"Sem limite; ensaios observaram respostas401 repetidas, sem429.\"\"}\"\n\"S3-K04\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/auth_alert\",\"{\"\"command\"\": \"\"summarize valida eventos, firing, cronologia, resolução e coleta final\"\", \"\"result\"\": [{\"\"session_id\"\": \"\"fdfd7283-2b60-4779-8b6e-c387b6751bf3\"\", \"\"result\"\": \"\"passed\"\"}, {\"\"session_id\"\": \"\"10a17da0-bdc9-4ff1-9ef0-7ddd285817cf\"\", \"\"result\"\": \"\"passed\"\"}]}\"\n\"S3-K04\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/evidence_integrity\",\"{\"\"command\"\": \"\"evidence_analysis.summarize por sessão\"\", \"\"result\"\": [{\"\"session_id\"\": \"\"fdfd7283-2b60-4779-8b6e-c387b6751bf3\"\", \"\"result\"\": \"\"passed\"\", \"\"started_at\"\": \"\"2026-11-16T22:17:05.165095+00:00\"\", \"\"completed_at\"\": \"\"2026-11-16T22:19:39.700898+00:00\"\", \"\"observations\"\": 10, \"\"successful_probes\"\": 10, \"\"invalid_login_events\"\": 14}, {\"\"session_id\"\": \"\"10a17da0-bdc9-4ff1-9ef0-7ddd285817cf\"\", \"\"result\"\": \"\"passed\"\", \"\"started_at\"\": \"\"2026-11-16T22:20:26.861220+00:00\"\", \"\"completed_at\"\": \"\"2026-11-16T22:23:08.017920+00:00\"\", \"\"observations\"\": 11, \"\"successful_probes\"\": 11, \"\"invalid_login_events\"\": 17}]}\"\n\"S3-K04\",\"C01\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/configuration/infra/compose.yaml\",\"linhas 77–79\",\"prometheus:\n<<: *common\nimage: prom/prometheus:v3.14.0\"\n\"S3-K04\",\"C01\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/configuration/infra/compose.yaml\",\"linhas 93–95\",\"grafana:\n<<: *common\nimage: grafana/grafana:13.2.1\"\n\"S3-K04\",\"E03\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/series.json\",\"/queries/targets · job=probe\",\"6 amostras up=0; cobertura mínima 85,71%\"\n\"S3-K04\",\"E05\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/session.json\",\"/13 · event=probe_outage_confirmed\",\"2026-10-26T23:37:05.016169+00:00 · probe_outage_confirmed\"\n\"S3-K04\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/evidence_integrity\",\"{\"\"command\"\": \"\"evidence_analysis.summarize por sessão\"\", \"\"result\"\": [{\"\"session_id\"\": \"\"fdfd7283-2b60-4779-8b6e-c387b6751bf3\"\", \"\"result\"\": \"\"passed\"\", \"\"started_at\"\": \"\"2026-11-16T22:17:05.165095+00:00\"\", \"\"completed_at\"\": \"\"2026-11-16T22:19:39.700898+00:00\"\", \"\"observations\"\": 10, \"\"successful_probes\"\": 10, \"\"invalid_login_events\"\": 14}, {\"\"session_id\"\": \"\"10a17da0-bdc9-4ff1-9ef0-7ddd285817cf\"\", \"\"result\"\": \"\"passed\"\", \"\"started_at\"\": \"\"2026-11-16T22:20:26.861220+00:00\"\", \"\"completed_at\"\": \"\"2026-11-16T22:23:08.017920+00:00\"\", \"\"observations\"\": 11, \"\"successful_probes\"\": 11, \"\"invalid_login_events\"\": 17}]}\"\n\"S3-K04\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/independent_monitoring\",\"{\"\"method\"\": \"\"Revisão estática e limites do escopo\"\", \"\"result\"\": \"\"Componentes executam no mesmo host.\"\"}\"\n\"S3-K04\",\"C01\",\"evidence/rejected/refinamento-sprint1/experiment-ba3b1508-8edd-4604-a1a1-5a40c599925e/configuration/infra/compose.yaml\",\"linhas 4–7\",\"driver: json-file\noptions:\nmax-size: \"\"10m\"\"\nmax-file: \"\"3\"\"\"\n\"S3-K04\",\"C05\",\"analysis/sprint2/sources/C05-README.md\",\"linhas 13–13\",\"Os logs continuam locais nesta etapa.\"\n\"S3-K04\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/logs_allowlist\",\"{\"\"command\"\": \"\"Conferência das linhas originais consultadas no Loki\"\", \"\"result\"\": {\"\"events\"\": 70, \"\"fields\"\": [\"\"correlation_id\"\", \"\"duration_ms\"\", \"\"event\"\", \"\"instance_id\"\", \"\"level\"\", \"\"service\"\", \"\"status\"\", \"\"time\"\", \"\"traffic\"\"], \"\"unexpected_fields\"\": []}}\"\n\"S3-K04\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/loki_query\",\"{\"\"command\"\": \"\"Loki query_range janela fixa60s\"\", \"\"result\"\": {\"\"logql\"\": \"\"{project=\\\"\"governanca-saude\\\"\",service=\\\"\"api\\\"\"}\"\", \"\"range_start\"\": \"\"2026-11-16T22:22:45.899646+00:00\"\", \"\"range_end\"\": \"\"2026-11-16T22:23:45.899646+00:00\"\", \"\"entries\"\": 70, \"\"requests\"\": 1}}\"\n\"S3-K04\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/loki_persistence\",\"{\"\"command\"\": \"\"Reiniciar Loki/Alloy e repetir mesma consulta/intervalo\"\", \"\"result\"\": {\"\"before\"\": 70, \"\"after\"\": 70, \"\"same_original_entries\"\": true}}\"\n\"S3-K04\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/retention_config\",\"{\"\"command\"\": \"\"Revisão configuração Loki validada pelo binário\"\", \"\"result\"\": {\"\"retention_hours\"\": 168, \"\"compactor_retention_enabled\"\": true, \"\"index_period_hours\"\": 24, \"\"empirical_7_days\"\": false}}\"\n\"S3-K04\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations/evidence_integrity\",\"{\"\"command\"\": \"\"evidence_analysis.summarize por sessão\"\", \"\"result\"\": [{\"\"session_id\"\": \"\"fdfd7283-2b60-4779-8b6e-c387b6751bf3\"\", \"\"result\"\": \"\"passed\"\", \"\"started_at\"\": \"\"2026-11-16T22:17:05.165095+00:00\"\", \"\"completed_at\"\": \"\"2026-11-16T22:19:39.700898+00:00\"\", \"\"observations\"\": 10, \"\"successful_probes\"\": 10, \"\"invalid_login_events\"\": 14}, {\"\"session_id\"\": \"\"10a17da0-bdc9-4ff1-9ef0-7ddd285817cf\"\", \"\"result\"\": \"\"passed\"\", \"\"started_at\"\": \"\"2026-11-16T22:20:26.861220+00:00\"\", \"\"completed_at\"\": \"\"2026-11-16T22:23:08.017920+00:00\"\", \"\"observations\"\": 11, \"\"successful_probes\"\": 11, \"\"invalid_login_events\"\": 17}]}\"\n\"S3-K05\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations\",\"Resultados técnicos, comandos e fontes do checkpoint final\"\n\"S3-K06\",\"S3-VAL\",\"evidence/sprint3/validation/runtime.json\",\"/observations\",\"Resultados técnicos, comandos e fontes do checkpoint final\"\n\"S3-K07\",\"S3-E1-TIM\",\"evidence/sprint3/auth-01/session.json\",\"/timeline/2\",\"auth_failure_confirmed · 2026-11-16T22:18:05.241000+00:00\"\n\"S3-K07\",\"S3-E1-TIM\",\"evidence/sprint3/auth-01/session.json\",\"/timeline/3\",\"auth_alert_firing · 2026-11-16T22:18:34.495000+00:00\"\n\"S3-K07\",\"S3-E1-TIM\",\"evidence/sprint3/auth-01/session.json\",\"/timeline/4\",\"auth_generator_stopped · 2026-11-16T22:18:36.567839+00:00\"\n\"S3-K07\",\"S3-E1-TIM\",\"evidence/sprint3/auth-01/session.json\",\"/timeline/5\",\"auth_recovery_confirmed · 2026-11-16T22:19:39.700496+00:00\"\n\"S3-K07\",\"S3-E1-LOG\",\"evidence/sprint3/auth-01/events.jsonl\",\"event=authentication; status=401\",\"14 respostas recusadas; contagem por serviço/instância/correlação\"\n\"S3-K07\",\"S3-E1-SER\",\"evidence/sprint3/auth-01/series.json\",\"/queries/alert_history\",\"FalhasDeLoginRepetidas em firing\"\n\"S3-K07\",\"S3-E2-TIM\",\"evidence/sprint3/auth-02/session.json\",\"/timeline/2\",\"auth_failure_confirmed · 2026-11-16T22:21:26.924000+00:00\"\n\"S3-K07\",\"S3-E2-TIM\",\"evidence/sprint3/auth-02/session.json\",\"/timeline/3\",\"auth_alert_firing · 2026-11-16T22:22:04.495000+00:00\"\n\"S3-K07\",\"S3-E2-TIM\",\"evidence/sprint3/auth-02/session.json\",\"/timeline/4\",\"auth_generator_stopped · 2026-11-16T22:22:04.889670+00:00\"\n\"S3-K07\",\"S3-E2-TIM\",\"evidence/sprint3/auth-02/session.json\",\"/timeline/5\",\"auth_recovery_confirmed · 2026-11-16T22:23:08.017535+00:00\"\n\"S3-K07\",\"S3-E2-LOG\",\"evidence/sprint3/auth-02/events.jsonl\",\"event=authentication; status=401\",\"17 respostas recusadas; contagem por serviço/instância/correlação\"\n\"S3-K07\",\"S3-E2-SER\",\"evidence/sprint3/auth-02/series.json\",\"/queries/alert_history\",\"FalhasDeLoginRepetidas em firing\"\n\"S3-K08\",\"S3-E1-TIM\",\"evidence/sprint3/auth-01/session.json\",\"/timeline/2\",\"auth_failure_confirmed · 2026-11-16T22:18:05.241000+00:00\"\n\"S3-K08\",\"S3-E1-TIM\",\"evidence/sprint3/auth-01/session.json\",\"/timeline/3\",\"auth_alert_firing · 2026-11-16T22:18:34.495000+00:00\"\n\"S3-K08\",\"S3-E1-TIM\",\"evidence/sprint3/auth-01/session.json\",\"/timeline/4\",\"auth_generator_stopped · 2026-11-16T22:18:36.567839+00:00\"\n\"S3-K08\",\"S3-E1-TIM\",\"evidence/sprint3/auth-01/session.json\",\"/timeline/5\",\"auth_recovery_confirmed · 2026-11-16T22:19:39.700496+00:00\"\n\"S3-K08\",\"S3-E1-LOG\",\"evidence/sprint3/auth-01/events.jsonl\",\"event=authentication; status=401\",\"14 respostas recusadas; contagem por serviço/instância/correlação\"\n\"S3-K08\",\"S3-E1-SER\",\"evidence/sprint3/auth-01/series.json\",\"/queries/alert_history\",\"FalhasDeLoginRepetidas em firing\"\n\"S3-K08\",\"S3-E2-TIM\",\"evidence/sprint3/auth-02/session.json\",\"/timeline/2\",\"auth_failure_confirmed · 2026-11-16T22:21:26.924000+00:00\"\n\"S3-K08\",\"S3-E2-TIM\",\"evidence/sprint3/auth-02/session.json\",\"/timeline/3\",\"auth_alert_firing · 2026-11-16T22:22:04.495000+00:00\"\n\"S3-K08\",\"S3-E2-TIM\",\"evidence/sprint3/auth-02/session.json\",\"/timeline/4\",\"auth_generator_stopped · 2026-11-16T22:22:04.889670+00:00\"\n\"S3-K08\",\"S3-E2-TIM\",\"evidence/sprint3/auth-02/session.json\",\"/timeline/5\",\"auth_recovery_confirmed · 2026-11-16T22:23:08.017535+00:00\"\n\"S3-K08\",\"S3-E2-LOG\",\"evidence/sprint3/auth-02/events.jsonl\",\"event=authentication; status=401\",\"17 respostas recusadas; contagem por serviço/instância/correlação\"\n\"S3-K08\",\"S3-E2-SER\",\"evidence/sprint3/auth-02/series.json\",\"/queries/alert_history\",\"FalhasDeLoginRepetidas em firing\"\n\"S3-K09\",\"S3-E1-TIM\",\"evidence/sprint3/auth-01/session.json\",\"/timeline/2\",\"auth_failure_confirmed · 2026-11-16T22:18:05.241000+00:00\"\n\"S3-K09\",\"S3-E1-TIM\",\"evidence/sprint3/auth-01/session.json\",\"/timeline/3\",\"auth_alert_firing · 2026-11-16T22:18:34.495000+00:00\"\n\"S3-K09\",\"S3-E1-TIM\",\"evidence/sprint3/auth-01/session.json\",\"/timeline/4\",\"auth_generator_stopped · 2026-11-16T22:18:36.567839+00:00\"\n\"S3-K09\",\"S3-E1-TIM\",\"evidence/sprint3/auth-01/session.json\",\"/timeline/5\",\"auth_recovery_confirmed · 2026-11-16T22:19:39.700496+00:00\"\n\"S3-K09\",\"S3-E1-LOG\",\"evidence/sprint3/auth-01/events.jsonl\",\"event=authentication; status=401\",\"14 respostas recusadas; contagem por serviço/instância/correlação\"\n\"S3-K09\",\"S3-E1-SER\",\"evidence/sprint3/auth-01/series.json\",\"/queries/alert_history\",\"FalhasDeLoginRepetidas em firing\"\n\"S3-K09\",\"S3-E2-TIM\",\"evidence/sprint3/auth-02/session.json\",\"/timeline/2\",\"auth_failure_confirmed · 2026-11-16T22:21:26.924000+00:00\"\n\"S3-K09\",\"S3-E2-TIM\",\"evidence/sprint3/auth-02/session.json\",\"/timeline/3\",\"auth_alert_firing · 2026-11-16T22:22:04.495000+00:00\"\n\"S3-K09\",\"S3-E2-TIM\",\"evidence/sprint3/auth-02/session.json\",\"/timeline/4\",\"auth_generator_stopped · 2026-11-16T22:22:04.889670+00:00\"\n\"S3-K09\",\"S3-E2-TIM\",\"evidence/sprint3/auth-02/session.json\",\"/timeline/5\",\"auth_recovery_confirmed · 2026-11-16T22:23:08.017535+00:00\"\n\"S3-K09\",\"S3-E2-LOG\",\"evidence/sprint3/auth-02/events.jsonl\",\"event=authentication; status=401\",\"17 respostas recusadas; contagem por serviço/instância/correlação\"\n\"S3-K09\",\"S3-E2-SER\",\"evidence/sprint3/auth-02/series.json\",\"/queries/alert_history\",\"FalhasDeLoginRepetidas em firing\"\n\"S3-K10\",\"S3-E1-TIM\",\"evidence/sprint3/auth-01/session.json\",\"/timeline/2\",\"auth_failure_confirmed · 2026-11-16T22:18:05.241000+00:00\"\n\"S3-K10\",\"S3-E1-TIM\",\"evidence/sprint3/auth-01/session.json\",\"/timeline/3\",\"auth_alert_firing · 2026-11-16T22:18:34.495000+00:00\"\n\"S3-K10\",\"S3-E1-TIM\",\"evidence/sprint3/auth-01/session.json\",\"/timeline/4\",\"auth_generator_stopped · 2026-11-16T22:18:36.567839+00:00\"\n\"S3-K10\",\"S3-E1-TIM\",\"evidence/sprint3/auth-01/session.json\",\"/timeline/5\",\"auth_recovery_confirmed · 2026-11-16T22:19:39.700496+00:00\"\n\"S3-K10\",\"S3-E1-LOG\",\"evidence/sprint3/auth-01/events.jsonl\",\"event=authentication; status=401\",\"14 respostas recusadas; contagem por serviço/instância/correlação\"\n\"S3-K10\",\"S3-E1-SER\",\"evidence/sprint3/auth-01/series.json\",\"/queries/alert_history\",\"FalhasDeLoginRepetidas em firing\"\n\"S3-K10\",\"S3-E2-TIM\",\"evidence/sprint3/auth-02/session.json\",\"/timeline/2\",\"auth_failure_confirmed · 2026-11-16T22:21:26.924000+00:00\"\n\"S3-K10\",\"S3-E2-TIM\",\"evidence/sprint3/auth-02/session.json\",\"/timeline/3\",\"auth_alert_firing · 2026-11-16T22:22:04.495000+00:00\"\n\"S3-K10\",\"S3-E2-TIM\",\"evidence/sprint3/auth-02/session.json\",\"/timeline/4\",\"auth_generator_stopped · 2026-11-16T22:22:04.889670+00:00\"\n\"S3-K10\",\"S3-E2-TIM\",\"evidence/sprint3/auth-02/session.json\",\"/timeline/5\",\"auth_recovery_confirmed · 2026-11-16T22:23:08.017535+00:00\"\n\"S3-K10\",\"S3-E2-LOG\",\"evidence/sprint3/auth-02/events.jsonl\",\"event=authentication; status=401\",\"17 respostas recusadas; contagem por serviço/instância/correlação\"\n\"S3-K10\",\"S3-E2-SER\",\"evidence/sprint3/auth-02/series.json\",\"/queries/alert_history\",\"FalhasDeLoginRepetidas em firing\"\n\"S3-K11\",\"S3-E1-TIM\",\"evidence/sprint3/auth-01/session.json\",\"/timeline/2\",\"auth_failure_confirmed · 2026-11-16T22:18:05.241000+00:00\"\n\"S3-K11\",\"S3-E1-TIM\",\"evidence/sprint3/auth-01/session.json\",\"/timeline/3\",\"auth_alert_firing · 2026-11-16T22:18:34.495000+00:00\"\n\"S3-K11\",\"S3-E1-TIM\",\"evidence/sprint3/auth-01/session.json\",\"/timeline/4\",\"auth_generator_stopped · 2026-11-16T22:18:36.567839+00:00\"\n\"S3-K11\",\"S3-E1-TIM\",\"evidence/sprint3/auth-01/session.json\",\"/timeline/5\",\"auth_recovery_confirmed · 2026-11-16T22:19:39.700496+00:00\"\n\"S3-K11\",\"S3-E1-LOG\",\"evidence/sprint3/auth-01/events.jsonl\",\"event=authentication; status=401\",\"14 respostas recusadas; contagem por serviço/instância/correlação\"\n\"S3-K11\",\"S3-E1-SER\",\"evidence/sprint3/auth-01/series.json\",\"/queries/alert_history\",\"FalhasDeLoginRepetidas em firing\"\n\"S3-K11\",\"S3-E2-TIM\",\"evidence/sprint3/auth-02/session.json\",\"/timeline/2\",\"auth_failure_confirmed · 2026-11-16T22:21:26.924000+00:00\"\n\"S3-K11\",\"S3-E2-TIM\",\"evidence/sprint3/auth-02/session.json\",\"/timeline/3\",\"auth_alert_firing · 2026-11-16T22:22:04.495000+00:00\"\n\"S3-K11\",\"S3-E2-TIM\",\"evidence/sprint3/auth-02/session.json\",\"/timeline/4\",\"auth_generator_stopped · 2026-11-16T22:22:04.889670+00:00\"\n\"S3-K11\",\"S3-E2-TIM\",\"evidence/sprint3/auth-02/session.json\",\"/timeline/5\",\"auth_recovery_confirmed · 2026-11-16T22:23:08.017535+00:00\"\n\"S3-K11\",\"S3-E2-LOG\",\"evidence/sprint3/auth-02/events.jsonl\",\"event=authentication; status=401\",\"17 respostas recusadas; contagem por serviço/instância/correlação\"\n\"S3-K11\",\"S3-E2-SER\",\"evidence/sprint3/auth-02/series.json\",\"/queries/alert_history\",\"FalhasDeLoginRepetidas em firing\"\n\"S3-K12\",\"S3-E1-TIM\",\"evidence/sprint3/auth-01/session.json\",\"/timeline/2\",\"auth_failure_confirmed · 2026-11-16T22:18:05.241000+00:00\"\n\"S3-K12\",\"S3-E1-TIM\",\"evidence/sprint3/auth-01/session.json\",\"/timeline/3\",\"auth_alert_firing · 2026-11-16T22:18:34.495000+00:00\"\n\"S3-K12\",\"S3-E1-TIM\",\"evidence/sprint3/auth-01/session.json\",\"/timeline/4\",\"auth_generator_stopped · 2026-11-16T22:18:36.567839+00:00\"\n\"S3-K12\",\"S3-E1-TIM\",\"evidence/sprint3/auth-01/session.json\",\"/timeline/5\",\"auth_recovery_confirmed · 2026-11-16T22:19:39.700496+00:00\"\n\"S3-K12\",\"S3-E1-LOG\",\"evidence/sprint3/auth-01/events.jsonl\",\"event=authentication; status=401\",\"14 respostas recusadas; contagem por serviço/instância/correlação\"\n\"S3-K12\",\"S3-E1-SER\",\"evidence/sprint3/auth-01/series.json\",\"/queries/alert_history\",\"FalhasDeLoginRepetidas em firing\"\n\"S3-K12\",\"S3-E2-TIM\",\"evidence/sprint3/auth-02/session.json\",\"/timeline/2\",\"auth_failure_confirmed · 2026-11-16T22:21:26.924000+00:00\"\n\"S3-K12\",\"S3-E2-TIM\",\"evidence/sprint3/auth-02/session.json\",\"/timeline/3\",\"auth_alert_firing · 2026-11-16T22:22:04.495000+00:00\"\n\"S3-K12\",\"S3-E2-TIM\",\"evidence/sprint3/auth-02/session.json\",\"/timeline/4\",\"auth_generator_stopped · 2026-11-16T22:22:04.889670+00:00\"\n\"S3-K12\",\"S3-E2-TIM\",\"evidence/sprint3/auth-02/session.json\",\"/timeline/5\",\"auth_recovery_confirmed · 2026-11-16T22:23:08.017535+00:00\"\n\"S3-K12\",\"S3-E2-LOG\",\"evidence/sprint3/auth-02/events.jsonl\",\"event=authentication; status=401\",\"17 respostas recusadas; contagem por serviço/instância/correlação\"\n\"S3-K12\",\"S3-E2-SER\",\"evidence/sprint3/auth-02/series.json\",\"/queries/alert_history\",\"FalhasDeLoginRepetidas em firing\""
+            }
+          ],
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "sprint2-analysis"
+          },
+          "description": "Fonte: analysis/sprint{2,3}/analysis.json · sources e technical_evidence. Recorte: S2 26/10/2026 e S3 16/11/2026 · n=275 referências. Meta/limiar: Sem limiar definido. Responsável: Operação / Segurança de TI. Decisão: Localizar a observação pelo ID do registro."
+        },
+        {
+          "id": 404,
+          "title": "Indicadores Sprint 3 · cálculo e decisão",
+          "type": "table",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "sprint2-analysis"
+          },
+          "gridPos": {
+            "x": 0,
+            "y": 53,
+            "w": 24,
+            "h": 32
+          },
+          "description": "Avaliação em 2026-11-16T22:24:19.831708+00:00. Diretriz interna do projeto; não representa certificação ou conformidade legal. Recortes fixos: INC-03: 2026-11-16T22:17:05.165095+00:00 a 2026-11-16T22:19:39.700898+00:00; INC-04: 2026-11-16T22:20:26.861220+00:00 a 2026-11-16T22:23:08.017920+00:00. O seletor de tempo afeta somente painéis de operação e logs. Fonte: analysis/sprint3/analysis.json · indicators[]. Recorte: checkpoint de 16/11/2026 · n=12. Meta/limiar: Sem limiar definido. Responsável: Operação / Segurança de TI. Decisão: Consultar a fórmula e a decisão de cada indicador.",
+          "targets": [
+            {
+              "refId": "A",
+              "datasource": {
+                "type": "grafana-testdata-datasource",
+                "uid": "sprint2-analysis"
+              },
+              "scenarioId": "csv_content",
+              "csvContent": "\"Indicador\",\"Resultado\",\"Meta / limiar\",\"Fórmula\",\"Decisão\"\n\"Controles implementados / aplicáveis\",\"6/10 · 60.0%\",\"100%\",\"100 × implementados / aplicáveis; parciais não contam como implementados\",\"Priorizar gaps; não representa conformidade legal.\"\n\"Controles parciais / pendentes\",\"0 / 4\",\"0 / 0\",\"Contagem por status observado\",\"Executar ações pendentes com evidência.\"\n\"Gaps críticos\",\"4\",\"0\",\"Controles incompletos associados a riscos altos/críticos\",\"Prioridade de tratamento; não soma riscos duplicados.\"\n\"Riscos inerentes / residuais altos e críticos\",\"4 / 4\",\"Redução sustentada por controle efetivo\",\"Quantidade de riscos com P × I ≥ 10 em cada avaliação\",\"Manter classificação conservadora; detecção não evita comprometimento.\"\n\"Riscos com tratamento definido\",\"100%\",\"100%\",\"100 × riscos com ações / riscos registrados\",\"Tratamento definido não significa concluído.\"\n\"Ações concluídas / total\",\"4/10\",\"Concluir conforme prioridades e prazos\",\"Contagem de ações com verificações de conclusão\",\"Preservar pendências preventivas e de continuidade.\"\n\"Incidentes de autenticação abertos / fechados\",\"0 / 2\",\"0 abertos ao final\",\"Status após confirmação de resolução; n=2\",\"Duas simulações; sem taxa de incidentes reais.\"\n\"MTTD · autenticação\",\"33.41 s\",\"≤120 s (limite do ensaio)\",\"Média(primeiro firing − primeiro 401), n=2\",\"Verificar atraso de coleta e avaliação da regra.\"\n\"MTTR simulado · autenticação\",\"64.36 s\",\"Encerramento confirmado\",\"Média(encerramento confirmado − primeiro firing), n=2\",\"Inclui janela de 60 s sem falhas; não mede recuperação de indisponibilidade.\"\n\"Tempo até ação automatizada\",\"1.23 s\",\"Ação posterior à detecção\",\"Média(interrupção do gerador − primeiro firing), n=2\",\"Não interpretar como reação humana.\"\n\"Falhas de login confirmadas nos logs\",\"31\",\"Investigar ≥5 estimadas/min\",\"Respostas authentication 401 únicas por serviço/instância/correlação\",\"Correlacionar contador com eventos; sem atribuição de origem.\"\n\"Alertas de segurança por criticidade\",\"Aviso: 2\",\"Dois disparos no ensaio\",\"Um episódio confirmado por simulação\",\"Distinguir episódios de amostras de firing.\"",
+              "dropPercent": 0
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "noValue": "—",
+              "unit": "short",
+              "decimals": 0,
+              "custom": {
+                "minWidth": 50,
+                "align": "auto",
+                "wrapText": true,
+                "wrapHeaderText": true,
+                "cellOptions": {
+                  "type": "auto"
+                },
+                "inspect": false
+              }
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Indicador"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 240
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Resultado"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 160
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Meta / limiar"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 180
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Fórmula"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 300
+                  }
+                ]
+              }
+            ]
+          },
+          "options": {
+            "showHeader": true,
+            "cellHeight": "sm",
+            "footer": {
+              "show": false
+            }
+          },
+          "links": [
+            {
+              "title": "Consultar fontes e localizadores",
+              "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
+              "targetBlank": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 999,
+      "title": "Catálogo e histórico da Sprint 2",
+      "type": "row",
+      "collapsed": true,
+      "gridPos": {
+        "x": 0,
+        "y": 33,
+        "w": 24,
+        "h": 1
+      },
+      "panels": [
+        {
+          "id": 1101,
+          "title": "Histórico Sprint 2 · Riscos altos e críticos",
+          "type": "stat",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "sprint2-analysis"
+          },
+          "gridPos": {
+            "x": 0,
+            "y": 34,
+            "w": 24,
+            "h": 4
+          },
+          "description": "Recorte fixo: 26/10/2026, 19:57–20:57 (UTC−03). Valores derivados das fontes preservadas; avaliações de risco são qualitativas. O seletor de tempo não altera este recorte. Fonte: analysis/sprint2/analysis.json · registros e catálogo preservados. Recorte: baseline 21/10/2026 e experimento 26/10/2026. Meta/limiar: Sem limiar definido. Responsável: Operação de TI. Decisão: Consultar os IDs de origem e a interpretação do indicador.",
+          "targets": [
+            {
+              "refId": "A",
+              "datasource": {
+                "type": "grafana-testdata-datasource",
+                "uid": "sprint2-analysis"
+              },
+              "scenarioId": "csv_content",
+              "csvContent": "\"Riscos\"\n\"4\"",
+              "dropPercent": 0
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "noValue": "—",
+              "unit": "short",
+              "decimals": 0,
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green",
+                    "value": null
+                  },
+                  {
+                    "color": "red",
+                    "value": 1
+                  }
+                ]
+              }
+            },
+            "overrides": []
+          },
+          "options": {
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "fields": "",
+              "values": false
+            },
+            "colorMode": "value",
+            "graphMode": "none",
+            "textMode": "auto",
+            "orientation": "auto"
+          },
+          "links": [
+            {
+              "title": "Consultar fontes e localizadores",
+              "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
+              "targetBlank": false
+            }
+          ]
+        },
+        {
+          "id": 1102,
+          "title": "Histórico Sprint 2 · Vulnerabilidades altas",
+          "type": "stat",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "sprint2-analysis"
+          },
+          "gridPos": {
+            "x": 0,
+            "y": 38,
+            "w": 24,
+            "h": 4
+          },
+          "description": "Recorte fixo: 26/10/2026, 19:57–20:57 (UTC−03). Valores derivados das fontes preservadas; avaliações de risco são qualitativas. O seletor de tempo não altera este recorte. Fonte: analysis/sprint2/analysis.json · registros e catálogo preservados. Recorte: baseline 21/10/2026 e experimento 26/10/2026. Meta/limiar: Sem limiar definido. Responsável: Operação de TI. Decisão: Consultar os IDs de origem e a interpretação do indicador.",
+          "targets": [
+            {
+              "refId": "A",
+              "datasource": {
+                "type": "grafana-testdata-datasource",
+                "uid": "sprint2-analysis"
+              },
+              "scenarioId": "csv_content",
+              "csvContent": "\"Achados\"\n\"2\"",
+              "dropPercent": 0
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "noValue": "—",
+              "unit": "short",
+              "decimals": 0,
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green",
+                    "value": null
+                  },
+                  {
+                    "color": "red",
+                    "value": 1
+                  }
+                ]
+              }
+            },
+            "overrides": []
+          },
+          "options": {
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "fields": "",
+              "values": false
+            },
+            "colorMode": "value",
+            "graphMode": "none",
+            "textMode": "auto",
+            "orientation": "auto"
+          },
+          "links": [
+            {
+              "title": "Consultar fontes e localizadores",
+              "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
+              "targetBlank": false
+            }
+          ]
+        },
+        {
+          "id": 1103,
+          "title": "Histórico Sprint 2 · Incidentes · situação final",
+          "type": "stat",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "sprint2-analysis"
+          },
+          "gridPos": {
+            "x": 0,
+            "y": 42,
+            "w": 24,
+            "h": 4
+          },
+          "description": "Recorte fixo: 26/10/2026, 19:57–20:57 (UTC−03). Valores derivados das fontes preservadas; avaliações de risco são qualitativas. O seletor de tempo não altera este recorte. Fonte: analysis/sprint2/analysis.json · registros e catálogo preservados. Recorte: baseline 21/10/2026 e experimento 26/10/2026. Meta/limiar: Sem limiar definido. Responsável: Operação de TI. Decisão: Consultar os IDs de origem e a interpretação do indicador.",
+          "targets": [
+            {
+              "refId": "A",
+              "datasource": {
+                "type": "grafana-testdata-datasource",
+                "uid": "sprint2-analysis"
+              },
+              "scenarioId": "csv_content",
+              "csvContent": "\"Abertos\",\"Fechados\"\n\"0\",\"2\"",
+              "dropPercent": 0
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "noValue": "—",
+              "unit": "short",
+              "decimals": 0,
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "blue",
+                    "value": null
+                  }
+                ]
+              }
+            },
+            "overrides": []
+          },
+          "options": {
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "fields": "",
+              "values": false
+            },
+            "colorMode": "value",
+            "graphMode": "none",
+            "textMode": "auto",
+            "orientation": "auto"
+          },
+          "links": [
+            {
+              "title": "Consultar fontes e localizadores",
+              "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
+              "targetBlank": false
+            }
+          ]
+        },
+        {
+          "id": 1104,
+          "title": "Histórico Sprint 2 · MTTD · 2 incidentes",
+          "type": "stat",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "sprint2-analysis"
+          },
+          "gridPos": {
+            "x": 0,
+            "y": 46,
+            "w": 24,
+            "h": 4
+          },
+          "description": "Recorte fixo: 26/10/2026, 19:57–20:57 (UTC−03). Valores derivados das fontes preservadas; avaliações de risco são qualitativas. O seletor de tempo não altera este recorte. Fonte: analysis/sprint2/analysis.json · registros e catálogo preservados. Recorte: baseline 21/10/2026 e experimento 26/10/2026. Meta/limiar: Sem limiar definido. Responsável: Operação de TI. Decisão: Consultar os IDs de origem e a interpretação do indicador.",
+          "targets": [
+            {
+              "refId": "A",
+              "datasource": {
+                "type": "grafana-testdata-datasource",
+                "uid": "sprint2-analysis"
+              },
+              "scenarioId": "csv_content",
+              "csvContent": "\"Detecção\"\n\"90.75661945343018\"",
+              "dropPercent": 0
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "noValue": "—",
+              "unit": "suffix:s",
+              "decimals": 1,
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green",
+                    "value": null
+                  },
+                  {
+                    "color": "red",
+                    "value": 120.001
+                  }
+                ]
+              }
+            },
+            "overrides": []
+          },
+          "options": {
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "fields": "",
+              "values": false
+            },
+            "colorMode": "value",
+            "graphMode": "none",
+            "textMode": "auto",
+            "orientation": "auto"
+          },
+          "links": [
+            {
+              "title": "Consultar fontes e localizadores",
+              "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
+              "targetBlank": false
+            }
+          ]
+        },
+        {
+          "id": 1105,
+          "title": "Histórico Sprint 2 · MTTR · após detecção",
+          "type": "stat",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "sprint2-analysis"
+          },
+          "gridPos": {
+            "x": 0,
+            "y": 50,
+            "w": 24,
+            "h": 4
+          },
+          "description": "Recorte fixo: 26/10/2026, 19:57–20:57 (UTC−03). Valores derivados das fontes preservadas; avaliações de risco são qualitativas. O seletor de tempo não altera este recorte. Fonte: analysis/sprint2/analysis.json · registros e catálogo preservados. Recorte: baseline 21/10/2026 e experimento 26/10/2026. Meta/limiar: Sem limiar definido. Responsável: Operação de TI. Decisão: Consultar os IDs de origem e a interpretação do indicador.",
+          "targets": [
+            {
+              "refId": "A",
+              "datasource": {
+                "type": "grafana-testdata-datasource",
+                "uid": "sprint2-analysis"
+              },
+              "scenarioId": "csv_content",
+              "csvContent": "\"Recuperação\"\n\"26.042999982833862\"",
+              "dropPercent": 0
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "noValue": "—",
+              "unit": "suffix:s",
+              "decimals": 1,
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green",
+                    "value": null
+                  },
+                  {
+                    "color": "red",
+                    "value": 60.001
+                  }
+                ]
+              }
+            },
+            "overrides": []
+          },
+          "options": {
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "fields": "",
+              "values": false
+            },
+            "colorMode": "value",
+            "graphMode": "none",
+            "textMode": "auto",
+            "orientation": "auto"
+          },
+          "links": [
+            {
+              "title": "Consultar fontes e localizadores",
+              "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
+              "targetBlank": false
+            }
+          ]
+        },
+        {
+          "id": 1106,
+          "title": "Histórico Sprint 2 · Tratamento definido",
+          "type": "stat",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "sprint2-analysis"
+          },
+          "gridPos": {
+            "x": 0,
+            "y": 54,
+            "w": 24,
+            "h": 4
+          },
+          "description": "Recorte fixo: 26/10/2026, 19:57–20:57 (UTC−03). Valores derivados das fontes preservadas; avaliações de risco são qualitativas. O seletor de tempo não altera este recorte. Fonte: analysis/sprint2/analysis.json · registros e catálogo preservados. Recorte: baseline 21/10/2026 e experimento 26/10/2026. Meta/limiar: Sem limiar definido. Responsável: Operação de TI. Decisão: Consultar os IDs de origem e a interpretação do indicador.",
+          "targets": [
+            {
+              "refId": "A",
+              "datasource": {
+                "type": "grafana-testdata-datasource",
+                "uid": "sprint2-analysis"
+              },
+              "scenarioId": "csv_content",
+              "csvContent": "\"Riscos com plano\"\n\"100\"",
+              "dropPercent": 0
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "noValue": "—",
+              "unit": "percent",
+              "decimals": 0,
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "red",
+                    "value": null
+                  },
+                  {
+                    "color": "green",
+                    "value": 100
+                  }
+                ]
+              }
+            },
+            "overrides": []
+          },
+          "options": {
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "fields": "",
+              "values": false
+            },
+            "colorMode": "value",
+            "graphMode": "none",
+            "textMode": "auto",
+            "orientation": "auto"
+          },
+          "links": [
+            {
+              "title": "Consultar fontes e localizadores",
+              "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
+              "targetBlank": false
+            }
+          ]
+        },
+        {
+          "id": 1108,
+          "title": "Histórico Sprint 2 · Baseline × experimento",
+          "type": "table",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "sprint2-analysis"
+          },
+          "gridPos": {
+            "x": 0,
+            "y": 58,
+            "w": 24,
+            "h": 15
+          },
+          "description": "Recorte fixo: 26/10/2026, 19:57–20:57 (UTC−03). Valores derivados das fontes preservadas; avaliações de risco são qualitativas. O seletor de tempo não altera este recorte. Fonte: analysis/sprint2/analysis.json · registros e catálogo preservados. Recorte: baseline 21/10/2026 e experimento 26/10/2026. Meta/limiar: Sem limiar definido. Responsável: Operação de TI. Decisão: Consultar os IDs de origem e a interpretação do indicador.",
+          "targets": [
+            {
+              "refId": "A",
+              "datasource": {
+                "type": "grafana-testdata-datasource",
+                "uid": "sprint2-analysis"
+              },
+              "scenarioId": "csv_content",
+              "csvContent": "\"Métrica\",\"Unidade\",\"Base média\",\"Base pico\",\"Exp. média\",\"Exp. pico\",\"Limiar\"\n\"CPU APP-01\",\"% do limite de 1 CPU\",\"2.57\",\"2.75\",\"2.6\",\"3.58\",\"≤80\"\n\"Memória APP-01\",\"% de 768 MiB\",\"14.05\",\"14.25\",\"22.67\",\"23.91\",\"≤80\"\n\"CPU DB-01\",\"% do limite de 1 CPU\",\"1.4\",\"1.46\",\"1.43\",\"1.8\",\"≤80\"\n\"Memória DB-01\",\"% de 1.536 MiB\",\"1.93\",\"2.18\",\"2.78\",\"4.34\",\"≤80\"\n\"CPU HOST-01\",\"%\",\"6.58\",\"11.96\",\"8.33\",\"10.75\",\"≤80\"\n\"Memória HOST-01\",\"%\",\"21.52\",\"23.78\",\"33.09\",\"33.76\",\"≤80\"\n\"Tráfego APP-01\",\"KiB/s\",\"2.81\",\"2.9\",\"3.71\",\"8.5\",\"Comparativo\"\n\"Consultas concluídas\",\"respostas/s\",\"1\",\"1\",\"1.64\",\"4.99\",\"Comparativo\"\n\"Latência p95\",\"ms\",\"9.51\",\"9.53\",\"9.5\",\"9.53\",\"≤500\"\n\"Erros de consulta\",\"%\",\"0\",\"0\",\"0.86\",\"11.87\",\"<1\"\n\"Disponibilidade assistencial\",\"%\",\"100\",\"100\",\"96.58\",\"100\",\"≥99\"",
+              "dropPercent": 0
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "noValue": "—",
+              "unit": "short",
+              "decimals": 2,
+              "custom": {
+                "minWidth": 40,
+                "align": "auto",
+                "wrapText": true,
+                "wrapHeaderText": true,
+                "cellOptions": {
+                  "type": "auto"
+                },
+                "inspect": false
+              }
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Métrica"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 170
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Unidade"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 140
+                  }
+                ]
+              }
+            ]
+          },
+          "options": {
+            "showHeader": true,
+            "cellHeight": "sm",
+            "footer": {
+              "show": false
+            }
+          },
+          "links": [
+            {
+              "title": "Consultar fontes e localizadores",
+              "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
+              "targetBlank": false
+            }
+          ]
+        },
+        {
+          "id": 1109,
+          "title": "Histórico Sprint 2 · CPU APP-01 · comparação por fase",
+          "type": "barchart",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "sprint2-analysis"
+          },
+          "gridPos": {
+            "x": 0,
+            "y": 73,
+            "w": 24,
+            "h": 15
+          },
+          "description": "Recorte fixo: 26/10/2026, 19:57–20:57 (UTC−03). Valores derivados das fontes preservadas; avaliações de risco são qualitativas. O seletor de tempo não altera este recorte. CPU em % do limite de 1 CPU, calculada em janelas móveis de cinco minutos; as bordas das fases incluem contexto anterior. Fonte: analysis/sprint2/analysis.json · registros e catálogo preservados. Recorte: baseline 21/10/2026 e experimento 26/10/2026. Meta/limiar: Sem limiar definido. Responsável: Operação de TI. Decisão: Consultar os IDs de origem e a interpretação do indicador.",
+          "targets": [
+            {
+              "refId": "A",
+              "datasource": {
+                "type": "grafana-testdata-datasource",
+                "uid": "sprint2-analysis"
+              },
+              "scenarioId": "csv_content",
+              "csvContent": "\"Fase\",\"Média\",\"Pico\"\n\"Baseline\",\"2.57\",\"2.75\"\n\"Normal inicial\",\"2.6\",\"2.81\"\n\"Carga 5/s\",\"3.24\",\"3.58\"\n\"Banco parado\",\"2.36\",\"2.4\"\n\"Recuperação do banco\",\"2.36\",\"2.4\"\n\"Falha do probe\",\"2.39\",\"2.47\"\n\"Normal final\",\"2.38\",\"2.46\"",
+              "dropPercent": 0
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "noValue": "—",
+              "unit": "percent",
+              "decimals": 2,
+              "min": 0,
+              "color": {
+                "mode": "palette-classic"
+              }
+            },
+            "overrides": []
+          },
+          "options": {
+            "xField": "Fase",
+            "orientation": "horizontal",
+            "stacking": "none",
+            "showValue": "always",
+            "groupWidth": 0.7,
+            "barWidth": 0.85,
+            "legend": {
+              "displayMode": "list",
+              "placement": "bottom"
+            },
+            "tooltip": {
+              "mode": "multi"
+            }
+          },
+          "links": [
+            {
+              "title": "Consultar fontes e localizadores",
+              "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
+              "targetBlank": false
+            }
+          ]
+        },
+        {
+          "id": 1111,
+          "title": "Histórico Sprint 2 · Matriz · probabilidade × impacto",
+          "type": "table",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "sprint2-analysis"
+          },
+          "gridPos": {
+            "x": 0,
+            "y": 88,
+            "w": 24,
+            "h": 9
+          },
+          "description": "Recorte fixo: 26/10/2026, 19:57–20:57 (UTC−03). Valores derivados das fontes preservadas; avaliações de risco são qualitativas. O seletor de tempo não altera este recorte. P e I de 1 a 5; risco inerente = P × I. Células vazias não têm riscos registrados. Classificação qualitativa do cenário. Fonte: analysis/sprint2/analysis.json · registros e catálogo preservados. Recorte: baseline 21/10/2026 e experimento 26/10/2026. Meta/limiar: Sem limiar definido. Responsável: Operação de TI. Decisão: Consultar os IDs de origem e a interpretação do indicador.",
+          "targets": [
+            {
+              "refId": "A",
+              "datasource": {
+                "type": "grafana-testdata-datasource",
+                "uid": "sprint2-analysis"
+              },
+              "scenarioId": "csv_content",
+              "csvContent": "\"P ↓\",\"I = 1\",\"I = 2\",\"I = 3\",\"I = 4\",\"I = 5\"\n\"P = 5\",,,,,\n\"P = 4\",,,,,\"20\"\n\"P = 3\",,,,\"12\",\"15\"\n\"P = 2\",,,,\"8\",\n\"P = 1\",,,,,",
+              "dropPercent": 0
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "noValue": "—",
+              "unit": "short",
+              "decimals": 2,
+              "custom": {
+                "minWidth": 40,
+                "align": "auto",
+                "wrapText": true,
+                "wrapHeaderText": true,
+                "cellOptions": {
+                  "type": "auto"
+                },
+                "inspect": false
+              }
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "I = 1"
+                },
+                "properties": [
+                  {
+                    "id": "thresholds",
+                    "value": {
+                      "mode": "absolute",
+                      "steps": [
+                        {
+                          "color": "#22252b",
+                          "value": null
+                        },
+                        {
+                          "color": "green",
+                          "value": 1
+                        },
+                        {
+                          "color": "yellow",
+                          "value": 5
+                        },
+                        {
+                          "color": "orange",
+                          "value": 10
+                        },
+                        {
+                          "color": "red",
+                          "value": 17
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "mappings",
+                    "value": [
+                      {
+                        "type": "value",
+                        "options": {
+                          "8": {
+                            "text": "R-05 · 8",
+                            "color": "yellow"
+                          },
+                          "12": {
+                            "text": "R-03, R-04 · 12",
+                            "color": "orange"
+                          },
+                          "15": {
+                            "text": "R-02 · 15",
+                            "color": "orange"
+                          },
+                          "20": {
+                            "text": "R-01 · 20",
+                            "color": "red"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "custom.cellOptions",
+                    "value": {
+                      "type": "color-background",
+                      "mode": "basic"
+                    }
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "I = 2"
+                },
+                "properties": [
+                  {
+                    "id": "thresholds",
+                    "value": {
+                      "mode": "absolute",
+                      "steps": [
+                        {
+                          "color": "#22252b",
+                          "value": null
+                        },
+                        {
+                          "color": "green",
+                          "value": 1
+                        },
+                        {
+                          "color": "yellow",
+                          "value": 5
+                        },
+                        {
+                          "color": "orange",
+                          "value": 10
+                        },
+                        {
+                          "color": "red",
+                          "value": 17
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "mappings",
+                    "value": [
+                      {
+                        "type": "value",
+                        "options": {
+                          "8": {
+                            "text": "R-05 · 8",
+                            "color": "yellow"
+                          },
+                          "12": {
+                            "text": "R-03, R-04 · 12",
+                            "color": "orange"
+                          },
+                          "15": {
+                            "text": "R-02 · 15",
+                            "color": "orange"
+                          },
+                          "20": {
+                            "text": "R-01 · 20",
+                            "color": "red"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "custom.cellOptions",
+                    "value": {
+                      "type": "color-background",
+                      "mode": "basic"
+                    }
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "I = 3"
+                },
+                "properties": [
+                  {
+                    "id": "thresholds",
+                    "value": {
+                      "mode": "absolute",
+                      "steps": [
+                        {
+                          "color": "#22252b",
+                          "value": null
+                        },
+                        {
+                          "color": "green",
+                          "value": 1
+                        },
+                        {
+                          "color": "yellow",
+                          "value": 5
+                        },
+                        {
+                          "color": "orange",
+                          "value": 10
+                        },
+                        {
+                          "color": "red",
+                          "value": 17
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "mappings",
+                    "value": [
+                      {
+                        "type": "value",
+                        "options": {
+                          "8": {
+                            "text": "R-05 · 8",
+                            "color": "yellow"
+                          },
+                          "12": {
+                            "text": "R-03, R-04 · 12",
+                            "color": "orange"
+                          },
+                          "15": {
+                            "text": "R-02 · 15",
+                            "color": "orange"
+                          },
+                          "20": {
+                            "text": "R-01 · 20",
+                            "color": "red"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "custom.cellOptions",
+                    "value": {
+                      "type": "color-background",
+                      "mode": "basic"
+                    }
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "I = 4"
+                },
+                "properties": [
+                  {
+                    "id": "thresholds",
+                    "value": {
+                      "mode": "absolute",
+                      "steps": [
+                        {
+                          "color": "#22252b",
+                          "value": null
+                        },
+                        {
+                          "color": "green",
+                          "value": 1
+                        },
+                        {
+                          "color": "yellow",
+                          "value": 5
+                        },
+                        {
+                          "color": "orange",
+                          "value": 10
+                        },
+                        {
+                          "color": "red",
+                          "value": 17
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "mappings",
+                    "value": [
+                      {
+                        "type": "value",
+                        "options": {
+                          "8": {
+                            "text": "R-05 · 8",
+                            "color": "yellow"
+                          },
+                          "12": {
+                            "text": "R-03, R-04 · 12",
+                            "color": "orange"
+                          },
+                          "15": {
+                            "text": "R-02 · 15",
+                            "color": "orange"
+                          },
+                          "20": {
+                            "text": "R-01 · 20",
+                            "color": "red"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "custom.cellOptions",
+                    "value": {
+                      "type": "color-background",
+                      "mode": "basic"
+                    }
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "I = 5"
+                },
+                "properties": [
+                  {
+                    "id": "thresholds",
+                    "value": {
+                      "mode": "absolute",
+                      "steps": [
+                        {
+                          "color": "#22252b",
+                          "value": null
+                        },
+                        {
+                          "color": "green",
+                          "value": 1
+                        },
+                        {
+                          "color": "yellow",
+                          "value": 5
+                        },
+                        {
+                          "color": "orange",
+                          "value": 10
+                        },
+                        {
+                          "color": "red",
+                          "value": 17
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "mappings",
+                    "value": [
+                      {
+                        "type": "value",
+                        "options": {
+                          "8": {
+                            "text": "R-05 · 8",
+                            "color": "yellow"
+                          },
+                          "12": {
+                            "text": "R-03, R-04 · 12",
+                            "color": "orange"
+                          },
+                          "15": {
+                            "text": "R-02 · 15",
+                            "color": "orange"
+                          },
+                          "20": {
+                            "text": "R-01 · 20",
+                            "color": "red"
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "id": "custom.cellOptions",
+                    "value": {
+                      "type": "color-background",
+                      "mode": "basic"
+                    }
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "P ↓"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 50
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "I = 1"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 50
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "I = 2"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 50
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "I = 3"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 50
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "I = 4"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 90
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "I = 5"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 80
+                  }
+                ]
+              }
+            ]
+          },
+          "options": {
+            "showHeader": true,
+            "cellHeight": "sm",
+            "footer": {
+              "show": false
+            }
+          },
+          "links": [
+            {
+              "title": "Consultar fontes e localizadores",
+              "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
+              "targetBlank": false
+            }
+          ]
+        },
+        {
+          "id": 1112,
+          "title": "Histórico Sprint 2 · Registro de riscos e responsáveis",
+          "type": "table",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "sprint2-analysis"
+          },
+          "gridPos": {
+            "x": 0,
+            "y": 97,
+            "w": 24,
+            "h": 9
+          },
+          "description": "Recorte fixo: 26/10/2026, 19:57–20:57 (UTC−03). Valores derivados das fontes preservadas; avaliações de risco são qualitativas. O seletor de tempo não altera este recorte. Prazos após aprovação do plano. Todos os tratamentos estão planejados; risco residual ainda não reavaliado. Fonte: analysis/sprint2/analysis.json · registros e catálogo preservados. Recorte: baseline 21/10/2026 e experimento 26/10/2026. Meta/limiar: Sem limiar definido. Responsável: Operação de TI. Decisão: Consultar os IDs de origem e a interpretação do indicador.",
+          "targets": [
+            {
+              "refId": "A",
+              "datasource": {
+                "type": "grafana-testdata-datasource",
+                "uid": "sprint2-analysis"
+              },
+              "scenarioId": "csv_content",
+              "csvContent": "\"ID\",\"Ativo\",\"P\",\"I\",\"Inerente\",\"Nível\",\"Responsável\",\"Estratégia\",\"Prazo\"\n\"R-01\",\"DB-01\",\"4\",\"5\",\"20\",\"Crítico\",\"Operação de TI\",\"Reduzir\",\"D+7\"\n\"R-02\",\"APP-01\",\"3\",\"5\",\"15\",\"Alto\",\"Desenvolvimento\",\"Reduzir\",\"D+14\"\n\"R-03\",\"APP-01\",\"3\",\"4\",\"12\",\"Alto\",\"Segurança de TI\",\"Reduzir\",\"D+7\"\n\"R-04\",\"MON-01\",\"3\",\"4\",\"12\",\"Alto\",\"Operação de TI\",\"Reduzir\",\"D+14\"\n\"R-05\",\"LOG-01\",\"2\",\"4\",\"8\",\"Moderado\",\"Operação de TI\",\"Reduzir\",\"D+21\"",
+              "dropPercent": 0
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "noValue": "—",
+              "unit": "short",
+              "decimals": 0,
+              "custom": {
+                "minWidth": 40,
+                "align": "auto",
+                "wrapText": true,
+                "wrapHeaderText": true,
+                "cellOptions": {
+                  "type": "auto"
+                },
+                "inspect": false
+              }
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Inerente"
+                },
+                "properties": [
+                  {
+                    "id": "thresholds",
+                    "value": {
+                      "mode": "absolute",
+                      "steps": [
+                        {
+                          "color": "green",
+                          "value": null
+                        },
+                        {
+                          "color": "yellow",
+                          "value": 5
+                        },
+                        {
+                          "color": "orange",
+                          "value": 10
+                        },
+                        {
+                          "color": "red",
+                          "value": 17
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "custom.cellOptions",
+                    "value": {
+                      "type": "color-background",
+                      "mode": "basic"
+                    }
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "ID"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 50
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Ativo"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 85
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "P"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 50
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "I"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 50
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Inerente"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 65
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Nível"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 85
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Responsável"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 150
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Estratégia"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 90
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Prazo"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 60
+                  }
+                ]
+              }
+            ]
+          },
+          "options": {
+            "showHeader": true,
+            "cellHeight": "sm",
+            "footer": {
+              "show": false
+            }
+          },
+          "links": [
+            {
+              "title": "Consultar fontes e localizadores",
+              "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
+              "targetBlank": false
+            }
+          ]
+        },
+        {
+          "id": 1114,
+          "title": "Histórico Sprint 2 · Achados por severidade",
+          "type": "barchart",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "sprint2-analysis"
+          },
+          "gridPos": {
+            "x": 0,
+            "y": 106,
+            "w": 24,
+            "h": 11
+          },
+          "description": "Recorte fixo: 26/10/2026, 19:57–20:57 (UTC−03). Valores derivados das fontes preservadas; avaliações de risco são qualitativas. O seletor de tempo não altera este recorte. Fonte: analysis/sprint2/analysis.json · registros e catálogo preservados. Recorte: baseline 21/10/2026 e experimento 26/10/2026. Meta/limiar: Sem limiar definido. Responsável: Operação de TI. Decisão: Consultar os IDs de origem e a interpretação do indicador.",
+          "targets": [
+            {
+              "refId": "A",
+              "datasource": {
+                "type": "grafana-testdata-datasource",
+                "uid": "sprint2-analysis"
+              },
+              "scenarioId": "csv_content",
+              "csvContent": "\"Severidade\",\"Achados\"\n\"Crítica\",\"0\"\n\"Alta\",\"2\"\n\"Média\",\"3\"\n\"Baixa\",\"0\"",
+              "dropPercent": 0
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "noValue": "—",
+              "unit": "short",
+              "decimals": 0,
+              "min": 0,
+              "color": {
+                "mode": "palette-classic"
+              }
+            },
+            "overrides": []
+          },
+          "options": {
+            "xField": "Severidade",
+            "orientation": "horizontal",
+            "stacking": "none",
+            "showValue": "always",
+            "groupWidth": 0.7,
+            "barWidth": 0.85,
+            "legend": {
+              "displayMode": "list",
+              "placement": "bottom"
+            },
+            "tooltip": {
+              "mode": "multi"
+            }
+          },
+          "links": [
+            {
+              "title": "Consultar fontes e localizadores",
+              "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
+              "targetBlank": false
+            }
+          ]
+        },
+        {
+          "id": 1115,
+          "title": "Histórico Sprint 2 · Ativos com mais achados",
+          "type": "barchart",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "sprint2-analysis"
+          },
+          "gridPos": {
+            "x": 0,
+            "y": 117,
+            "w": 24,
+            "h": 11
+          },
+          "description": "Recorte fixo: 26/10/2026, 19:57–20:57 (UTC−03). Valores derivados das fontes preservadas; avaliações de risco são qualitativas. O seletor de tempo não altera este recorte. Quantidade de achados por ativo. Exposição considera também severidade, condições de acesso e dependência: APP-01 concentra superfícies de login/consulta; DB-01 sustenta a continuidade. A contagem não é uma pontuação de exposição. Fonte: analysis/sprint2/analysis.json · registros e catálogo preservados. Recorte: baseline 21/10/2026 e experimento 26/10/2026. Meta/limiar: Sem limiar definido. Responsável: Operação de TI. Decisão: Consultar os IDs de origem e a interpretação do indicador.",
+          "targets": [
+            {
+              "refId": "A",
+              "datasource": {
+                "type": "grafana-testdata-datasource",
+                "uid": "sprint2-analysis"
+              },
+              "scenarioId": "csv_content",
+              "csvContent": "\"Ativo\",\"Achados\"\n\"APP-01\",\"2\"\n\"DB-01\",\"1\"\n\"MON-01\",\"1\"\n\"LOG-01\",\"1\"",
+              "dropPercent": 0
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "noValue": "—",
+              "unit": "short",
+              "decimals": 0,
+              "min": 0,
+              "color": {
+                "mode": "palette-classic"
+              }
+            },
+            "overrides": []
+          },
+          "options": {
+            "xField": "Ativo",
+            "orientation": "horizontal",
+            "stacking": "none",
+            "showValue": "always",
+            "groupWidth": 0.7,
+            "barWidth": 0.85,
+            "legend": {
+              "displayMode": "list",
+              "placement": "bottom"
+            },
+            "tooltip": {
+              "mode": "multi"
+            }
+          },
+          "links": [
+            {
+              "title": "Consultar fontes e localizadores",
+              "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
+              "targetBlank": false
+            }
+          ]
+        },
+        {
+          "id": 1116,
+          "title": "Histórico Sprint 2 · Inventário de vulnerabilidades",
+          "type": "table",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "sprint2-analysis"
+          },
+          "gridPos": {
+            "x": 0,
+            "y": 128,
+            "w": 24,
+            "h": 11
+          },
+          "description": "Recorte fixo: 26/10/2026, 19:57–20:57 (UTC−03). Valores derivados das fontes preservadas; avaliações de risco são qualitativas. O seletor de tempo não altera este recorte. Fonte: analysis/sprint2/analysis.json · registros e catálogo preservados. Recorte: baseline 21/10/2026 e experimento 26/10/2026. Meta/limiar: Sem limiar definido. Responsável: Operação de TI. Decisão: Consultar os IDs de origem e a interpretação do indicador.",
+          "targets": [
+            {
+              "refId": "A",
+              "datasource": {
+                "type": "grafana-testdata-datasource",
+                "uid": "sprint2-analysis"
+              },
+              "scenarioId": "csv_content",
+              "csvContent": "\"ID\",\"Ativo\",\"Achado\",\"Severidade\",\"Fonte\"\n\"VUL-01\",\"APP-01\",\"Leitura sem vínculo entre profissional e prontuário\",\"Alta\",\"C02, C03\"\n\"VUL-02\",\"APP-01\",\"Autenticação sem limitação de tentativas\",\"Média\",\"C02, E04, E05\"\n\"VUL-03\",\"DB-01\",\"Persistência em instância única\",\"Alta\",\"C01, E03, E04, E05\"\n\"VUL-04\",\"MON-01\",\"Monitoramento concentrado no mesmo host\",\"Média\",\"C01, C04, E03, E05\"\n\"VUL-05\",\"LOG-01\",\"Logs locais sujeitos a rotação sem arquivo central\",\"Média\",\"C01, C05\"",
+              "dropPercent": 0
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "noValue": "—",
+              "unit": "short",
+              "decimals": 2,
+              "custom": {
+                "minWidth": 40,
+                "align": "auto",
+                "wrapText": true,
+                "wrapHeaderText": true,
+                "cellOptions": {
+                  "type": "auto"
+                },
+                "inspect": false
+              }
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "ID"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 70
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Ativo"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 75
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Severidade"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 90
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Fonte"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 100
+                  }
+                ]
+              }
+            ]
+          },
+          "options": {
+            "showHeader": true,
+            "cellHeight": "sm",
+            "footer": {
+              "show": false
+            }
+          },
+          "links": [
+            {
+              "title": "Consultar fontes e localizadores",
+              "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
+              "targetBlank": false
+            }
+          ]
+        },
+        {
+          "id": 1118,
+          "title": "Histórico Sprint 2 · Incidentes · cronologia e resposta",
+          "type": "table",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "sprint2-analysis"
+          },
+          "gridPos": {
+            "x": 0,
+            "y": 139,
+            "w": 24,
+            "h": 8
+          },
+          "description": "Recorte fixo: 26/10/2026, 19:57–20:57 (UTC−03). Valores derivados das fontes preservadas; avaliações de risco são qualitativas. O seletor de tempo não altera este recorte. Resposta = início confirmado até solicitação automatizada de restauração. MTTD mede início até o primeiro firing; MTTR mede detecção até a primeira amostra saudável após a restauração. No probe a ação programada precede a primeira amostra firing em 0,73 s. Esses tempos não representam reação humana. Fonte: analysis/sprint2/analysis.json · registros e catálogo preservados. Recorte: baseline 21/10/2026 e experimento 26/10/2026. Meta/limiar: Sem limiar definido. Responsável: Operação de TI. Decisão: Consultar os IDs de origem e a interpretação do indicador.",
+          "targets": [
+            {
+              "refId": "A",
+              "datasource": {
+                "type": "grafana-testdata-datasource",
+                "uid": "sprint2-analysis"
+              },
+              "scenarioId": "csv_content",
+              "csvContent": "\"ID\",\"Categoria\",\"Severidade\",\"Status\",\"Início\",\"Detecção\",\"Ação\",\"Retorno\",\"Resposta (s)\"\n\"INC-01\",\"Indisponibilidade assistencial\",\"Crítica\",\"Fechado\",\"20:27:04\",\"20:28:35\",\"20:29:04\",\"20:29:16\",\"120\"\n\"INC-02\",\"Perda de observabilidade\",\"Média\",\"Fechado\",\"20:37:05\",\"20:38:35\",\"20:38:35\",\"20:38:46\",\"90\"",
+              "dropPercent": 0
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "noValue": "—",
+              "unit": "short",
+              "decimals": 2,
+              "custom": {
+                "minWidth": 40,
+                "align": "auto",
+                "wrapText": true,
+                "wrapHeaderText": true,
+                "cellOptions": {
+                  "type": "auto"
+                },
+                "inspect": false
+              }
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "ID"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 65
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Categoria"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 180
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Severidade"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 75
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Status"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 65
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Início"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 75
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Detecção"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 75
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Ação"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 75
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Retorno"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 75
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Resposta (s)"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 85
+                  }
+                ]
+              }
+            ]
+          },
+          "options": {
+            "showHeader": true,
+            "cellHeight": "sm",
+            "footer": {
+              "show": false
+            }
+          },
+          "links": [
+            {
+              "title": "Consultar fontes e localizadores",
+              "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
+              "targetBlank": false
+            }
+          ]
+        },
+        {
+          "id": 1119,
+          "title": "Histórico Sprint 2 · Episódios de alerta por criticidade",
+          "type": "barchart",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "sprint2-analysis"
+          },
+          "gridPos": {
+            "x": 0,
+            "y": 147,
+            "w": 24,
+            "h": 8
+          },
+          "description": "Recorte fixo: 26/10/2026, 19:57–20:57 (UTC−03). Valores derivados das fontes preservadas; avaliações de risco são qualitativas. O seletor de tempo não altera este recorte. Fonte: analysis/sprint2/analysis.json · registros e catálogo preservados. Recorte: baseline 21/10/2026 e experimento 26/10/2026. Meta/limiar: Sem limiar definido. Responsável: Operação de TI. Decisão: Consultar os IDs de origem e a interpretação do indicador.",
+          "targets": [
+            {
+              "refId": "A",
+              "datasource": {
+                "type": "grafana-testdata-datasource",
+                "uid": "sprint2-analysis"
+              },
+              "scenarioId": "csv_content",
+              "csvContent": "\"Criticidade\",\"Episódios\"\n\"Crítico\",\"1\"\n\"Aviso\",\"1\"",
+              "dropPercent": 0
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "noValue": "—",
+              "unit": "short",
+              "decimals": 0,
+              "min": 0,
+              "color": {
+                "mode": "palette-classic"
+              }
+            },
+            "overrides": []
+          },
+          "options": {
+            "xField": "Criticidade",
+            "orientation": "horizontal",
+            "stacking": "none",
+            "showValue": "always",
+            "groupWidth": 0.7,
+            "barWidth": 0.85,
+            "legend": {
+              "displayMode": "list",
+              "placement": "bottom"
+            },
+            "tooltip": {
+              "mode": "multi"
+            }
+          },
+          "links": [
+            {
+              "title": "Consultar fontes e localizadores",
+              "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
+              "targetBlank": false
+            }
+          ]
+        },
+        {
+          "id": 1500,
+          "title": "Histórico Sprint 2 · Indicadores e decisão associada",
+          "type": "table",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "sprint2-analysis"
+          },
+          "gridPos": {
+            "x": 0,
+            "y": 155,
+            "w": 24,
+            "h": 27
+          },
+          "description": "Recorte fixo: 26/10/2026, 19:57–20:57 (UTC−03). Valores derivados das fontes preservadas; avaliações de risco são qualitativas. O seletor de tempo não altera este recorte. Fonte: analysis/sprint2/analysis.json · registros e catálogo preservados. Recorte: baseline 21/10/2026 e experimento 26/10/2026. Meta/limiar: Sem limiar definido. Responsável: Operação de TI. Decisão: Consultar os IDs de origem e a interpretação do indicador.",
+          "targets": [
+            {
+              "refId": "A",
+              "datasource": {
+                "type": "grafana-testdata-datasource",
+                "uid": "sprint2-analysis"
+              },
+              "scenarioId": "csv_content",
+              "csvContent": "\"Indicador\",\"Resultado\",\"Meta / limiar\",\"Tendência / decisão\",\"Fonte\"\n\"KPI · Disponibilidade assistencial\",\"96,58%\",\"≥99%\",\"Baseline 100%; queda induzida explica o desvio. Priorizar R-01.\",\"E03\"\n\"KPI · CPU APP-01 · média / pico\",\"2,60% / 3,58%\",\"≤80%\",\"Baseline 2,57% / 2,75%. Folga de processamento; não há evidência de saturação.\",\"E02\"\n\"KPI · Memória APP-01 · média / pico\",\"22,67% / 23,91%\",\"≤80%\",\"Baseline 14,05% / 14,25%. Crescimento entre sessões, ainda distante do limite; não comprova vazamento.\",\"E03\"\n\"KPI · CPU DB-01 · média / pico\",\"1,43% / 1,80%\",\"≤80%\",\"Baseline 1,40% / 1,46%. Baixo consumo; a indisponibilidade decorre da parada programada.\",\"E02\"\n\"KPI · Memória DB-01 · média / pico\",\"2,78% / 4,34%\",\"≤80%\",\"Baseline 1,93% / 2,18%. Uso baixo em relação à capacidade configurada.\",\"E03\"\n\"KPI · CPU HOST-01 · média / pico\",\"8,33% / 10,75%\",\"≤80%\",\"Baseline 6,58% / 11,96%. Inclui processos externos ao projeto.\",\"E02\"\n\"KPI · Memória HOST-01 · média / pico\",\"33,09% / 33,76%\",\"≤80%\",\"Baseline 21,52% / 23,78%. Diferença entre sessões pode incluir outras aplicações do host.\",\"E02\"\n\"KPI · Pico de latência p95\",\"9,53 ms\",\"≤500 ms\",\"Próximo ao baseline; manter capacidade.\",\"E02\"\n\"KPI · Cobertura ao final\",\"100,00%\",\"100%\",\"Recuperada após mínimo de 85,71%; tratar R-04.\",\"E03\"\n\"KPI · Alertas por criticidade\",\"1 crítico; 1 aviso\",\"Investigar cada episódio\",\"Um episódio crítico e um de aviso em firing; ambos encerrados.\",\"E03\"\n\"KRI · Vulnerabilidades por severidade\",\"0 crítica; 2 alta; 3 média; 0 baixa\",\"0 altas/críticas sem plano\",\"Primeiro inventário; priorizar autorização e persistência.\",\"C07\"\n\"KRI · Ativos com maior exposição\",\"APP-01: 2 (1 alta, 1 média); DB-01: 1 (1 alta)\",\"Priorizar acesso e continuidade\",\"APP concentra achados e superfícies de acesso; DB é dependência crítica. MON/LOG: 1 médio cada. Sem pontuação adicional.\",\"C07\"\n\"KPI · Incidentes abertos / fechados\",\"0 / 2\",\"0 abertos ao final\",\"Manter ações preventivas.\",\"E03\"\n\"KPI · MTTD (n=2)\",\"90,76 s\",\"≤120 s\",\"Dentro da referência proposta; ampliar observação externa.\",\"E03\"\n\"KPI · MTTR após detecção (n=2)\",\"26,04 s\",\"≤60 s\",\"Resposta automatizada; testar procedimento operacional futuramente.\",\"E03\"\n\"KRI · Falhas de login no cenário\",\"10 em menos de 1 min\",\"Investigar ≥5/min\",\"Sinal de repetição; nenhum acesso indevido comprovado. Tratar R-03.\",\"E04\"\n\"KRI · Riscos altos/críticos\",\"3 altos; 1 crítico\",\"0 sem responsável/plano\",\"Primeira avaliação; executar tratamentos antes de reduzir classificação.\",\"C07\"\n\"KPI · Riscos com tratamento definido\",\"100%\",\"100%\",\"Todos planejados; acompanhar execução, prazo e evidência de conclusão.\",\"C07\"",
+              "dropPercent": 0
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "noValue": "—",
+              "unit": "short",
+              "decimals": 2,
+              "custom": {
+                "minWidth": 40,
+                "align": "auto",
+                "wrapText": true,
+                "wrapHeaderText": true,
+                "cellOptions": {
+                  "type": "auto"
+                },
+                "inspect": false
+              }
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Indicador"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 250
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Resultado"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 220
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Meta / limiar"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 170
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Fonte"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 80
+                  }
+                ]
+              }
+            ]
+          },
+          "options": {
+            "showHeader": true,
+            "cellHeight": "sm",
+            "footer": {
+              "show": false
+            }
+          },
+          "links": [
+            {
+              "title": "Consultar fontes e localizadores",
+              "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
+              "targetBlank": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "templating": {
+    "list": [
+      {
+        "name": "servico",
+        "label": "Serviço · infraestrutura",
+        "description": "Filtra as séries de contêineres na infraestrutura. O host mantém sua própria série.",
+        "type": "custom",
+        "query": "api,postgres,lab,prometheus,grafana,node-exporter,cadvisor,loki,alloy",
+        "includeAll": true,
+        "allValue": ".*",
+        "multi": false,
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        },
+        "hide": 2,
+        "skipUrlSync": false,
+        "options": [
+          {
+            "text": "All",
+            "value": "$__all",
+            "selected": true
+          },
+          {
+            "text": "api",
+            "value": "api",
+            "selected": false
+          },
+          {
+            "text": "postgres",
+            "value": "postgres",
+            "selected": false
+          },
+          {
+            "text": "lab",
+            "value": "lab",
+            "selected": false
+          },
+          {
+            "text": "prometheus",
+            "value": "prometheus",
+            "selected": false
+          },
+          {
+            "text": "grafana",
+            "value": "grafana",
+            "selected": false
+          },
+          {
+            "text": "node-exporter",
+            "value": "node-exporter",
+            "selected": false
+          },
+          {
+            "text": "cadvisor",
+            "value": "cadvisor",
+            "selected": false
+          },
+          {
+            "text": "loki",
+            "value": "loki",
+            "selected": false
+          },
+          {
+            "text": "alloy",
+            "value": "alloy",
+            "selected": false
+          }
+        ]
+      },
+      {
+        "name": "evento",
+        "label": "Evento · logs API",
+        "description": "Filtra logs da API; não altera métricas nem registros históricos.",
+        "type": "custom",
+        "query": "authentication,record_access,request_error",
+        "includeAll": true,
+        "allValue": ".*",
+        "multi": false,
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        },
+        "hide": 2,
+        "skipUrlSync": false,
+        "options": [
+          {
+            "text": "All",
+            "value": "$__all",
+            "selected": true
+          },
+          {
+            "text": "authentication",
+            "value": "authentication",
+            "selected": false
+          },
+          {
+            "text": "record_access",
+            "value": "record_access",
+            "selected": false
+          },
+          {
+            "text": "request_error",
+            "value": "request_error",
+            "selected": false
+          }
+        ]
+      },
+      {
+        "name": "correlacao",
+        "label": "Correlação · logs",
+        "description": "ID literal ou .* para todos. O detalhe preserva service, instance_id e correlation_id.",
+        "type": "textbox",
+        "query": ".*",
+        "current": {
+          "text": ".*",
+          "value": ".*"
+        },
+        "options": [],
+        "hide": 2,
+        "skipUrlSync": false
+      },
+      {
+        "name": "instancia",
+        "label": "Instância · logs",
+        "type": "textbox",
+        "query": ".*",
+        "current": {
+          "text": ".*",
+          "value": ".*"
+        },
+        "options": [],
+        "hide": 2,
+        "skipUrlSync": false
+      }
+    ]
+  },
+  "links": [
+    {
+      "title": "Executiva",
+      "type": "link",
+      "url": "/d/saude-v01?${__url_time_range}&${__all_variables}&kiosk=true",
+      "targetBlank": false
+    },
+    {
+      "title": "Infraestrutura e continuidade",
+      "type": "link",
+      "url": "/d/cypark-infra?${__url_time_range}&${__all_variables}&kiosk=true",
+      "targetBlank": false
+    },
+    {
+      "title": "Segurança e incidentes",
+      "type": "link",
+      "url": "/d/cypark-secops?${__url_time_range}&${__all_variables}&kiosk=true",
+      "targetBlank": false
+    },
+    {
+      "title": "Riscos e vulnerabilidades",
+      "type": "link",
+      "url": "/d/cypark-riscos?${__url_time_range}&${__all_variables}&kiosk=true",
+      "targetBlank": false
+    }
+  ],
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  }
+}

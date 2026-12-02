@@ -3,42 +3,6 @@ import { sprint3Panels } from './dashboard-sprint3.mjs';
 
 export const COLORS = { cyan: '#00E5E5', lavender: '#C49AFF', green: '#73BF69', yellow: '#FADE2A', red: '#F2495C', critical: '#C4162A', gray: '#8E8E8E' };
 export const IDS = { alerts: 110, logs: 114, fullLogs: 420, controls: 401, evolution: 402, actions: 403, indicators: 404, risks: 405, residual: 406, vulnerabilities: 407, incidents: 421, comparison: 422, evidence: 423 };
-export const DASHBOARDS = {
-  executive: { uid: 'saude-v01', file: 'saude.json', blocks: [
-    { id: 'availability', title: 'Disponibilidade assistencial', panelIds: [1] },
-    { id: 'response', title: 'Resposta a incidentes', panelIds: [2] },
-    { id: 'login', title: 'Falhas de login', panelIds: [3] },
-    { id: 'risk', title: 'Exposição de riscos', panelIds: [4] },
-    { id: 'continuity', title: 'Continuidade clínica', panelIds: [5] },
-    { id: 'exposure', title: 'Ativos mais expostos', panelIds: [6] },
-    { id: 'matrix', title: 'Matriz de risco inerente', panelIds: [7] },
-    { id: 'actions', title: 'Plano de mitigação priorizado', panelIds: [8] },
-  ], details: [] },
-  technical: { uid: 'cypark-secops', file: 'secops.json', blocks: [
-    { id: 'performance', title: 'Latência p95 e erros 5xx', panelIds: [101, 102] },
-    { id: 'throughput', title: 'Vazão e tráfego da API', panelIds: [103, 104] },
-    { id: 'app', title: 'Capacidade APP-01', panelIds: [107] },
-    { id: 'database', title: 'Capacidade DB-01', panelIds: [108] },
-    { id: 'host', title: 'Capacidade HOST-01', panelIds: [109] },
-    { id: 'collection', title: 'Cobertura da coleta', panelIds: [105, 106] },
-    { id: 'alerts', title: 'Alertas e incidentes', panelIds: [110, 111] },
-    { id: 'vulnerabilities', title: 'Vulnerabilidades', panelIds: [112] },
-    { id: 'logs', title: 'Autenticação e logs', panelIds: [113, 114, 115] },
-  ], details: [
-    { id: 'controls', title: 'Controles · critério, situação e evidência', panelId: 401, expectedRows: 10 },
-    { id: 'evolution', title: 'Evolução dos controles · checkpoints', panelId: 402, expectedRows: 2 },
-    { id: 'actions', title: 'Plano de ação · execução e conclusão', panelId: 403, expectedRows: 10 },
-    { id: 'indicators', title: 'Indicadores Sprint 3 · cálculo e decisão', panelId: 404, expectedRows: 12 },
-    { id: 'risks', title: 'Riscos · responsável, avaliação e tratamento', panelId: 405, expectedRows: 5 },
-    { id: 'residual', title: 'Heatmap · risco residual', panelId: 406, expectedRows: 5 },
-    { id: 'vulnerabilities', title: 'Achados históricos · situação atual', panelId: 407, expectedRows: 5 },
-    { id: 'logs', title: 'Eventos centralizados · API', panelId: 420 },
-    { id: 'incidents', title: 'Incidentes de segurança · cronologia', panelId: 421, expectedRows: 2 },
-    { id: 'incident-overview', title: 'Timelines · clínico, coleta e autenticação', panelId: 425, expectedRows: 4 },
-    { id: 'comparison', title: 'Evolução entre execuções · mesma categoria', panelId: 422, expectedRows: 2 },
-    { id: 'historical-indicators', title: 'Histórico Sprint 2 · Indicadores e decisão associada', panelId: 1500, expectedRows: 18 },
-  ] },
-};
 const prometheus = { type: 'prometheus', uid: 'prometheus' };
 const loki = { type: 'loki', uid: 'loki' };
 const analytical = { type: 'grafana-testdata-datasource', uid: 'sprint2-analysis' };
@@ -55,7 +19,7 @@ const fixed = color => ({ mode: 'fixed', fixedColor: color });
 export function dashboardLink(uid, panelId) {
   return '/d/' + uid + '?${__url_time_range}&${__all_variables}&kiosk=true' + (panelId ? '&viewPanel=panel-' + panelId : '');
 }
-function navigate(panel, title, panelId, uid = 'cypark-secops') {
+function navigate(panel, title, panelId, uid) {
   const url = dashboardLink(uid, panelId);
   panel.links = [{ title, url, targetBlank: false }];
   if (['stat', 'gauge'].includes(panel.type)) panel.fieldConfig.defaults.links = [{ title, url, targetBlank: false }];
@@ -151,7 +115,7 @@ function variables(hidden = false) {
     options: [{ text: 'All', value: '$__all', selected: true }, ...values.map(value => ({ text: value, value, selected: false }))],
   });
   return [
-    choice('servico', 'Serviço · infraestrutura', ['api', 'postgres', 'lab', 'prometheus', 'grafana', 'node-exporter', 'cadvisor', 'loki', 'alloy'], 'Filtra somente a infraestrutura completa. APP-01, DB-01 e HOST-01 permanecem comparáveis.'),
+    choice('servico', 'Serviço · infraestrutura', ['api', 'postgres', 'lab', 'prometheus', 'grafana', 'node-exporter', 'cadvisor', 'loki', 'alloy'], 'Filtra as séries de contêineres na infraestrutura. O host mantém sua própria série.'),
     choice('evento', 'Evento · logs API', ['authentication', 'record_access', 'request_error'], 'Filtra logs da API; não altera métricas nem registros históricos.'),
     { name: 'correlacao', label: 'Correlação · logs', description: 'ID literal ou .* para todos. O detalhe preserva service, instance_id e correlation_id.', type: 'textbox', query: '.*', current: { text: '.*', value: '.*' }, options: [], hide: hidden ? 2 : 0, skipUrlSync: false },
     { name: 'instancia', label: 'Instância · logs', type: 'textbox', query: '.*', current: { text: '.*', value: '.*' }, options: [], hide: 2, skipUrlSync: false },
@@ -172,183 +136,355 @@ function collapse(id, title, panels, y) {
   for (const p of children) p.gridPos.y += y + 1 - firstY;
   return { id, title, type: 'row', collapsed: true, gridPos: { x: 0, y, w: 24, h: 1 }, panels: children };
 }
-function dashboard(uid, title, panels, hiddenVariables) {
-  return { uid, title, tags: ['cypark', 'saude', 'sprint-3'], schemaVersion: 39, version: 4, editable: false,
-    timezone: 'America/Sao_Paulo', refresh: '15s', time: { from: 'now-1h', to: 'now' }, graphTooltip: 1, panels, templating: { list: variables(hiddenVariables) },
-    links: [{ title: uid === 'saude-v01' ? 'Drill-down técnico' : 'Visão executiva', type: 'link', url: dashboardLink(uid === 'saude-v01' ? 'cypark-secops' : 'saude-v01'), icon: 'external link', targetBlank: false }],
-    annotations: { list: [{ builtIn: 1, datasource: { type: 'grafana', uid: '-- Grafana --' }, enable: true, hide: true, name: 'Annotations & Alerts', type: 'dashboard' }] } };
+const view = (uid, file, title, prefix, ids, rows, details = []) => ({
+  uid, file, title, rows, blocks: ids.map((id, i) => ({ id: prefix + (i + 1), panelIds: Array.isArray(id) ? id : [id] })),
+  details: details.map(([id, panelId, expectedRows]) => ({ id, panelId, expectedRows })),
+});
+// Each row declares its height, followed by [panel ID, width] in the native 24-column grid.
+export const DASHBOARDS = {
+  executive: view('saude-v01', 'saude.json', 'Executiva', 'E', [1, 4, 11, 12, 13, 14, 15, 8], [
+    [5, [1, 6], [4, 6], [11, 6], [12, 6]], [7, [13, 8], [14, 16]], [9, [15, 12], [8, 12]],
+  ]),
+  infrastructure: view('cypark-infra', 'infraestrutura.json', 'Infraestrutura e continuidade', 'I', [436, 101, 103, 430, 431, 432, 105, 1108], [
+    [6, [436, 8], [432, 8], [105, 8]], [7, [101, 12], [103, 12]], [7, [430, 12], [431, 12]], [10, [1108, 24]],
+  ]),
+  technical: view('cypark-secops', 'secops.json', 'Segurança e incidentes', 'S', [3, 116, 110, 111, 2, 117, 425, [114, 118]], [
+    [6, [3, 8], [111, 8], [2, 8]], [7, [116, 12], [110, 12]], [8, [117, 12], [425, 12]], [8, [114, 18], [118, 6]],
+  ], [['logs', 420], ['incidentes', 421, 2], ['comparacao', 422, 2]]),
+  risks: view('cypark-riscos', 'riscos.json', 'Riscos e vulnerabilidades', 'R', [501, 502, 503, 504, 6, 7, 406, 405], [
+    [5, [501, 8], [502, 8], [503, 8]], [6, [504, 12], [6, 12]], [7, [7, 12], [406, 12]], [9, [405, 24]],
+  ], [['achados', 407, 5]]),
+  governance: view('cypark-governanca', 'governanca.json', 'Governança e privacidade', 'G', [601, 602, 603, 402, 605, 606, 401, 403], [
+    [5, [601, 6], [602, 6], [603, 6], [605, 6]], [7, [402, 12], [606, 12]], [9, [401, 24]], [9, [403, 24]],
+  ], [['evidencias', 423], ['indicadores-s3', 404, 12], ['indicadores-s2', 1500, 18]]),
+};
+
+const operacao = 'Operação de TI', seguranca = 'Segurança de TI', governanca = 'Operação / Segurança de TI';
+const pct = (part, total) => part == null || !(total > 0) ? null : 100 * part / total;
+const point = [0, 0, 24, 6];
+const snapshot = (id, title, headers, rows, widths) => table(id, title, ...point, headers, rows, widths);
+const live = (id, title, queries, unit) => series(id, title, ...point, queries, unit);
+const current = (id, title, expr, unit) => stat(id, title, ...point, expr, unit);
+function indicator(id, title, label, value, unit = 'short', type = 'stat') {
+  const p = data(base(id, title, type, ...point), [label], [[value]]);
+  p.options = {
+    reduceOptions: { calcs: ['lastNotNull'], fields: '', values: false }, graphMode: 'none',
+    textMode: 'value_and_name', colorMode: 'value', orientation: 'auto', showThresholdMarkers: false
+  };
+  Object.assign(p.fieldConfig.defaults, { unit, decimals: 0, min: 0 });
+  if (unit === 'percent') p.fieldConfig.defaults.max = 100;
+  if (type === 'bargauge') Object.assign(p.options, { orientation: 'horizontal', displayMode: 'basic', namePlacement: 'top' });
+  return p;
+}
+function bars(id, title, headers, rows) {
+  const p = data(base(id, title, 'barchart', ...point), headers, rows);
+  p.options = {
+    xField: headers[0], orientation: 'horizontal', showValue: 'always', stacking: 'none',
+    legend: { showLegend: headers.length > 2, displayMode: 'list', placement: 'bottom' }, tooltip: { mode: 'multi' }
+  };
+  Object.assign(p.fieldConfig.defaults, { decimals: 0, min: 0 });
+  return p;
+}
+function documentPanel(panel, source, window, owner, decision, target = 'Sem limiar definido') {
+  panel.description = [panel.description, 'Fonte: ' + source + '.', 'Recorte: ' + window + '.',
+  'Meta/limiar: ' + target + '.', 'Responsável: ' + owner + '.', 'Decisão: ' + decision + '.'].filter(Boolean).join(' ');
+  return panel;
+}
+function assemble(key, panels, sections, date) {
+  const cfg = DASHBOARDS[key];
+  const links = Object.values(DASHBOARDS).filter(v => v !== cfg).map(v => ({ title: v.title, type: 'link', url: dashboardLink(v.uid), targetBlank: false }));
+  const header = '**CyPark · ' + cfg.title + '**　·　Operação no período selecionado　·　Checkpoint de governança em ' + date;
+  const visible = [text(90, '', 0, 0, 24, 2, header)];
+  let y = 2;
+  for (const [height, ...items] of cfg.rows) {
+    let x = 0;
+    for (const [id, width] of items) {
+      const p = panels.find(panel => panel.id === id);
+      if (!p) throw new Error('Painel ausente: ' + id);
+      p.gridPos = { x, y, w: width, h: height }; visible.push(p); x += width;
+    }
+    if (x !== 24) throw new Error('Grade incompleta: ' + cfg.uid);
+    y += height;
+  }
+  for (const [id, title, children] of sections) {
+    let offset = 0;
+    for (const p of children) { p.gridPos = { x: 0, y: offset, w: 24, h: p.gridPos.h }; offset += p.gridPos.h; }
+    visible.push(collapse(id, title, children, y++));
+  }
+  const vars = variables().map(v => ({
+    ...v, hide: (key === 'infrastructure' && v.name === 'servico') ||
+      (key === 'technical' && ['evento', 'correlacao'].includes(v.name)) ? 0 : 2
+  }));
+  return {
+    uid: cfg.uid, title: 'CyPark · ' + cfg.title, tags: ['cypark', 'saude', 'sprint-3'], schemaVersion: 39,
+    version: 5, editable: false, timezone: 'America/Sao_Paulo', refresh: '15s', time: { from: 'now-1h', to: 'now' },
+    graphTooltip: 1, panels: visible, templating: { list: vars }, links,
+    annotations: { list: [{ builtIn: 1, datasource: { type: 'grafana', uid: '-- Grafana --' }, enable: true, hide: true, name: 'Annotations & Alerts', type: 'dashboard' }] }
+  };
+}
+const probe = 'probe_success{job="probe"}';
+const availability = '(100 * avg_over_time(' + probe + '[$__range])) and on() (up{job="probe"} == 1)';
+const observed = 'count_over_time(' + probe + '[$__range])';
+const completeness = 'clamp_max(100 * ' + observed + ' / ($__range_s / 15), 100)';
+const period = 'período selecionado, coleta a cada 15 s';
+const prom = (panel, source, decision, target, owner = operacao) =>
+  documentPanel(panel, 'Prometheus · ' + source, period, owner, decision, target);
+const jump = (p, key, id, title) => navigate(p, title, id, DASHBOARDS[key].uid);
+function measures(panel, extra) {
+  panel.targets[0].range = false;
+  for (const [label, expr, unit] of extra) {
+    panel.targets.push({
+      refId: String.fromCharCode(65 + panel.targets.length), datasource: prometheus, expr,
+      instant: true, range: false, legendFormat: label
+    });
+    field(panel, label, { unit, decimals: unit === 'short' ? 0 : 1 });
+  }
+  panel.options.textMode = 'value_and_name';
+  return panel;
+}
+function stateColors(p, steps) {
+  Object.assign(p.fieldConfig.defaults, { color: { mode: 'thresholds' }, thresholds: thresholds(steps) });
+  return p;
+}
+
+function executivePanels(s2, s3, historical, gaps) {
+  const c = s3.counts, panels = [];
+  const availabilityPanel = current(1, 'Disponibilidade assistencial', availability, 'percent');
+  availabilityPanel.fieldConfig.defaults.displayName = 'Fluxo autenticado';
+  panels.push(jump(prom(stateColors(availabilityPanel, [[null, COLORS.red], [99, COLORS.green]]), probe,
+    'Investigar a jornada de login, consulta e banco quando a disponibilidade observada cair', '≥99%'), 'infrastructure', 436, 'Investigar continuidade'));
+  panels.push(jump(historical(indicator(4, 'Riscos prioritários', 'de ' + s3.risks.length + ' riscos', c.residual_risks_high_critical),
+    'counts.residual_risks_high_critical e risks[].residual.level', s3.risks.length, 'Priorizar tratamento de altos e críticos'), 'risks', 405, 'Consultar registro de riscos'));
+  panels.push(jump(historical(indicator(11, 'Controles implementados', c.implemented + ' / ' + c.applicable, pct(c.implemented, c.applicable), 'percent', 'gauge'),
+    'counts.implemented / counts.applicable × 100', c.applicable, 'Tratar controles incompletos', '100%'), 'governance', 401, 'Consultar controles'));
+  panels.push(jump(historical(indicator(12, 'Execução do plano', c.actions_completed + ' / ' + c.actions_total, pct(c.actions_completed, c.actions_total), 'percent', 'gauge'),
+    'counts.actions_completed / counts.actions_total × 100', c.actions_total, 'Conferir a evidência de conclusão'), 'governance', 403, 'Consultar plano de ação'));
+  const budget = current(13, 'Orçamento de falhas consumido', '100 * (100 - (' + availability + ')) / (100 - 99)', 'percent');
+  budget.targets[0].legendFormat = 'Orçamento usado';
+  panels.push(jump(prom(measures(budget, [['Coleta', completeness, 'percent'], ['Amostras', observed, 'short']]), probe,
+    'Comparar (100 − disponibilidade observada) / (100 − meta) × 100 com o orçamento do período, considerando a completude', 'meta de disponibilidade ≥99%'), 'infrastructure', 436, 'Conferir amostras e estado'));
+  panels.push(jump(documentPanel(bars(14, 'Respostas 503 por operação · ' + localDate(s2.experiment.start), ['Operação', 'Respostas'], [
+    ['Login', s2.events.authentication_503], ['Consulta de prontuário', s2.events.clinical_record_503]]),
+    'analysis/sprint2/analysis.json · events.authentication_503 e events.clinical_record_503 · E04/E05',
+    'INC-01 no experimento de ' + localDate(s2.experiment.start) + ', n=' + (s2.events.authentication_503 + s2.events.clinical_record_503) + ' respostas', operacao,
+    'Priorizar a operação prejudicada. A unidade é resposta HTTP'), 'infrastructure', 5, 'Ver séries por rota'));
+  panels.push(jump(historical(snapshot(15, 'Controles com gaps prioritários', ['ID', 'Critério', 'Riscos prioritários', 'Responsável'],
+    gaps.map(x => [x.id, x.criterion, x.priorityRisks.join(', '), x.owner]), { ID: 65, Critério: 210 }),
+    'controls[].status, criterion, risks, owner × risks[].residual.level', s3.controls.length, 'Tratar cada controle incompleto uma vez', 'zero gaps'), 'governance', 401, 'Abrir critérios e evidências'));
+  const planned = s3.actions.filter(a => a.priority === 'P1' && a.status !== 'Concluída');
+  panels.push(jump(historical(snapshot(8, 'Decisões P1 pendentes', ['ID', 'Decisão', 'Risco', 'Responsável', 'Prazo', 'Situação'],
+    planned.map(a => [a.id, a.action, a.risk, a.owner, 'D+' + a.deadline_days, a.status]), { ID: 65, Decisão: 215, Risco: 65, Prazo: 65 }),
+    'actions[] · priority, status, action, risk, owner, deadline_days', planned.length, 'Priorizar aprovações pelos prazos relativos D+'), 'governance', 403, 'Abrir plano completo'));
+  return panels;
+}
+const rate = selector => 'sum(rate(clinical_requests_total{' + selector + '}[5m]))';
+const loginRoute = 'route="/auth/login"';
+const responseRate = (selector, status) => '(' + rate(selector + ',status="' + status + '"') + ' or on() (0 * ' + rate(selector) + '))';
+function infrastructurePanels(s2) {
+  const flow = current(436, 'Estado da jornada clínica', 'lab:clinical_available');
+  flow.targets[0].legendFormat = 'Consulta atual';
+  field(flow, 'Consulta atual', { mappings: [{ type: 'value', options: { 0: { text: 'Indisponível', color: COLORS.red }, 1: { text: 'Disponível', color: COLORS.green } } }] });
+  measures(flow, [['Disponibilidade', availability, 'percent'], ['Coleta', completeness, 'percent'], ['Amostras', observed, 'short']]);
+  const disk = current(432, 'Disco e uptime do host', '100 * (1 - node_filesystem_avail_bytes{mountpoint="/",fstype!~"tmpfs|overlay"} / (node_filesystem_size_bytes{mountpoint="/",fstype!~"tmpfs|overlay"} > 0))', 'percent');
+  disk.targets[0].legendFormat = 'Raiz utilizada'; measures(disk, [['Uptime', 'time() - node_boot_time_seconds', 'dtdurations']]);
+  const coverage = current(105, 'Cobertura dos alvos', 'lab:collection_coverage_percent', 'percent');
+  coverage.targets[0].legendFormat = 'Cobertura'; measures(coverage, [['Alvos ativos', 'sum(lab:target_up)', 'short'], ['Esperados', 'count(lab:target_expected)', 'short']]);
+  const hist = 'clinical_request_duration_seconds_';
+  const p95 = live(101, 'Latência p95 · consultas bem-sucedidas', [['p95', '1000 * histogram_quantile(0.95, sum by(le) (rate(' + hist + 'bucket{' + clinical + '}[5m]))) and on() (sum(rate(' + hist + 'count{' + clinical + '}[5m])) > 0)']], 'ms');
+  limit(p95, 500);
+  const volume = rate(clinical);
+  const errors = '100 * ' + rate(clinical + ',status=~"5.."') + ' / (' + volume + ' > 0)';
+  const throughput = live(103, 'Vazão e erros · janela de 5 min', [['Consultas/s', volume], ['Login 503/s', responseRate(loginRoute, '503')], ['Erros clínicos 5xx', errors]], 'reqps');
+  field(throughput, 'Erros clínicos 5xx', { unit: 'percent', color: fixed(COLORS.red), 'custom.axisPlacement': 'right' });
+  const service = containerQueries('${servico:regex}');
+  const cpu = live(430, 'CPU por ativo', [['{{' + group + '}}', service.cpu], ['Host', '100 * (1 - avg(rate(node_cpu_seconds_total{mode="idle"}[5m])))']], 'percent');
+  const memory = live(431, 'Memória por ativo', [['{{' + group + '}}', service.memory], ['Host', '100 * (1 - node_memory_MemAvailable_bytes / (node_memory_MemTotal_bytes > 0))']], 'percent');
+  for (const p of [cpu, memory]) limit(p, 80);
+  const comparison = snapshot(1108, 'Capacidade · baseline e experimento', ['Métrica', 'Unidade', 'Base · média', 'Base · pico', 'Base · n', 'Exp. · média', 'Exp. · pico', 'Exp. · n', 'Fontes'],
+    s2.metrics.map(m => [m.metric, m.unit, round(m.baseline.mean), round(m.baseline.peak), m.baseline.samples, round(m.experiment.mean), round(m.experiment.peak), m.experiment.samples, m.evidence.join(', ')]), { Métrica: 180, Unidade: 185 });
+  const panels = [
+    prom(flow, 'lab:clinical_available e ' + probe, 'Comparar disponibilidade e completude antes de atribuir falha', '≥99% de disponibilidade'),
+    prom(disk, 'node_filesystem_avail_bytes / size_bytes e time() − node_boot_time_seconds', 'Verificar espaço na raiz e reinícios'),
+    jump(prom(coverage, 'lab:collection_coverage_percent, lab:target_up e lab:target_expected', 'Localizar o job com coleta ausente', '100% dos jobs esperados'), 'infrastructure', 434, 'Detalhar os alvos'),
+    prom(p95, hist + 'bucket e count, rota de prontuários e tráfego clínico HTTP 200', 'Avaliar atraso junto com erros', '≤500 ms'),
+    prom(throughput, 'clinical_requests_total · taxas por rota e status', 'Conferir rota e percentual de 5xx quando houver tráfego', 'erros clínicos <1%'),
+    prom(cpu, 'cAdvisor · uso / quota dos contêineres ativos e node_cpu_seconds_total', 'Investigar saturação do ativo', '80%'),
+    prom(memory, 'cAdvisor · working set / limite dos contêineres ativos e node_memory_MemAvailable_bytes / MemTotal', 'Conferir limite do contêiner e capacidade do host', '80%'),
+    documentPanel(comparison, 'analysis/sprint2/analysis.json · metrics[].baseline, experiment e evidence',
+      'baseline ' + localDate(s2.baseline.start) + ' e experimento ' + localDate(s2.experiment.start) + '; n por métrica na tabela', operacao, 'Comparar média e pico com suas unidades e amostras'),
+  ];
+  const details = [
+    prom(live(434, 'Coleta por alvo', [['{{job}}', 'lab:target_up']]), 'lab:target_up', 'Investigar cada alvo', '1 em cada job'),
+    prom(live(5, 'Continuidade clínica por rota', [['Consultas 2xx', rate(clinical + ',status=~"2.."')], ['Consultas 5xx', rate(clinical + ',status=~"5.."')], ['Login 503', responseRate(loginRoute, '503')]], 'reqps'), 'clinical_requests_total', 'Localizar falha de login ou consulta'),
+    prom(live(435, 'Rede por serviço', [['{{' + group + '}}', 'sum by (' + group + ') (rate(container_network_receive_bytes_total{' + project + ',' + group + '=~"${servico:regex}"}[5m]) + rate(container_network_transmit_bytes_total{' + project + ',' + group + '=~"${servico:regex}"}[5m]))']], 'Bps'), 'cAdvisor · rede transmitida e recebida', 'Comparar tráfego entre serviços'),
+    prom(current(437, 'Completude da coleta', completeness, 'percent'), probe, 'Conferir amostras observadas sobre esperadas'),
+    prom(current(438, 'Amostras observadas', observed), probe, 'Dimensionar a população da disponibilidade'),
+  ];
+  return { panels, details };
+}
+
+function securityPanels(s2, s3, detail) {
+  const incidents = [...s2.incidents, ...s3.incidents], c = s3.counts;
+  const fixedRange = 'S2 ' + localDate(s2.experiment.start) + ' e S3 ' + localDate(s3.assessed_at) + '; n=' + s2.incidents.length + ' e ' + s3.incidents.length + ' incidentes respectivamente';
+  const incident = (p, fields, decision) => documentPanel(p, 'analysis/sprint{2,3}/analysis.json · ' + fields, fixedRange, seguranca, decision);
+  const count = current(3, 'Falhas de login · último minuto', 'sum(increase(clinical_auth_failures_total{stage="login"}[1m])) and on() (up{job="api"} == 1)');
+  const errorRate = live(116, 'Respostas 401 no login · taxa em 5 min', [['Login 401', '100 * ' + responseRate(loginRoute, '401') + ' / (' + rate(loginRoute) + ' > 0)']], 'percent');
+  const alerts = live(110, 'Alertas por estado e severidade', [
+    ['{{alertname}} · {{severity}} · {{alertstate}}', 'ALERTS{alertname=~"ConsultaAssistencialIndisponivel|FalhaDeColeta|FalhasDeLoginRepetidas",alertstate=~"pending|firing"}'],
+    ['Coleta de Prometheus', 'up{job="prometheus"}'],
+  ]);
+  alerts.type = 'state-timeline'; alerts.options = { showValue: 'never', mergeValues: true, rowHeight: 0.8, legend: { showLegend: false }, tooltip: { mode: 'single' } };
+  alerts.fieldConfig.defaults.custom = { lineWidth: 0, fillOpacity: 85, spanNulls: false };
+  for (const [state, color] of [['pending', COLORS.yellow], ['firing', COLORS.red]]) {
+    alerts.fieldConfig.overrides.push({ matcher: { id: 'byRegexp', options: '.*' + state + '$' }, properties: [{ id: 'color', value: fixed(color) }] });
+  }
+  field(alerts, 'Coleta de Prometheus', { mappings: [{ type: 'value', options: { 0: { text: 'Indisponível', color: COLORS.gray }, 1: { text: 'Coleta ativa', color: COLORS.cyan } } }] });
+  const categories = snapshot(111, 'Incidentes por categoria', ['Categoria', 'Data', 'Status', 'Severidade'], incidents.map(i => [i.category, localDate(i.onset), i.status, i.severity]), { Categoria: 175, Data: 95 });
+  const response = snapshot(2, 'Tempos de resposta por cenário', ['Cenário (n)', 'MTTD (s)', 'MTTR (s)', 'Data'],
+    [...s2.incidents.map(i => [i.category + ' (1)', round(i.detection_seconds), round(i.recovery_seconds), localDate(i.onset)]),
+    ['Login (' + c.security_samples + ')', round(c.mttd_seconds), round(c.mttr_seconds), localDate(s3.assessed_at)]], { 'Cenário (n)': 165, 'MTTD (s)': 82, 'MTTR (s)': 82, Data: 90 });
+  const eventCounts = base(117, 'Eventos de resposta por tipo e status', 'barchart', ...point);
+  eventCounts.datasource = loki;
+  // Keep only low-cardinality dimensions before counting log entries for the selected range.
+  const eventQuery = 'sum by (categoria) (count_over_time(' + LOG_QUERY + ' | __error__="" | event=~"authentication|record_access" | label_format categoria=`{{.event}} · HTTP {{.status}}` | keep categoria [$__range]))';
+  eventCounts.targets = [{ refId: 'A', datasource: loki, expr: eventQuery, queryType: 'instant', legendFormat: '{{categoria}}' }];
+  eventCounts.transformations = [
+    { id: 'labelsToFields', options: { mode: 'columns' } },
+    { id: 'organize', options: { excludeByName: { Time: true }, renameByName: { Value: 'Eventos' } } },
+  ];
+  eventCounts.options = {
+    xField: 'categoria', orientation: 'horizontal', showValue: 'always',
+    legend: { showLegend: false }, tooltip: { mode: 'single' }
+  };
+  Object.assign(eventCounts.fieldConfig.defaults, { min: 0, decimals: 0, unit: 'none' });
+  const when = value => new Date(value).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', hour12: false });
+  const timeline = snapshot(425, 'Cronologia dos ensaios', ['ID', 'Categoria', 'Início BRT', 'Detecção BRT', 'Ação BRT', 'Encerramento BRT', 'Evidências'],
+    incidents.map(i => [i.id, i.category, when(i.onset), when(i.detected), when(i.response), when(i.recovered), sourceIds(i.technical_evidence)]), { ID: 75, Categoria: 150 });
+  const recent = logs(114, 'Investigação · eventos da API', ...point, 30);
+  recent.targets[0].expr += ' | line_format "{{.event}} · HTTP {{.status}} · {{.service}}"';
+  const sources = current(118, 'Coleta das fontes de logs', 'lab:target_up{job=~"loki|alloy"}'); sources.targets[0].legendFormat = '{{job}}';
+  sources.options.textMode = 'value_and_name'; sources.fieldConfig.defaults.mappings = [{ type: 'value', options: { 0: { text: 'Sem coleta', color: COLORS.gray }, 1: { text: 'Ativa', color: COLORS.green } } }];
+  const panels = [
+    jump(prom(stateColors(count, [[null, COLORS.green], [5, COLORS.yellow]]), 'increase(clinical_auth_failures_total{stage="login"}[1m])', 'Confirmar as respostas 401 nos eventos. Incremento estimado', '≥5/min por 15 s', seguranca), 'technical', 420, 'Investigar eventos'),
+    prom(errorRate, 'clinical_requests_total · 401 / todas as respostas de login, incluindo 503', 'Conferir status de autenticação e indisponibilidade', undefined, seguranca),
+    prom(alerts, 'ALERTS e up{job="prometheus"}', 'Investigar estados pending/firing; a faixa de coleta indica apenas a observação do Prometheus', 'clínico e coleta 1 min, login 15 s', seguranca),
+    incident(categories, 'incidents[].category, severity, status, onset', 'Consultar situação final de cada ensaio'),
+    jump(incident(response, 'incidents[].detection_seconds, recovery_seconds e S3 counts.mttd_seconds/mttr_seconds', 'Comparar início → detecção e detecção → recuperação apenas na mesma categoria'), 'technical', 422, 'Comparar ensaios de autenticação'),
+    documentPanel(eventCounts, 'Loki · count_over_time de linhas de resposta agrupadas por event/status', period, seguranca, 'Comparar volumes registrados. Para a contagem exata, deduplicar a exportação por service, instance_id e correlation_id. request_error fica nos logs'),
+    jump(incident(timeline, 'incidents[].onset/detected/response/recovered/technical_evidence', 'Verificar disparo, ação e encerramento nas fontes'), 'governance', 423, 'Abrir evidências'),
+    jump(documentPanel(recent, 'Loki · eventos filtrados da API', period, seguranca, 'Investigar a correlação com a instância de origem'), 'technical', 420, 'Abrir logs e correlação'),
+    prom(sources, 'lab:target_up para loki/alloy', 'Confirmar a entrega com uma consulta aos eventos', 'coleta ativa', operacao),
+  ];
+  const details = [documentPanel(logs(420, 'Eventos e correlação · API', ...point, 200), 'Loki · eventos da API', period, seguranca, 'Inspecionar service, instance_id e correlation_id'),
+  incident(detail('Incidentes de segurança · cronologia', 421), 'S3 incidents', 'Reconstituir as duas execuções de login'),
+  incident(detail('Evolução entre execuções · mesma categoria', 422), 'S3 incidents', 'Comparar detecção e encerramento das execuções de login')];
+  details[0].gridPos.h = 15;
+  return { panels, details };
+}
+
+function riskPanels(s2, s3, historical, detail) {
+  const risks = s3.risks, n = risks.length, counts = s3.counts;
+  const byLevel = (id, title, level, band) => historical(stateColors(indicator(id, title, 'de ' + n + ' riscos', risks.filter(r => r.residual.level === level).length), [[null, COLORS.gray], [1, level === 'Crítico' ? COLORS.critical : COLORS.red]]),
+    'risks[].residual.level', n, 'Priorizar os registros deste nível', band);
+  const priority = historical(indicator(503, 'Exposição prioritária', 'Altos e críticos · ' + counts.residual_risks_high_critical + '/' + n,
+    pct(counts.residual_risks_high_critical, n), 'percent', 'gauge'), 'counts.residual_risks_high_critical / risks.length × 100', n, 'Priorizar o tratamento dos riscos altos e críticos');
+  const historicalFinding = (p, source) => jump(documentPanel(p, 'analysis/sprint2/analysis.json · ' + source,
+    'revisão da Sprint 2 · ' + localDate(s2.experiment.start) + ' · n=' + s2.vulnerabilities.length + ' achados', seguranca,
+    'Verificar a situação do achado no checkpoint e consultar suas fontes'), 'risks', 407, 'Consultar situação dos achados');
+  const severity = historicalFinding(bars(504, 'Achados por severidade', ['Severidade', 'Achados'], Object.entries(s2.counts.vulnerabilities_by_severity)), 'counts.vulnerabilities_by_severity');
+  const assets = [...new Set(s2.vulnerabilities.map(v => v.asset))];
+  const levels = Object.keys(s2.counts.vulnerabilities_by_severity);
+  const byAsset = historicalFinding(bars(6, 'Ativos com achados', ['Ativo', ...levels], assets.map(asset => [asset, ...levels.map(level => s2.vulnerabilities.filter(v => v.asset === asset && v.severity === level).length)])), 'vulnerabilities[].asset e severity');
+  byAsset.options.stacking = 'normal'; field(byAsset, 'Alta', { color: fixed(COLORS.red) }); field(byAsset, 'Média', { color: fixed(COLORS.yellow) });
+  const heat = (id, title, key) => historical(matrix(id, title, ...point, risks, key), 'risks[].' + key + '.probability × impact', n, 'Revisar as avaliações e justificativas', 'baixo 1–4, moderado 5–9, alto 10–16, crítico 17–25');
+  const register = historical(snapshot(405, 'Registro de riscos e tratamento', ['ID', 'Ativo', 'Residual', 'Responsável', 'Tratamento', 'Ações', 'Impacto', 'Justificativa residual', 'Evidências'],
+    risks.map(r => [r.id, r.asset, r.residual.level, r.owner, r.treatment, r.actions.join(', '), r.impact_description, r.residual.rationale, sourceIds(r.technical_evidence)]),
+    { ID: 68, Ativo: 180, Residual: 95, Responsável: 140, Tratamento: 110, Ações: 160, Impacto: 270, 'Justificativa residual': 310 }),
+    'risks[].impact_description, residual, owner, treatment, actions, technical_evidence', n, 'Conferir o tratamento e a sustentação do risco residual');
+  statusField(register, 'Residual', { Crítico: COLORS.critical, Alto: COLORS.red, Moderado: COLORS.yellow, Baixo: COLORS.green });
+  return {
+    panels: [byLevel(501, 'Riscos residuais críticos', 'Crítico', 'P × I de 17 a 25'), byLevel(502, 'Riscos residuais altos', 'Alto', 'P × I de 10 a 16'),
+      priority, severity, byAsset, heat(7, 'Matriz inerente · P × I', 'inherent'), heat(406, 'Matriz residual · P × I', 'residual'), register],
+    details: [historical(detail('Achados históricos · situação atual', 407), 'vulnerabilities[].current_status', s3.vulnerabilities.length, 'Conferir a situação atual e a fonte do achado')]
+  };
+}
+
+function governancePanels(s2, s3, historical, detail, gaps) {
+  const c = s3.counts, controls = s3.controls;
+  const sourceMap = new Map([...s2.sources, ...s3.sources].map(s => [s.id, s]));
+  const access = controls.filter(x => ['CT-01', 'CT-02', 'CT-03', 'CT-04'].includes(x.id));
+  const implemented = access.filter(x => x.status === 'Implementado').length;
+  const p1 = s3.actions.filter(a => a.priority === 'P1');
+  const finished = p1.filter(a => a.status === 'Concluída' && a.completion_evidence?.some(e => sourceMap.has(e.source) && e.locator && e.observation));
+  const movement = bars(402, 'Evolução dos controles · checkpoints', ['Checkpoint', 'Implementados (%)'], s3.checkpoints.map(x => [x.source + ' · ' + localDate(x.at), pct(x.implemented, x.applicable)]));
+  Object.assign(movement.fieldConfig.defaults, { unit: 'percent', max: 100 });
+  const protectionGroups = new Map([
+    ['Segurança e prevenção', ['CT-01', 'CT-02', 'CT-03', 'CT-04']], ['Minimização', ['CT-06']],
+    ['Monitoramento e evidência', ['CT-05', 'CT-07', 'CT-08']], ['Recuperação e prevenção', ['CT-09', 'CT-10']],
+  ].flatMap(([group, ids]) => ids.map(id => [id, group])));
+  const registry = snapshot(401, 'Controles técnicos de proteção de dados', ['ID', 'Objetivo técnico', 'Controle', 'Status', 'Responsável', 'Critério', 'Evidências'],
+    controls.map(x => [x.id, protectionGroups.get(x.id), x.name, x.status, x.owner, x.criterion, sourceIds(x.technical_evidence)]),
+    { ID: 72, 'Objetivo técnico': 165, Controle: 220, Status: 115, Responsável: 140, Critério: 300 });
+  statusField(registry, 'Status', { Implementado: COLORS.green, Parcial: COLORS.yellow, Pendente: COLORS.red });
+  const retention = controls.filter(x => ['CT-06', 'CT-07', 'CT-08'].includes(x.id));
+  const evidence = snapshot(606, 'Minimização, retenção e preservação', ['ID', 'Controle e configuração', 'Situação', 'Evidência'],
+    retention.map(x => [x.id, x.id === 'CT-07' ? x.name + ' · Loki 168 h · Docker 10 MB × 3' : x.name, x.status, sourceIds(x.technical_evidence)]), { ID: 66, 'Controle e configuração': 240, Situação: 110 });
+  const panels = [
+    historical(indicator(601, 'Aderência interna', c.implemented + '/' + c.applicable + ' controles', pct(c.implemented, c.applicable), 'percent', 'gauge'),
+      'counts.implemented / counts.applicable × 100', c.applicable, 'Priorizar controles parciais e pendentes', '100%'),
+    jump(historical(indicator(602, 'Gaps críticos', 'Controles incompletos', c.critical_gaps), 'counts.critical_gaps · ' + gaps.map(x => x.id).join(', '), controls.length, 'Tratar os controles incompletos com risco alto/crítico', 'zero gaps'), 'executive', 15, 'Consultar gaps prioritários'),
+    historical(indicator(603, 'Controles de acesso', implemented + '/' + access.length + ' controles', pct(implemented, access.length), 'percent', 'gauge'),
+      'controls[CT-01 a CT-04] · implementados / aplicáveis × 100', access.length, 'Verificar os critérios dos controles de acesso'),
+    historical(movement, 'checkpoints[].implemented / applicable × 100 e source', s3.checkpoints.length, 'Comparar somente os checkpoints preservados', '100% de implementação'),
+    historical(indicator(605, 'Ações P1 concluídas', finished.length + '/' + p1.length + ' ações', pct(finished.length, p1.length), 'percent', 'bargauge'),
+      'actions[priority=P1] · concluídas com completion_evidence / total P1 × 100', p1.length, 'Inspecionar evidências de conclusão e decisões pendentes'),
+    historical(evidence, 'controls[CT-06, CT-07, CT-08].technical_evidence · logging/loki.yml e infra/compose.yaml', retention.length,
+      'Conferir retenção configurada de 168 h e rotação Docker de 10 MB × 3. A observação efetiva depende das evidências'),
+    historical(registry, 'controls[].criterion, status, technical_evidence, owner', controls.length, 'Verificar critérios internos por objetivo técnico. Agrupamento proposto, sem avaliação jurídica'),
+    historical(detail('Plano de ação · execução e conclusão', 403), 'actions[].priority, owner, deadline_days, status, completion_evidence', s3.actions.length, 'Verificar cada conclusão e manter prazos relativos à aprovação'),
+  ];
+  const entities = [...controls, ...s3.actions, ...s3.risks, ...s2.vulnerabilities, ...s2.incidents, ...s3.incidents, ...s2.indicators, ...s3.indicators];
+  const rows = entities.flatMap(x => (x.technical_evidence ?? []).map(e => [x.id ?? x.name, e.source, sourceMap.get(e.source)?.path ?? sourceMap.get(e.source)?.origin, e.locator ?? e.pointer,
+  typeof e.observation === 'object' ? JSON.stringify(e.observation) : e.observation]));
+  const support = snapshot(423, 'Sustentação técnica · fontes e observações', ['Registro', 'Fonte', 'Arquivo preservado', 'Localizador', 'Observação'], rows,
+    { Registro: 175, Fonte: 105, 'Arquivo preservado': 300, Localizador: 250, Observação: 450 });
+  field(support, 'Registro', { 'custom.filterable': true }); support.gridPos.h = 20;
+  documentPanel(support, 'analysis/sprint{2,3}/analysis.json · sources e technical_evidence',
+    'S2 ' + localDate(s2.experiment.start) + ' e S3 ' + localDate(s3.assessed_at) + ' · n=' + rows.length + ' referências', governanca, 'Localizar a observação pelo ID do registro');
+  return { panels, details: [support, historical(detail('Indicadores Sprint 3 · cálculo e decisão', 404), 'indicators[]', s3.indicators.length, 'Consultar a fórmula e a decisão de cada indicador')] };
 }
 
 export function buildDashboards(s2, s3) {
-  const executive = [], technical = [], c = s3.counts;
-  const date = localDate(s3.assessed_at), checkpoint = 'Avaliação preservada em ' + date + '. O seletor de tempo não altera estes registros.';
-  const rate = selector => 'sum(rate(clinical_requests_total{' + selector + '}[5m]))';
-  const volume = rate(clinical);
-  const p95 = 'histogram_quantile(0.95, sum by(le) (rate(clinical_request_duration_seconds_bucket{' + clinical + '}[5m]))) and on() (sum(rate(clinical_request_duration_seconds_count{' + clinical + '}[5m])) > 0)';
-  const errors = '100 * ' + rate(clinical + ',status=~"5.."') + ' / (' + volume + ' > 0)';
-  const login = 'sum(increase(clinical_auth_failures_total{stage="login"}[1m])) and on() (up{job="api"} == 1)';
-  executive.push(text(90, '', 0, 0, 24, 2, '**CyPark · Governança Executiva** · [Drill-down técnico →](' + dashboardLink('cypark-secops') + ') · Operação: período selecionado · Avaliação: **' + date + '** · Ensaios datados por cenário.'));
-  const availability = stat(1, 'Disponibilidade assistencial', 0, 2, 6, 6, '(100 * avg_over_time(probe_success{job="probe"}[$__range])) and on() (up{job="probe"} == 1)', 'percent');
-  availability.type = 'gauge'; availability.options = { reduceOptions: { calcs: ['lastNotNull'], fields: '', values: false }, orientation: 'auto', showThresholdLabels: false, showThresholdMarkers: true, minVizWidth: 75, minVizHeight: 75, sizing: 'auto' };
-  Object.assign(availability.fieldConfig.defaults, { displayName: 'Fluxo autenticado · meta ≥99%', min: 0, max: 100, decimals: 2, color: { mode: 'thresholds' }, thresholds: thresholds([[null, COLORS.red], [99, COLORS.green]]) });
-  availability.description = 'Meta didática ≥99%. Sucessos / verificações observadas do fluxo autenticado (login + consulta + banco). Não é SLA mensal. Sem coleta atual: Sem dados; avaliar lacunas no painel técnico.';
-  executive.push(navigate(availability, 'Investigar disponibilidade e coleta', 106));
-  const responseRows = [...s2.incidents.map(i => [i.id === 'INC-01' ? 'Clínico (1)' : 'Coleta (1)', round(i.detection_seconds), round(i.recovery_seconds), localDate(i.onset)]),
-    ['Login (' + c.security_samples + ')', round(c.mttd_seconds), round(c.mttr_seconds), localDate(s3.incidents[0].onset)]];
-  const response = table(2, 'Resposta · ensaios', 6, 2, 6, 6, ['Cenário (n)', 'MTTD (s)', 'MTTR (s)', 'Data'], responseRows, { 'Cenário (n)': 94, 'MTTD (s)': 62, 'MTTR (s)': 62, 'Data': 82 });
-  response.description = 'Ensaios separados por categoria e amostra. MTTD: início → disparo. MTTR: disparo → recuperação confirmada; login exige também 60 s sem novas falhas. Não agregar como SLA comum.';
-  executive.push(navigate(response, 'Abrir timelines e fórmulas', 425));
-  const failures = stat(3, 'Falhas de login · 1 min', 12, 2, 6, 6, login);
-  Object.assign(failures.fieldConfig.defaults, { decimals: 1, color: { mode: 'thresholds' }, thresholds: thresholds([[null, COLORS.green], [5, COLORS.yellow]]) });
-  failures.description = 'Estimativa em 1 min. Alerta ≥5/min durante 15 s. Apenas stage=login; tokens inválidos não entram. Confirmar eventos, sem atribuir atacante ou invasão.';
-  executive.push(navigate(failures, 'Investigar falhas de login', IDS.fullLogs));
-  const risks = table(4, 'Exposição de riscos', 18, 2, 6, 6, ['Nível', 'Riscos'],
-    ['Crítico', 'Alto', 'Moderado', 'Baixo'].map(level => [level, s3.risks.filter(r => r.inherent.level === level).length]).filter(([, n]) => n), { Nível: 150, Riscos: 80 });
-  risks.fieldConfig.defaults.decimals = 0; statusField(risks, 'Nível', { Crítico: COLORS.red, Alto: COLORS.red, Moderado: COLORS.yellow, Baixo: COLORS.green });
-  risks.description = checkpoint + ' Distribuição inerente; avaliação residual conservadora mantém P/I.';
-  executive.push(navigate(risks, 'Comparar risco residual e tratamentos', IDS.risks));
-  const continuity = series(5, 'Continuidade clínica · por rota', 0, 8, 10, 8, [['Consultas 2xx', rate(clinical + ',status=~"2.."')], ['Consultas 5xx', rate(clinical + ',status=~"5.."')], ['Login 503', '(' + rate('route="/auth/login",status="503"') + ') or on() (0 * ' + rate('route="/auth/login"') + ')']], 'reqps');
-  field(continuity, 'Consultas 2xx', { color: fixed(COLORS.green) }); field(continuity, 'Consultas 5xx', { color: fixed(COLORS.red) }); field(continuity, 'Login 503', { color: fixed(COLORS.yellow) });
-  continuity.description += ' Consultas clínicas e autenticação são séries distintas. Login 503 inclui falhas antes da identificação do tráfego.';
-  executive.push(navigate(continuity, 'Investigar latência e erros', 101));
-  const assets = [...new Set(s2.vulnerabilities.map(v => v.asset))].sort((a, b) => s2.vulnerabilities.filter(v => v.asset === b).length - s2.vulnerabilities.filter(v => v.asset === a).length);
-  const exposure = data(base(6, 'Ativos mais expostos', 'barchart', 10, 8, 7, 8), ['Ativo', 'Alta', 'Média'], assets.map(asset => [asset, ...['Alta', 'Média'].map(severity => s2.vulnerabilities.filter(v => v.asset === asset && v.severity === severity).length)]));
-  exposure.options = { xField: 'Ativo', orientation: 'horizontal', stacking: 'normal', showValue: 'auto', groupWidth: 0.6, barWidth: 0.85, legend: { displayMode: 'list', placement: 'bottom' }, tooltip: { mode: 'multi' } };
-  Object.assign(exposure.fieldConfig.defaults, { min: 0, decimals: 0 }); field(exposure, 'Alta', { color: fixed(COLORS.red) }); field(exposure, 'Média', { color: fixed(COLORS.yellow) });
-  exposure.description = 'Achados históricos da Sprint 2. Contagem sem score artificial. Exposição considera severidade, acesso e dependência: APP-01 concentra acesso clínico; DB-01 sustenta continuidade.';
-  executive.push(navigate(exposure, 'Achados, evidências e tratamento', IDS.vulnerabilities));
-  const inherent = matrix(7, 'Risco inerente · P × I', 17, 8, 7, 8, s3.risks, 'inherent'); inherent.description += ' ' + checkpoint;
-  executive.push(navigate(inherent, 'Comparar avaliação residual', IDS.residual));
-  const priorities = table(8, 'Mitigação · ' + c.risks_with_treatment_percent + '% com plano · ' + c.actions_completed + '/' + c.actions_total + ' ações concluídas', 0, 16, 24, 8,
-    ['Prioridade', 'Ação pendente', 'Responsável', 'Prazo', 'Situação'], s3.actions.filter(a => a.status !== 'Concluída').map(a => [a.priority, a.action, a.owner, 'D+' + a.deadline_days, a.status]),
-    { Prioridade: 95, Responsável: 185, Prazo: 75, Situação: 120 });
-  priorities.description = checkpoint + ' Pendências priorizadas; prazos após aprovação, sem data presumida. Plano definido não significa mitigação concluída.';
-  statusField(priorities, 'Situação', { Planejada: COLORS.yellow, Concluída: COLORS.green });
-  executive.push(navigate(priorities, 'Plano completo e controles', IDS.actions));
-  return buildTechnical(executive, technical, s2, s3, { date, volume, p95, errors });
-}
-
-function buildTechnical(executive, technical, s2, s3, { date, volume, p95, errors }) {
-  const c = s3.counts;
-  technical.push(text(100, '', 0, 0, 24, 2, '**CyPark · Operação & SecOps** · [← Executiva](' + dashboardLink('saude-v01') + ') · Operação: período selecionado · Avaliação: **' + date + '** · Filtros: infraestrutura completa e logs API.'));
-  const latency = series(101, '01 · p95 bem-sucedidas · ≤500 ms', 0, 2, 8, 5, [['p95 · sucesso', p95]], 's'); limit(latency, 0.5);
-  latency.fieldConfig.defaults.custom.axisSoftMin = 0;
-  latency.fieldConfig.defaults.custom.axisSoftMax = 0.5;
-  latency.description += ' Histograma somente em HTTP 200. Meta ≤500 ms. Interpretar junto aos erros 5xx no mesmo período.';
-  technical.push(latency);
-  const errorPanel = series(102, '01 · Erros clínicos 5xx · limiar <1%', 0, 7, 8, 5, [['Erros 5xx', errors]], 'percent'); limit(errorPanel, 1);
-  errorPanel.fieldConfig.defaults.custom.axisSoftMin = 0;
-  errorPanel.fieldConfig.defaults.custom.axisSoftMax = 2;
-  field(errorPanel, 'Erros 5xx', { color: fixed(COLORS.red) }); technical.push(errorPanel);
-  technical.push(series(103, '02 · Vazão da API · consultas/s', 8, 2, 8, 5, [['Consultas/s', volume]], 'reqps'));
-  technical.push(series(104, '02 · Tráfego da API · rede', 8, 7, 8, 5,
-    [['Recebido + enviado', 'sum(rate(container_network_receive_bytes_total{' + project + ',' + group + '="api"}[5m]) + rate(container_network_transmit_bytes_total{' + project + ',' + group + '="api"}[5m]))']], 'Bps'));
-  const coverageStat = stat(105, '06 · Coleta atual · nove alvos', 16, 2, 8, 3, '(sum(lab:target_up) / count(lab:target_expected) * 100) and on() (up{job="prometheus"} == 1)', 'percent');
-  Object.assign(coverageStat.fieldConfig.defaults, { decimals: 0, color: { mode: 'thresholds' }, thresholds: thresholds([[null, COLORS.yellow], [100, COLORS.green]]) });
-  coverageStat.description = 'Inventário atual: nove alvos. Mede coleta, não disponibilidade funcional. Ausência de observação é Sem dados.';
-  technical.push(coverageStat);
-  const coverage = series(106, '06 · Cobertura · período selecionado', 16, 5, 8, 7, [['Coleta (%)', 'lab:collection_coverage_percent']], 'percent');
-  Object.assign(coverage.fieldConfig.defaults, { min: 0, max: 100 }); coverage.fieldConfig.defaults.custom.lineInterpolation = 'stepAfter';
-  field(coverage, 'Coleta (%)', { color: fixed(COLORS.green) }); technical.push(coverage);
-  for (const [id, service, title, x] of [[107, 'api', '03 · Capacidade · APP-01', 0], [108, 'postgres', '04 · Capacidade · DB-01', 8]]) {
-    const q = containerQueries(service), p = series(id, title, x, 12, 8, 8, [['CPU / limite', q.cpu], ['Memória / limite', q.memory]], 'percent');
-    Object.assign(p.fieldConfig.defaults, { min: 0, max: 100 }); field(p, 'Memória / limite', { color: fixed(COLORS.lavender) }); limit(p, 80);
-    p.description += ' CPU relativa à quota/período cAdvisor; memória working set relativa ao limite configurado. Limiar preventivo 80%.';
-    technical.push(p);
-  }
-  const host = series(109, '05 · Capacidade · HOST-01', 16, 12, 8, 8,
-    [['CPU do host', '100 * (1 - avg(rate(node_cpu_seconds_total{mode="idle"}[5m])))'], ['Memória do host', '100 * (1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)']], 'percent');
-  Object.assign(host.fieldConfig.defaults, { min: 0, max: 100 }); limit(host, 80); field(host, 'Memória do host', { color: fixed(COLORS.lavender) });
-  host.description += ' Percentuais da capacidade do host, incluindo processos externos ao projeto.'; technical.push(host);
-  const alerts = series(110, '07 · Alertas · pendente e disparado', 0, 20, 8, 6,
-    [['{{alertname}} · {{alertstate}}', 'ALERTS{alertname=~"ConsultaAssistencialIndisponivel|FalhaDeColeta|FalhasDeLoginRepetidas"}']]);
-  alerts.type = 'state-timeline'; alerts.options = { showValue: 'never', mergeValues: true, alignValue: 'left', rowHeight: 0.75, legend: { displayMode: 'list', placement: 'bottom' }, tooltip: { mode: 'multi' } };
-  alerts.fieldConfig.defaults.color = fixed(COLORS.gray);
-  alerts.fieldConfig.defaults.custom = { lineWidth: 0, fillOpacity: 85, spanNulls: false, insertNulls: false, hideFrom: { legend: false, tooltip: false, viz: false } };
-  for (const state of ['pending', 'firing']) alerts.fieldConfig.overrides.push({ matcher: { id: 'byRegexp', options: '.*' + state + '.*' }, properties: [{ id: 'color', value: fixed(state === 'firing' ? COLORS.red : COLORS.yellow) }] });
-  alerts.description = 'Séries reais ALERTS: amarelo pending, vermelho firing. Lacunas não comprovam normalidade: conferir coleta.';
-  technical.push(navigate(alerts, 'Detalhar timelines preservadas', 425));
-  const incidentCounts = table(111, '07 · Incidentes · ensaios preservados', 0, 26, 8, 5, ['Cenário / data', 'Abertos', 'Fechados'],
-    [...s2.incidents.map(i => [localDate(i.onset) + (i.id === 'INC-01' ? ' · Clínico' : ' · Coleta'), i.status === 'Fechado' ? 0 : 1, i.status === 'Fechado' ? 1 : 0]),
-      [localDate(s3.incidents[0].onset) + ' · Login', c.incidents_open, c.incidents_closed]], { Abertos: 70, Fechados: 80 });
-  incidentCounts.fieldConfig.defaults.decimals = 0; incidentCounts.description = 'Situação final dos ensaios, não registro de incidentes atuais. Tempos separados por categoria.';
-  technical.push(navigate(incidentCounts, 'Cronologia e evidências', 425));
-  const high = s2.vulnerabilities.filter(v => v.severity === 'Alta').length, medium = s2.vulnerabilities.filter(v => v.severity === 'Média').length;
-  const vulns = table(112, '08 · Vulnerabilidades · ' + high + ' altas / ' + medium + ' médias', 8, 20, 8, 11, ['ID', 'Ativo', 'Severidade', 'Fonte'],
-    s2.vulnerabilities.map(v => [v.id, v.asset, v.severity, sourceIds(v.technical_evidence)]), { ID: 80, Ativo: 75, Severidade: 90 });
-  statusField(vulns, 'Severidade', { Alta: COLORS.red, Média: COLORS.yellow }); vulns.description = 'Revisão estática da Sprint 2; fontes preservadas e situação atual no detalhe. Não são resultados de scanner de CVEs.';
-  technical.push(navigate(vulns, 'Achados e sustentação técnica', IDS.vulnerabilities));
-  const auth = series(113, '09 · Autenticação · 401 no login/min', 16, 20, 8, 4, [['401 / min (estimativa)', 'sum(increase(clinical_auth_failures_total{stage="login"}[1m]))']]);
-  auth.description += ' Contador stage=login. Contagem exata: eventos authentication com status 401; tokens recusados são outra etapa.';
-  technical.push(navigate(auth, 'Investigar eventos por correlação', IDS.fullLogs));
-  technical.push(navigate(logs(114, '09 · Eventos centralizados · API', 16, 24, 8, 4, 30), 'Abrir logs e correlação', IDS.fullLogs));
-  technical.push(text(115, '', 16, 28, 8, 3, '**Registros:** Docker **10 MB × 3** · Loki **7 dias** configurados.\n\nNão são volume medido nem sete dias observados. [Investigar correlação →](' + dashboardLink('cypark-secops', IDS.fullLogs) + ')'));
-
-  const originalS3 = sprint3Panels(s3).panels;
-  function detail(title, id, y, h) {
-    const found = originalS3.find(p => p.title === title);
-    if (!found) throw new Error('Detalhe ausente: ' + title);
-    const p = structuredClone(found); p.id = id; p.gridPos = { x: 0, y, w: 24, h };
-    p.fieldConfig.defaults.color = fixed(COLORS.cyan); p.fieldConfig.defaults.mappings = structuredClone(noData);
+  const date = localDate(s3.assessed_at);
+  const historical = (p, source, n, decision, target) => documentPanel(p, 'analysis/sprint3/analysis.json · ' + source, 'checkpoint de ' + date + ' · n=' + n, governanca, decision, target);
+  const originals = sprint3Panels(s3).panels;
+  function detail(title, id) {
+    const p = structuredClone(originals.find(p => p.title === title)); p.id = id;
     return p;
   }
-  const governance = [
-    detail('Controles · critério, situação e evidência', IDS.controls, 0, 15),
-    detail('Evolução dos controles · checkpoints', IDS.evolution, 15, 5),
-    detail('Plano de ação · execução e conclusão', IDS.actions, 20, 15),
-    detail('Riscos · responsável, avaliação e tratamento', IDS.risks, 35, 10),
-    matrix(IDS.residual, 'Heatmap · risco residual', 0, 45, 12, 9, s3.risks, 'residual'),
-    matrix(408, 'Heatmap · risco inerente', 12, 45, 12, 9, s3.risks, 'inherent'),
-    detail('Achados históricos · situação atual', IDS.vulnerabilities, 54, 12),
-    detail('Indicadores Sprint 3 · cálculo e decisão', IDS.indicators, 66, 23),
-  ];
-  statusField(governance[0], 'Status', { Implementado: COLORS.green, Parcial: COLORS.yellow, Pendente: COLORS.red });
-  statusField(governance[2], 'Status', { Concluída: COLORS.green, Planejada: COLORS.yellow });
-  statusField(governance[3], 'Nível residual', { Crítico: COLORS.red, Alto: COLORS.red, Moderado: COLORS.yellow, Baixo: COLORS.green });
-  statusField(governance[6], 'Severidade', { Alta: COLORS.red, Média: COLORS.yellow });
-  for (const p of [governance[0], governance[2], governance[3], governance[6]]) navigate(p, 'Consultar fontes e observações', IDS.evidence);
-  const sourceMap = new Map(s3.sources.map(source => [source.id, source]));
-  const entities = [...s3.controls, ...s3.risks, ...s3.actions, ...s2.vulnerabilities, ...s2.incidents, ...s3.incidents];
-  const evidenceRows = entities.flatMap(entity => (entity.technical_evidence ?? []).map(e => [
-    entity.id, e.source, sourceMap.get(e.source)?.path ?? sourceMap.get(e.source)?.origin ?? '',
-    e.locator ?? e.pointer ?? '', typeof e.observation === 'object' ? JSON.stringify(e.observation) : e.observation ?? '',
-  ]));
-  const support = table(IDS.evidence, 'Sustentação técnica · fontes e observações', 0, 89, 24, 24, ['Registro', 'Fonte', 'Arquivo preservado', 'Localizador', 'Observação'], evidenceRows,
-    { Registro: 90, Fonte: 100, 'Arquivo preservado': 280, Localizador: 240 });
-  support.description = 'Fontes preservadas, seletores e observações dos controles, riscos, ações, achados e incidentes. Use o filtro de coluna Registro para aprofundar um ID. Código sustenta revisão estática; avaliações qualitativas não comprovam a si mesmas.';
-  field(support, 'Registro', { 'custom.filterable': true });
-  governance.push(support);
-  technical.push(collapse(400, 'Governança · controles, ações e risco residual · ' + date, governance, 31));
-  const infrastructure = [], selected = containerQueries('${servico:regex}');
-  infrastructure.push(series(430, 'CPU por serviço · % do limite', 0, 0, 12, 9, [['{{' + group + '}}', selected.cpu]], 'percent'));
-  infrastructure.push(series(431, 'Memória por serviço · % do limite', 12, 0, 12, 9, [['{{' + group + '}}', selected.memory]], 'percent'));
-  infrastructure.push(series(432, 'Disco do host · raiz', 0, 9, 8, 7, [['Disco utilizado', '100 * (1 - node_filesystem_avail_bytes{mountpoint="/",fstype!~"tmpfs|overlay"} / node_filesystem_size_bytes{mountpoint="/",fstype!~"tmpfs|overlay"})']], 'percent'));
-  infrastructure.push(stat(433, 'Uptime do host', 8, 9, 8, 7, 'time() - node_boot_time_seconds', 's'));
-  infrastructure.push(series(434, 'Coleta dos nove alvos', 16, 9, 8, 7, [['{{job}}', 'lab:target_up']]));
-  infrastructure.push(series(435, 'Rede por serviço', 0, 16, 12, 7, [['{{' + group + '}}', 'sum by (' + group + ') (rate(container_network_receive_bytes_total{' + project + ',' + group + '=~"${servico:regex}"}[5m]) + rate(container_network_transmit_bytes_total{' + project + ',' + group + '=~"${servico:regex}"}[5m]))']], 'Bps'));
-  infrastructure.push(series(436, 'Disponibilidade funcional · lacunas preservadas', 12, 16, 12, 7, [['Consulta autenticada', 'lab:clinical_available']]));
-  infrastructure.push(stat(437, 'Completude temporal · verificações', 0, 23, 12, 5, 'clamp_max(100 * count_over_time(probe_success{job="probe"}[$__range]) / ($__range_s / 15), 100)', 'percent'));
-  infrastructure.push(stat(438, 'Verificações observadas · período', 12, 23, 12, 5, 'count_over_time(probe_success{job="probe"}[$__range])'));
-  technical.push(collapse(429, 'Infraestrutura completa · nove serviços · filtro Serviço', infrastructure, 32));
-  const investigations = [logs(IDS.fullLogs, 'Eventos centralizados · API', 0, 0, 24, 15, 200), detail('Incidentes de segurança · cronologia', IDS.incidents, 15, 10), detail('Evolução entre execuções · mesma categoria', IDS.comparison, 25, 7)];
-  const oldTimeline = structuredClone(sprint2Panels(s2).panels.find(p => p.title === 'Incidentes · cronologia e resposta'));
-  oldTimeline.id = 424; oldTimeline.title = 'Incidentes clínico e coleta · cronologia preservada'; oldTimeline.gridPos = { x: 0, y: 32, w: 24, h: 9 };
-  investigations.push(oldTimeline);
-  const when = value => new Date(value).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', hour12: false });
-  const timeline = table(425, 'Timelines · clínico, coleta e autenticação', 0, 41, 24, 10,
-    ['ID', 'Categoria', 'Início BRT', 'Detecção BRT', 'Ação BRT', 'Encerramento BRT', 'MTTD (s)', 'MTTR (s)'],
-    [...s2.incidents, ...s3.incidents].map(i => [i.id, i.category ?? 'Autenticação', when(i.onset), when(i.detected), when(i.response), when(i.recovered), round(i.detection_seconds), round(i.recovery_seconds)]),
-    { ID: 75, Categoria: 175, 'MTTD (s)': 85, 'MTTR (s)': 85 });
-  timeline.description = 'Ensaios preservados. Ordem real dos eventos, inclusive restauração do probe anterior ao primeiro firing. MTTD = detecção − início; MTTR = encerramento − detecção. Login inclui confirmação e 60 s sem novas falhas; interrupção do gerador não é bloqueio na API.';
-  investigations.push(timeline);
-  technical.push(collapse(419, 'Investigação · logs, correlação e timelines preservadas', investigations, 33));
+  const priorityRisks = new Set(s3.risks.filter(r => ['Alto', 'Crítico'].includes(r.residual.level)).map(r => r.id));
+  const gaps = s3.controls.filter(x => ['Pendente', 'Parcial'].includes(x.status)).map(x => ({ ...x, priorityRisks: x.risks.filter(id => priorityRisks.has(id)) })).filter(x => x.priorityRisks.length);
+  const infrastructure = infrastructurePanels(s2), security = securityPanels(s2, s3, detail), risks = riskPanels(s2, s3, historical, detail);
+  const governance = governancePanels(s2, s3, historical, detail, gaps);
   const history = sprint2Panels(s2).panels.filter(p => p.type !== 'row').map(p => {
-    const copy = structuredClone(p); copy.id = p.title === 'Indicadores e decisão associada' ? 1500 : 1000 + p.id;
-    copy.title = 'Histórico Sprint 2 · ' + p.title; copy.gridPos = { x: 0, y: 0, w: 24, h: p.type === 'table' ? Math.min(24, p.gridPos.h + 2) : 8 };
-    return copy;
+    p.id = p.title === 'Indicadores e decisão associada' ? 1500 : 1000 + p.id;
+    p.title = 'Histórico Sprint 2 · ' + p.title;
+    return documentPanel(p, 'analysis/sprint2/analysis.json · registros e catálogo preservados',
+      'baseline ' + localDate(s2.baseline.start) + ' e experimento ' + localDate(s2.experiment.start), operacao, 'Consultar os IDs de origem e a interpretação do indicador');
   });
-  let nextY = 0; for (const p of history) { p.gridPos.y = nextY; nextY += p.gridPos.h; }
-  technical.push(collapse(999, 'Histórico Sprint 2 · baseline, experimentos e indicadores', history, 34));
-  return { executive: dashboard('saude-v01', 'CyPark · Governança Executiva & Riscos', executive, true),
-    technical: dashboard('cypark-secops', 'CyPark · Sustentação Técnica, Operação & SecOps', technical, false) };
+  const result = {
+    executive: assemble('executive', executivePanels(s2, s3, historical, gaps), [], date),
+    infrastructure: assemble('infrastructure', infrastructure.panels, [[429, 'Detalhes de coleta, rede e operação', infrastructure.details]], date),
+    technical: assemble('technical', security.panels, [[419, 'Investigação e comparação dos ensaios', security.details]], date),
+    risks: assemble('risks', risks.panels, [[400, 'Achados históricos e situação atual', risks.details]], date),
+    governance: assemble('governance', governance.panels, [[409, 'Fontes e indicadores da Sprint 3', governance.details], [999, 'Catálogo e histórico da Sprint 2', history]], date),
+  };
+  for (const def of Object.values(result)) {
+    for (const p of def.panels.flatMap(p => p.panels ?? [p])) {
+      if (p.type === 'text' || p.id === IDS.evidence) continue;
+      const url = dashboardLink(DASHBOARDS.governance.uid, IDS.evidence);
+      p.links = [...(p.links ?? []).filter(link => link.url !== url), { title: 'Consultar fontes e localizadores', url, targetBlank: false }];
+    }
+  }
+  return result;
 }

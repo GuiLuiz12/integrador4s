@@ -115,7 +115,7 @@ Neste diagrama, linhas sem seta significam participação na rede, não chamadas
 | Acesso no host | Destino no contêiner | Finalidade |
 |---|---|---|
 | `127.0.0.1:3000` | `api:3000` | API, OpenAPI, saúde e procedimento de recuperação |
-| `127.0.0.1:3001` | `grafana:3000` | Executiva `/d/saude-v01` e técnica `/d/cypark-secops` |
+| `127.0.0.1:3001` | `grafana:3000` | Cinco visões com entrada em `/d/saude-v01` |
 
 As demais portas aparecem apenas nas redes do Compose. O repositório não define IPs fixos ou sub-redes com CIDR próprio; os serviços usam nomes DNS do Docker. Os contêineres de API e Grafana participam de múltiplas redes, conforme a tabela.
 
@@ -157,7 +157,7 @@ O túnel `ssh -L 3001:127.0.0.1:3001 -L 3000:127.0.0.1:3000 usuario@vm` permite 
 
 ## Análise e governança
 
-O Grafana provisiona duas definições: `dashboards/saude.json`, com UID `saude-v01`, mantém a entrada e a página inicial executiva; `dashboards/secops.json`, com UID `cypark-secops`, reúne operação e SecOps. Os oito blocos executivos levam aos nove blocos técnicos e às seções expansíveis de controles, ações, riscos residuais, infraestrutura completa e histórico. Links preservam período e contexto, inclusive em kiosk. O diretório `dashboards/` é montado como somente leitura, e o provider consulta as definições a cada 30 s (`updateIntervalSeconds`), sem depender de notificações de arquivos do bind mount. Regenerar os JSONs dispensa recriar o Grafana; mudanças no Compose/provider ainda exigem recarregar o serviço, conforme o manual.
+O Grafana provisiona cinco definições em `dashboards/`. A página inicial executiva mantém o UID `saude-v01`. As visões de infraestrutura, segurança, riscos e governança usam `cypark-infra`, `cypark-secops`, `cypark-riscos` e `cypark-governanca`. Links preservam período e contexto, inclusive em kiosk. O diretório `dashboards/` é montado como somente leitura, e o provider consulta as definições a cada 30 s (`updateIntervalSeconds`), sem depender de notificações de arquivos do bind mount. Regenerar os JSONs dispensa recriar o Grafana; mudanças no Compose/provider ainda exigem recarregar o serviço, conforme o manual.
 
 Prometheus alimenta a operação; Loki fornece eventos da API; a fonte TestData renderiza tabelas determinísticas dos registros analíticos. O seletor de tempo controla somente a operação e os logs. Checkpoints e ensaios mantêm datas e amostras explícitas. O filtro de serviço atua na infraestrutura; evento e correlação atuam nos logs, preservando a identificação da instância. Correlação aceita um ID literal ou `.*` para todos, sem interpretar regex arbitrária. As análises e fontes históricas são reutilizadas sem reescrita.
 

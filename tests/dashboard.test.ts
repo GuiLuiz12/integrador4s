@@ -37,7 +37,7 @@ test('drill-down conserva período, kiosk e correlação codificada na URL', () 
   assert.equal(link.searchParams.get('var-correlacao'), 'req?&=1');
 });
 
-test('as duas visões são determinísticas e preservam os dados dos cenários', async () => {
+test('as cinco visões são determinísticas e preservam os dados dos cenários', async () => {
   const modelModule = new URL('../scripts/dashboard-model.mjs', import.meta.url).href;
   const { buildDashboards, DASHBOARDS } = await import(modelModule);
   const sprint2 = JSON.parse(readFileSync(new URL('../analysis/sprint2/analysis.json', import.meta.url), 'utf8'));
@@ -46,16 +46,41 @@ test('as duas visões são determinísticas e preservam os dados dos cenários',
   const dashboards = buildDashboards(sprint2, sprint3);
   assert.deepEqual(dashboards, buildDashboards(sprint2, sprint3));
   assert.equal(JSON.stringify([sprint2, sprint3]), originals, 'A apresentação não altera análises preservadas');
-  assert.equal(DASHBOARDS.executive.blocks.length, 8);
-  assert.equal(DASHBOARDS.technical.blocks.length, 9);
-  const response = dashboards.executive.panels.find((panel: { id: number }) => panel.id === 2);
-  assert.match(response.targets[0].csvContent, /Clínico.*1/);
-  assert.match(response.targets[0].csvContent, /Coleta.*1/);
-  assert.match(response.targets[0].csvContent, /Login.*2/);
-  const continuity = dashboards.executive.panels.find((panel: { id: number }) => panel.id === 5);
-  const loginFailure = continuity.targets.find((target: { legendFormat: string }) => target.legendFormat === 'Login 503');
+  assert.equal(Object.keys(dashboards).length, 5);
+  for (const [key, definition] of Object.entries(dashboards) as [string, any][]) {
+    const contract = DASHBOARDS[key];
+    assert.equal(contract.blocks.length, 8);
+    assert.deepEqual(definition, JSON.parse(readFileSync(new URL('../dashboards/' + contract.file, import.meta.url), 'utf8')));
+    assert.equal(definition.links.length, 4);
+    const occupied = new Set<string>();
+    for (const p of definition.panels) {
+      const { x, y, h, w } = p.gridPos;
+      assert.ok(x >= 0 && x + w <= 24 && w > 0 && h > 0);
+      for (let row = y; row < y + h; row++) for (let col = x; col < x + w; col++) {
+        const cell = row + ':' + col;
+        assert.ok(!occupied.has(cell), 'Sobreposição em ' + definition.uid + ' ' + cell);
+        occupied.add(cell);
+      }
+    }
+    const visible = definition.panels.filter((p: any) => !['row', 'text'].includes(p.type));
+    assert.deepEqual(visible.map((p: any) => p.id).sort(), contract.blocks.flatMap((b: any) => b.panelIds).sort());
+    for (const p of visible) {
+      for (const term of ['Fonte:', 'Recorte:', 'Responsável:', 'Decisão:', 'Meta/limiar:']) assert.ok(p.description.includes(term), p.title);
+    }
+  }
+  const response = dashboards.technical.panels.find((p: any) => p.id === 2);
+  assert.match(response.targets[0].csvContent, /Indisponibilidade assistencial \(1\)/);
+  assert.match(response.targets[0].csvContent, /Login \(2\)/);
+  const panels = dashboards.infrastructure.panels.flatMap((p: any) => p.panels ?? [p]);
+  const continuity = panels.find((p: any) => p.id === 5);
+  const loginFailure = continuity.targets.find((target: any) => target.legendFormat === 'Login 503');
   assert.match(loginFailure.expr, /route="\/auth\/login"/);
-  assert.doesNotMatch(loginFailure.expr, /traffic=/, 'Login indisponível antes de autenticar não possui tráfego clínico');
-  const latency = dashboards.technical.panels.find((panel: { id: number }) => panel.id === 101);
-  assert.match(latency.title, /bem-sucedidas/);
+  assert.doesNotMatch(loginFailure.expr, /traffic=/);
+  assert.match(panels.find((p: any) => p.id === 101).title, /bem-sucedidas/);
+  const value = (view: any, id: number) => view.panels.find((p: any) => p.id === id).targets[0].csvContent.split('\n').at(-1);
+  assert.equal(value(dashboards.governance, 605), '"25"');
+  assert.equal(value(dashboards.governance, 603), '"50"');
+  assert.equal(value(dashboards.risks, 503), '"80"');
+  const empty = buildDashboards(sprint2, { ...sprint3, actions: sprint3.actions.filter((a: any) => a.priority !== 'P1') });
+  assert.equal(value(empty.governance, 605), '', 'Ausência de ações P1 não deve produzir zero por cento');
 });
