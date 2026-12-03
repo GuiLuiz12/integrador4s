@@ -187,7 +187,7 @@ export async function main(argv = process.argv.slice(2)) {
         assert.ok(block.panelIds.length > 0, `Bloco sem painéis: ${block.id}`);
         for (const id of block.panelIds) assert.ok(served.some(p => p.id === id), `Bloco ${block.id}: painel ${id} ausente`);
       }
-      assert.equal(contract.blocks.length, 8);
+      assert.equal(contract.blocks.length, key === 'risks' ? 9 : 8);
       const summary = { uid: contract.uid, title: definition.title, blocks: contract.blocks.length, panels: served.length,
         analytical_queries: 0, metric_queries: 0, log_queries: 0, details: [] };
       result.dashboards[key] = summary;
@@ -347,6 +347,7 @@ export async function main(argv = process.argv.slice(2)) {
       await show(technical, alertFrom, alertTo, { kiosk: true });
       const activity = page.getByRole('region', { name: 'Observação de alertas no período', exact: true });
       assert.match(await activity.innerText(), /Alerta observado/);
+      await show(technical, alertFrom, alertTo, { kiosk: true, panelId: panel.id });
       const timeline = page.getByRole('region', { name: panel.title, exact: true });
       assert.ok(await timeline.locator('canvas').count(), 'A timeline deve renderizar os estados');
       await capture('technical-observed-alert.png');

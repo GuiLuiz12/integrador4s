@@ -7,7 +7,7 @@
     "sprint-3"
   ],
   "schemaVersion": 39,
-  "version": 7,
+  "version": 8,
   "editable": false,
   "timezone": "America/Sao_Paulo",
   "refresh": "15s",
@@ -60,7 +60,7 @@
     },
     {
       "id": 1,
-      "title": "Disponibilidade assistencial",
+      "title": "Continuidade clínica",
       "type": "stat",
       "gridPos": {
         "x": 0,
@@ -71,7 +71,7 @@
       "fieldConfig": {
         "defaults": {
           "unit": "percent",
-          "decimals": 2,
+          "decimals": 1,
           "noValue": "Sem dados",
           "mappings": [
             {
@@ -158,7 +158,7 @@
         "wideLayout": false,
         "text": {
           "titleSize": 13,
-          "valueSize": 34
+          "valueSize": 38
         }
       },
       "targets": [
@@ -283,8 +283,8 @@
     },
     {
       "id": 11,
-      "title": "Controles implementados",
-      "type": "gauge",
+      "title": "Proteção · LGPD",
+      "type": "bargauge",
       "gridPos": {
         "x": 12,
         "y": 2,
@@ -324,9 +324,13 @@
         "graphMode": "none",
         "textMode": "value_and_name",
         "colorMode": "value",
-        "orientation": "auto",
+        "orientation": "horizontal",
         "showThresholdMarkers": false,
-        "shape": "gauge"
+        "displayMode": "basic",
+        "namePlacement": "top",
+        "text": {
+          "valueSize": 36
+        }
       },
       "targets": [
         {
@@ -343,7 +347,7 @@
         "type": "grafana-testdata-datasource",
         "uid": "sprint2-analysis"
       },
-      "description": "Fonte: analysis/sprint3/analysis.json · counts.implemented / counts.applicable × 100. Recorte: checkpoint de 16/11/2026 · n=10. Meta/limiar: 100%. Responsável: Operação / Segurança de TI. Decisão: Tratar controles incompletos.",
+      "description": "Fonte: analysis/sprint3/analysis.json · counts.implemented / counts.applicable × 100. Recorte: checkpoint de 16/11/2026 · n=10. Meta/limiar: 100%. Responsável: Operação / Segurança de TI. Decisão: Conferir aderência aos controles técnicos internos selecionados.",
       "links": [
         {
           "title": "Consultar controles",
@@ -360,7 +364,7 @@
     {
       "id": 12,
       "title": "Execução do plano",
-      "type": "gauge",
+      "type": "bargauge",
       "gridPos": {
         "x": 18,
         "y": 2,
@@ -375,7 +379,7 @@
           "mappings": [],
           "color": {
             "mode": "fixed",
-            "fixedColor": "#5B8CFF"
+            "fixedColor": "#A59AFF"
           },
           "min": 0,
           "max": 100,
@@ -400,9 +404,13 @@
         "graphMode": "none",
         "textMode": "value_and_name",
         "colorMode": "value",
-        "orientation": "auto",
+        "orientation": "horizontal",
         "showThresholdMarkers": false,
-        "shape": "gauge"
+        "displayMode": "basic",
+        "namePlacement": "top",
+        "text": {
+          "valueSize": 36
+        }
       },
       "targets": [
         {
@@ -434,19 +442,203 @@
       ]
     },
     {
-      "id": 13,
-      "title": "Orçamento de falhas consumido",
-      "type": "stat",
+      "id": 15,
+      "title": "Proteção e recuperação por dimensão",
+      "type": "bargauge",
       "gridPos": {
         "x": 0,
         "y": 7,
-        "w": 8,
-        "h": 7
+        "w": 10,
+        "h": 8
       },
       "fieldConfig": {
         "defaults": {
           "unit": "percent",
-          "decimals": 2,
+          "decimals": 0,
+          "noValue": "Não avaliado",
+          "mappings": [],
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#5B8CFF"
+          },
+          "min": 0,
+          "max": 100,
+          "links": [
+            {
+              "title": "Conferir dimensões de proteção",
+              "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-606",
+              "targetBlank": false
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "colorMode": "value",
+        "orientation": "horizontal",
+        "showThresholdMarkers": false,
+        "displayMode": "basic",
+        "namePlacement": "top",
+        "text": {
+          "titleSize": 13,
+          "valueSize": 18
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "sprint2-analysis"
+          },
+          "scenarioId": "csv_content",
+          "csvContent": "\"Acesso · 2/4\",\"Detecção de falhas · 1/1\",\"Minimização e evidências · 3/3\",\"Recuperação e observação · 0/2\"\n\"50\",\"100\",\"100\",\"0\""
+        }
+      ],
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "sprint2-analysis"
+      },
+      "description": "Fonte: analysis/sprint3/analysis.json · controls[].applicable e status por grupo CT. Recorte: checkpoint de 16/11/2026 · n=10. Meta/limiar: Sem limiar definido. Responsável: Operação / Segurança de TI. Decisão: Abrir a matriz para conferir denominadores, critérios e evidências de proteção de dados.",
+      "links": [
+        {
+          "title": "Conferir dimensões de proteção",
+          "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-606",
+          "targetBlank": false
+        },
+        {
+          "title": "Consultar fontes e localizadores",
+          "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
+          "targetBlank": false
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "title": "Impacto 503 · 26/10/2026",
+      "type": "barchart",
+      "gridPos": {
+        "x": 10,
+        "y": 7,
+        "w": 8,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "noValue": "Sem dados",
+          "mappings": [],
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#26D0FF"
+          },
+          "min": 0,
+          "links": [
+            {
+              "title": "Consultar INC-01 e cronologia",
+              "url": "/d/cypark-secops?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-425",
+              "targetBlank": false,
+              "oneClick": true
+            }
+          ]
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Operação"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "Login": {
+                        "text": "Login",
+                        "color": "#5B8CFF"
+                      },
+                      "Consulta de prontuário": {
+                        "text": "Consulta de prontuário",
+                        "color": "#A59AFF"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "xField": "Operação",
+        "orientation": "horizontal",
+        "showValue": "always",
+        "stacking": "none",
+        "legend": {
+          "showLegend": false,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "single"
+        },
+        "colorByField": "Operação"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "sprint2-analysis"
+          },
+          "scenarioId": "csv_content",
+          "csvContent": "\"Operação\",\"Respostas\"\n\"Login\",\"106\"\n\"Consulta de prontuário\",\"23\""
+        }
+      ],
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "sprint2-analysis"
+      },
+      "description": "Fonte: analysis/sprint2/analysis.json · events.authentication_503 e events.clinical_record_503 · E04/E05. Recorte: INC-01 no experimento de 26/10/2026, n=129 respostas. Meta/limiar: Sem limiar definido. Responsável: Operação de TI. Decisão: Priorizar a operação prejudicada. A unidade é resposta HTTP.",
+      "links": [
+        {
+          "title": "Consultar INC-01 e cronologia",
+          "url": "/d/cypark-secops?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-425",
+          "targetBlank": false
+        },
+        {
+          "title": "Consultar fontes e localizadores",
+          "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
+          "targetBlank": false
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Orçamento de falhas",
+      "type": "stat",
+      "gridPos": {
+        "x": 18,
+        "y": 7,
+        "w": 6,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 1,
           "noValue": "Sem dados",
           "mappings": [
             {
@@ -548,7 +740,12 @@
         "colorMode": "value",
         "graphMode": "none",
         "textMode": "value_and_name",
-        "justifyMode": "center"
+        "justifyMode": "center",
+        "wideLayout": false,
+        "text": {
+          "titleSize": 13,
+          "valueSize": 30
+        }
       },
       "targets": [
         {
@@ -604,252 +801,14 @@
       ]
     },
     {
-      "id": 14,
-      "title": "Respostas 503 por operação · 26/10/2026",
-      "type": "barchart",
-      "gridPos": {
-        "x": 8,
-        "y": 7,
-        "w": 16,
-        "h": 7
-      },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "short",
-          "decimals": 0,
-          "noValue": "Sem dados",
-          "mappings": [],
-          "color": {
-            "mode": "fixed",
-            "fixedColor": "#26D0FF"
-          },
-          "min": 0
-        },
-        "overrides": [
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Operação"
-            },
-            "properties": [
-              {
-                "id": "mappings",
-                "value": [
-                  {
-                    "type": "value",
-                    "options": {
-                      "Login": {
-                        "text": "Login",
-                        "color": "#5B8CFF"
-                      },
-                      "Consulta de prontuário": {
-                        "text": "Consulta de prontuário",
-                        "color": "#A59AFF"
-                      }
-                    }
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      "options": {
-        "xField": "Operação",
-        "orientation": "horizontal",
-        "showValue": "always",
-        "stacking": "none",
-        "legend": {
-          "showLegend": false,
-          "displayMode": "list",
-          "placement": "bottom"
-        },
-        "tooltip": {
-          "mode": "multi"
-        },
-        "colorByField": "Operação"
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "datasource": {
-            "type": "grafana-testdata-datasource",
-            "uid": "sprint2-analysis"
-          },
-          "scenarioId": "csv_content",
-          "csvContent": "\"Operação\",\"Respostas\"\n\"Login\",\"106\"\n\"Consulta de prontuário\",\"23\""
-        }
-      ],
-      "datasource": {
-        "type": "grafana-testdata-datasource",
-        "uid": "sprint2-analysis"
-      },
-      "description": "Fonte: analysis/sprint2/analysis.json · events.authentication_503 e events.clinical_record_503 · E04/E05. Recorte: INC-01 no experimento de 26/10/2026, n=129 respostas. Meta/limiar: Sem limiar definido. Responsável: Operação de TI. Decisão: Priorizar a operação prejudicada. A unidade é resposta HTTP.",
-      "links": [
-        {
-          "title": "Ver séries por rota",
-          "url": "/d/cypark-infra?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-5",
-          "targetBlank": false
-        },
-        {
-          "title": "Consultar fontes e localizadores",
-          "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
-          "targetBlank": false
-        }
-      ]
-    },
-    {
-      "id": 15,
-      "title": "Controles com gaps prioritários",
-      "type": "table",
-      "gridPos": {
-        "x": 0,
-        "y": 14,
-        "w": 24,
-        "h": 10
-      },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "short",
-          "decimals": 2,
-          "noValue": "Sem dados",
-          "mappings": [],
-          "color": {
-            "mode": "fixed",
-            "fixedColor": "#26D0FF"
-          },
-          "custom": {
-            "minWidth": 86,
-            "align": "auto",
-            "wrapText": false,
-            "wrapHeaderText": true,
-            "cellOptions": {
-              "type": "auto"
-            },
-            "inspect": true,
-            "styleField": "Estilo da linha"
-          }
-        },
-        "overrides": [
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "ID"
-            },
-            "properties": [
-              {
-                "id": "custom.width",
-                "value": 82
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Critério"
-            },
-            "properties": [
-              {
-                "id": "custom.width",
-                "value": 430
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Estilo da linha"
-            },
-            "properties": [
-              {
-                "id": "custom.hidden",
-                "value": true
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "ID"
-            },
-            "properties": [
-              {
-                "id": "custom.width",
-                "value": 82
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Critério"
-            },
-            "properties": [
-              {
-                "id": "custom.wrapText",
-                "value": true
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Responsável"
-            },
-            "properties": [
-              {
-                "id": "custom.wrapText",
-                "value": true
-              }
-            ]
-          }
-        ]
-      },
-      "options": {
-        "showHeader": true,
-        "cellHeight": "md",
-        "footer": {
-          "show": false
-        }
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "datasource": {
-            "type": "grafana-testdata-datasource",
-            "uid": "sprint2-analysis"
-          },
-          "scenarioId": "csv_content",
-          "csvContent": "\"ID\",\"Critério\",\"Riscos prioritários\",\"Responsável\",\"Estilo da linha\"\n\"CT-03\",\"O vínculo profissional–prontuário é aplicado e testado.\",\"R-02\",\"Desenvolvimento\",\"{\"\"backgroundColor\"\":\"\"#111A2E\"\",\"\"color\"\":\"\"#EAF1FF\"\"}\"\n\"CT-04\",\"Tentativas repetidas são bloqueadas ou limitadas.\",\"R-03\",\"Segurança de TI\",\"{\"\"backgroundColor\"\":\"\"#16213A\"\",\"\"color\"\":\"\"#EAF1FF\"\"}\"\n\"CT-09\",\"Backup restaurado e conteúdo recuperado conferido.\",\"R-01\",\"Operação de TI\",\"{\"\"backgroundColor\"\":\"\"#111A2E\"\",\"\"color\"\":\"\"#EAF1FF\"\"}\"\n\"CT-10\",\"Disponibilidade observada por fonte externa ao host.\",\"R-04\",\"Operação de TI\",\"{\"\"backgroundColor\"\":\"\"#16213A\"\",\"\"color\"\":\"\"#EAF1FF\"\"}\""
-        }
-      ],
-      "datasource": {
-        "type": "grafana-testdata-datasource",
-        "uid": "sprint2-analysis"
-      },
-      "description": "Fonte: analysis/sprint3/analysis.json · controls[].status, criterion, risks, owner × risks[].residual.level. Recorte: checkpoint de 16/11/2026 · n=10. Meta/limiar: zero gaps. Responsável: Operação / Segurança de TI. Decisão: Tratar cada controle incompleto uma vez.",
-      "links": [
-        {
-          "title": "Abrir critérios e evidências",
-          "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-401",
-          "targetBlank": false
-        },
-        {
-          "title": "Consultar fontes e localizadores",
-          "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
-          "targetBlank": false
-        }
-      ]
-    },
-    {
       "id": 8,
       "title": "Decisões P1 pendentes",
       "type": "table",
       "gridPos": {
         "x": 0,
-        "y": 24,
+        "y": 15,
         "w": 24,
-        "h": 8
+        "h": 7
       },
       "fieldConfig": {
         "defaults": {
@@ -870,7 +829,7 @@
               "type": "auto"
             },
             "inspect": true,
-            "styleField": "Estilo da linha"
+            "styleField": "Estilo de apresentação"
           }
         },
         "overrides": [
@@ -925,7 +884,43 @@
           {
             "matcher": {
               "id": "byName",
-              "options": "Estilo da linha"
+              "options": "ID"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Abrir ações",
+                    "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-403",
+                    "targetBlank": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Risco"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Conferir risco",
+                    "url": "/d/cypark-riscos?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-405",
+                    "targetBlank": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Estilo de apresentação"
             },
             "properties": [
               {
@@ -987,7 +982,7 @@
             "uid": "sprint2-analysis"
           },
           "scenarioId": "csv_content",
-          "csvContent": "\"ID\",\"Decisão\",\"Risco\",\"Responsável\",\"Prazo\",\"Situação\",\"Estilo da linha\"\n\"AC-01\",\"Ensaiar restauração de backup\",\"R-01\",\"Operação de TI\",\"D+7\",\"Planejada\",\"{\"\"backgroundColor\"\":\"\"#111A2E\"\",\"\"color\"\":\"\"#EAF1FF\"\"}\"\n\"AC-02\",\"Implementar autorização por vínculo\",\"R-02\",\"Desenvolvimento\",\"D+14\",\"Planejada\",\"{\"\"backgroundColor\"\":\"\"#16213A\"\",\"\"color\"\":\"\"#EAF1FF\"\"}\"\n\"AC-03\",\"Limitar tentativas de autenticação\",\"R-03\",\"Segurança de TI\",\"D+7\",\"Planejada\",\"{\"\"backgroundColor\"\":\"\"#111A2E\"\",\"\"color\"\":\"\"#EAF1FF\"\"}\""
+          "csvContent": "\"ID\",\"Decisão\",\"Risco\",\"Responsável\",\"Prazo\",\"Situação\",\"Estilo de apresentação\"\n\"AC-01\",\"Ensaiar restauração de backup\",\"R-01\",\"Operação de TI\",\"D+7\",\"Planejada\",\"{\"\"backgroundColor\"\":\"\"#111A2E\"\"}\"\n\"AC-02\",\"Implementar autorização por vínculo\",\"R-02\",\"Desenvolvimento\",\"D+14\",\"Planejada\",\"{\"\"backgroundColor\"\":\"\"#16213A\"\"}\"\n\"AC-03\",\"Limitar tentativas de autenticação\",\"R-03\",\"Segurança de TI\",\"D+7\",\"Planejada\",\"{\"\"backgroundColor\"\":\"\"#111A2E\"\"}\""
         }
       ],
       "datasource": {

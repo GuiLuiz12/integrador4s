@@ -49,9 +49,12 @@ test('as cinco visões são determinísticas e preservam os dados dos cenários'
   assert.equal(Object.keys(dashboards).length, 5);
   for (const [key, definition] of Object.entries(dashboards) as [string, any][]) {
     const contract = DASHBOARDS[key];
-    assert.equal(contract.blocks.length, 8);
+    assert.equal(contract.blocks.length, key === 'risks' ? 9 : 8);
     assert.deepEqual(definition, JSON.parse(readFileSync(new URL('../dashboards/' + contract.file, import.meta.url), 'utf8')));
     assert.equal(definition.links.length, 4);
+    const ids = definition.panels.flatMap((p: any) => [p.id, ...(p.panels ?? []).map((child: any) => child.id)]);
+    assert.equal(new Set(ids).size, ids.length);
+    assert.equal(definition.panels.filter((p: any) => !['text', 'row'].includes(p.type)).length, ['risks', 'infrastructure'].includes(key) ? 9 : 8);
     const occupied = new Set<string>();
     for (const p of definition.panels) {
       const { x, y, h, w } = p.gridPos;
@@ -69,7 +72,7 @@ test('as cinco visões são determinísticas e preservam os dados dos cenários'
     }
   }
   const response = dashboards.technical.panels.find((p: any) => p.id === 2);
-  assert.match(response.targets[0].csvContent, /Indisponibilidade assistencial \(1\)/);
+  assert.match(response.targets[0].csvContent, /Continuidade \(1\)/);
   assert.match(response.targets[0].csvContent, /Login \(2\)/);
   const panels = dashboards.infrastructure.panels.flatMap((p: any) => p.panels ?? [p]);
   const continuity = panels.find((p: any) => p.id === 5);
@@ -81,6 +84,13 @@ test('as cinco visões são determinísticas e preservam os dados dos cenários'
   assert.equal(value(dashboards.governance, 605), '"25"');
   assert.equal(value(dashboards.governance, 603), '"50"');
   assert.equal(value(dashboards.risks, 503), '"80"');
+  const groups = (data: any) => data.executive.panels.find((p: any) => p.id === 15).targets[0].csvContent;
+  assert.match(groups(dashboards), /"50","100","100","0"$/);
+  const noRecovery = buildDashboards(sprint2, { ...sprint3, controls: sprint3.controls.map((c: any) =>
+    ['CT-09', 'CT-10'].includes(c.id) ? { ...c, applicable: false } : c) });
+  assert.match(groups(noRecovery), /"50","100","100",$/, 'Dimensão sem controles aplicáveis não equivale a zero por cento');
+  const treatment = dashboards.risks.panels.find((p: any) => p.id === 505);
+  assert.match(treatment.targets[0].csvContent, /"5","0"$/);
   const empty = buildDashboards(sprint2, { ...sprint3, actions: sprint3.actions.filter((a: any) => a.priority !== 'P1') });
   assert.equal(value(empty.governance, 605), '', 'Ausência de ações P1 não deve produzir zero por cento');
 });
@@ -106,7 +116,8 @@ test('a apresentação mantém unidades comparáveis, ordenação e semântica d
   const executive = readDashboard('saude');
   for (const id of [11, 12]) {
     const gauge = panel(executive, id);
-    assert.equal(gauge.fieldConfig.defaults.color.fixedColor, '#5B8CFF');
+    assert.equal(gauge.type, 'bargauge');
+    assert.equal(gauge.fieldConfig.defaults.color.fixedColor, id === 12 ? '#A59AFF' : '#5B8CFF');
     assert.equal(gauge.options.showThresholdMarkers, false);
   }
   const failures = panel(readDashboard('secops'), 3);

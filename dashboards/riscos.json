@@ -7,7 +7,7 @@
     "sprint-3"
   ],
   "schemaVersion": 39,
-  "version": 7,
+  "version": 8,
   "editable": false,
   "timezone": "America/Sao_Paulo",
   "refresh": "15s",
@@ -60,12 +60,12 @@
     },
     {
       "id": 501,
-      "title": "Riscos residuais críticos",
+      "title": "Críticos residuais",
       "type": "stat",
       "gridPos": {
         "x": 0,
         "y": 2,
-        "w": 8,
+        "w": 5,
         "h": 5
       },
       "fieldConfig": {
@@ -126,12 +126,12 @@
     },
     {
       "id": 502,
-      "title": "Riscos residuais altos",
+      "title": "Altos residuais",
       "type": "stat",
       "gridPos": {
-        "x": 8,
+        "x": 5,
         "y": 2,
-        "w": 8,
+        "w": 5,
         "h": 5
       },
       "fieldConfig": {
@@ -193,11 +193,11 @@
     {
       "id": 503,
       "title": "Exposição prioritária",
-      "type": "gauge",
+      "type": "bargauge",
       "gridPos": {
-        "x": 16,
+        "x": 10,
         "y": 2,
-        "w": 8,
+        "w": 6,
         "h": 5
       },
       "fieldConfig": {
@@ -226,9 +226,13 @@
         "graphMode": "none",
         "textMode": "value_and_name",
         "colorMode": "value",
-        "orientation": "auto",
+        "orientation": "horizontal",
         "showThresholdMarkers": false,
-        "shape": "gauge"
+        "displayMode": "basic",
+        "namePlacement": "top",
+        "text": {
+          "valueSize": 36
+        }
       },
       "targets": [
         {
@@ -246,6 +250,68 @@
         "uid": "sprint2-analysis"
       },
       "description": "Fonte: analysis/sprint3/analysis.json · counts.residual_risks_high_critical / risks.length × 100. Recorte: checkpoint de 16/11/2026 · n=5. Meta/limiar: Sem limiar definido. Responsável: Operação / Segurança de TI. Decisão: Priorizar o tratamento dos riscos altos e críticos. O destaque rosa identifica a presença de risco residual crítico no registro.",
+      "links": [
+        {
+          "title": "Consultar fontes e localizadores",
+          "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
+          "targetBlank": false
+        }
+      ]
+    },
+    {
+      "id": 505,
+      "title": "Tratamento e redução comprovada",
+      "type": "stat",
+      "gridPos": {
+        "x": 16,
+        "y": 2,
+        "w": 8,
+        "h": 5
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: de 5",
+          "decimals": 0,
+          "noValue": "Sem dados",
+          "mappings": [],
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#26D0FF"
+          },
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "colorMode": "value",
+        "orientation": "auto",
+        "showThresholdMarkers": false
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "sprint2-analysis"
+          },
+          "scenarioId": "csv_content",
+          "csvContent": "\"Tratamento definido\",\"Redução comprovada\"\n\"5\",\"0\""
+        }
+      ],
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "sprint2-analysis"
+      },
+      "description": "Fonte: analysis/sprint3/analysis.json · risks[].treatment, actions, inherent.score e residual.score. Recorte: checkpoint de 16/11/2026 · n=5. Meta/limiar: Sem limiar definido. Responsável: Operação / Segurança de TI. Decisão: Distinguir tratamento planejado e redução documentada.",
       "links": [
         {
           "title": "Consultar fontes e localizadores",
@@ -274,7 +340,14 @@
             "mode": "fixed",
             "fixedColor": "#26D0FF"
           },
-          "min": 0
+          "min": 0,
+          "links": [
+            {
+              "title": "Consultar situação dos achados",
+              "url": "/d/cypark-riscos?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-407",
+              "targetBlank": false
+            }
+          ]
         },
         "overrides": [
           {
@@ -369,7 +442,14 @@
             "mode": "fixed",
             "fixedColor": "#26D0FF"
           },
-          "min": 0
+          "min": 0,
+          "links": [
+            {
+              "title": "Consultar situação dos achados",
+              "url": "/d/cypark-riscos?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-407",
+              "targetBlank": false
+            }
+          ]
         },
         "overrides": [
           {
@@ -455,7 +535,7 @@
         "x": 0,
         "y": 13,
         "w": 12,
-        "h": 10
+        "h": 8
       },
       "fieldConfig": {
         "defaults": {
@@ -672,7 +752,7 @@
         "x": 12,
         "y": 13,
         "w": 12,
-        "h": 10
+        "h": 8
       },
       "fieldConfig": {
         "defaults": {
@@ -887,9 +967,9 @@
       "type": "table",
       "gridPos": {
         "x": 0,
-        "y": 23,
+        "y": 21,
         "w": 24,
-        "h": 16
+        "h": 11
       },
       "fieldConfig": {
         "defaults": {
@@ -909,7 +989,8 @@
             "cellOptions": {
               "type": "auto"
             },
-            "inspect": true
+            "inspect": true,
+            "styleField": "Estilo de apresentação"
           }
         },
         "overrides": [
@@ -988,30 +1069,6 @@
           {
             "matcher": {
               "id": "byName",
-              "options": "Impacto"
-            },
-            "properties": [
-              {
-                "id": "custom.width",
-                "value": 270
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Justificativa residual"
-            },
-            "properties": [
-              {
-                "id": "custom.width",
-                "value": 310
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
               "options": "Residual"
             },
             "properties": [
@@ -1046,6 +1103,102 @@
                 "value": {
                   "type": "color-text"
                 }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Residual"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Nível residual"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ID"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Consultar notas e justificativa",
+                    "url": "/d/cypark-riscos?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-506",
+                    "targetBlank": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Incidentes"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Consultar incidente na cronologia",
+                    "url": "/d/cypark-secops?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-425",
+                    "targetBlank": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Ações"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Abrir plano de ação",
+                    "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-403",
+                    "targetBlank": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Evidências"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Conferir fontes",
+                    "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
+                    "targetBlank": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Estilo de apresentação"
+            },
+            "properties": [
+              {
+                "id": "custom.hidden",
+                "value": true
               }
             ]
           },
@@ -1112,18 +1265,6 @@
           {
             "matcher": {
               "id": "byName",
-              "options": "Justificativa residual"
-            },
-            "properties": [
-              {
-                "id": "custom.wrapText",
-                "value": true
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
               "options": "Evidências"
             },
             "properties": [
@@ -1154,7 +1295,7 @@
             "uid": "sprint2-analysis"
           },
           "scenarioId": "csv_content",
-          "csvContent": "\"ID\",\"Ativo\",\"Residual\",\"Responsável\",\"Tratamento\",\"Ações\",\"Impacto\",\"Justificativa residual\",\"Evidências\"\n\"R-01\",\"DB-01 / atendimento\",\"Crítico\",\"Operação de TI\",\"Reduzir\",\"AC-01\",\"Interrupção do atendimento e atraso na consulta de registros\",\"Avaliação conservadora: as melhorias de detecção e investigação não demonstram redução de probabilidade ou impacto. P/I preservados.\",\"C01, E05, E04, S3-VAL\"\n\"R-02\",\"APP-01 / acesso clínico\",\"Alto\",\"Desenvolvimento\",\"Reduzir\",\"AC-02\",\"Exposição indevida de informações clínicas\",\"Avaliação conservadora: as melhorias de detecção e investigação não demonstram redução de probabilidade ou impacto. P/I preservados.\",\"C02, C03, S3-VAL\"\n\"R-03\",\"APP-01 / autenticação\",\"Alto\",\"Segurança de TI\",\"Reduzir\",\"AC-03, AC-04\",\"Acesso indevido ou degradação do serviço\",\"Avaliação conservadora: as melhorias de detecção e investigação não demonstram redução de probabilidade ou impacto. P/I preservados.\",\"C02, E04, E05, S3-VAL\"\n\"R-04\",\"MON-01 / detecção\",\"Alto\",\"Operação de TI\",\"Reduzir\",\"AC-05, AC-06\",\"Maior duração do impacto por ausência de diagnóstico\",\"Avaliação conservadora: as melhorias de detecção e investigação não demonstram redução de probabilidade ou impacto. P/I preservados.\",\"C01, E03, E05, S3-VAL\"\n\"R-05\",\"LOG-01 / investigação\",\"Moderado\",\"Operação de TI\",\"Reduzir\",\"AC-07, AC-08, AC-09, AC-10\",\"Atraso na investigação e tratamento inadequado\",\"Avaliação conservadora: as melhorias de detecção e investigação não demonstram redução de probabilidade ou impacto. P/I preservados.\",\"C01, C05, S3-VAL\""
+          "csvContent": "\"ID\",\"Ativo\",\"Residual\",\"Nota\",\"Responsável\",\"Tratamento\",\"Ações\",\"Incidentes\",\"Impacto\",\"Evidências\",\"Estilo de apresentação\"\n\"R-01\",\"DB-01 / atendimento\",\"Crítico\",\"20\",\"Operação de TI\",\"Reduzir\",\"AC-01\",\"INC-01\",\"Interrupção do atendimento e atraso na consulta de registros\",\"C01, E05, E04, S3-VAL\",\"{\"\"backgroundColor\"\":\"\"#111A2E\"\"}\"\n\"R-02\",\"APP-01 / acesso clínico\",\"Alto\",\"15\",\"Desenvolvimento\",\"Reduzir\",\"AC-02\",\"\",\"Exposição indevida de informações clínicas\",\"C02, C03, S3-VAL\",\"{\"\"backgroundColor\"\":\"\"#16213A\"\"}\"\n\"R-03\",\"APP-01 / autenticação\",\"Alto\",\"12\",\"Segurança de TI\",\"Reduzir\",\"AC-03, AC-04\",\"INC-03, INC-04\",\"Acesso indevido ou degradação do serviço\",\"C02, E04, E05, S3-VAL\",\"{\"\"backgroundColor\"\":\"\"#111A2E\"\"}\"\n\"R-04\",\"MON-01 / detecção\",\"Alto\",\"12\",\"Operação de TI\",\"Reduzir\",\"AC-05, AC-06\",\"INC-02\",\"Maior duração do impacto por ausência de diagnóstico\",\"C01, E03, E05, S3-VAL\",\"{\"\"backgroundColor\"\":\"\"#16213A\"\"}\"\n\"R-05\",\"LOG-01 / investigação\",\"Moderado\",\"8\",\"Operação de TI\",\"Reduzir\",\"AC-07, AC-08, AC-09, AC-10\",\"\",\"Atraso na investigação e tratamento inadequado\",\"C01, C05, S3-VAL\",\"{\"\"backgroundColor\"\":\"\"#111A2E\"\"}\""
         }
       ],
       "datasource": {
@@ -1177,11 +1318,129 @@
       "collapsed": true,
       "gridPos": {
         "x": 0,
-        "y": 39,
+        "y": 32,
         "w": 24,
         "h": 1
       },
       "panels": [
+        {
+          "id": 506,
+          "title": "Justificativas e notas de risco",
+          "type": "table",
+          "gridPos": {
+            "x": 0,
+            "y": 33,
+            "w": 24,
+            "h": 6
+          },
+          "fieldConfig": {
+            "defaults": {
+              "unit": "short",
+              "decimals": 2,
+              "noValue": "Sem dados",
+              "mappings": [],
+              "color": {
+                "mode": "fixed",
+                "fixedColor": "#26D0FF"
+              },
+              "custom": {
+                "minWidth": 86,
+                "align": "auto",
+                "wrapText": false,
+                "wrapHeaderText": true,
+                "cellOptions": {
+                  "type": "auto"
+                },
+                "inspect": true,
+                "styleField": "Estilo de apresentação"
+              }
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Estilo de apresentação"
+                },
+                "properties": [
+                  {
+                    "id": "custom.hidden",
+                    "value": true
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "ID"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 82
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Justificativa residual"
+                },
+                "properties": [
+                  {
+                    "id": "custom.wrapText",
+                    "value": true
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Evidências"
+                },
+                "properties": [
+                  {
+                    "id": "custom.wrapText",
+                    "value": true
+                  },
+                  {
+                    "id": "custom.width",
+                    "value": 190
+                  }
+                ]
+              }
+            ]
+          },
+          "options": {
+            "showHeader": true,
+            "cellHeight": "md",
+            "footer": {
+              "show": false
+            }
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "datasource": {
+                "type": "grafana-testdata-datasource",
+                "uid": "sprint2-analysis"
+              },
+              "scenarioId": "csv_content",
+              "csvContent": "\"ID\",\"Inerente\",\"Residual\",\"Justificativa residual\",\"Evidências\",\"Estilo de apresentação\"\n\"R-01\",\"20\",\"20\",\"Avaliação conservadora: as melhorias de detecção e investigação não demonstram redução de probabilidade ou impacto. P/I preservados.\",\"C01, E05, E04, S3-VAL\",\"{\"\"backgroundColor\"\":\"\"#111A2E\"\"}\"\n\"R-02\",\"15\",\"15\",\"Avaliação conservadora: as melhorias de detecção e investigação não demonstram redução de probabilidade ou impacto. P/I preservados.\",\"C02, C03, S3-VAL\",\"{\"\"backgroundColor\"\":\"\"#16213A\"\"}\"\n\"R-03\",\"12\",\"12\",\"Avaliação conservadora: as melhorias de detecção e investigação não demonstram redução de probabilidade ou impacto. P/I preservados.\",\"C02, E04, E05, S3-VAL\",\"{\"\"backgroundColor\"\":\"\"#111A2E\"\"}\"\n\"R-04\",\"12\",\"12\",\"Avaliação conservadora: as melhorias de detecção e investigação não demonstram redução de probabilidade ou impacto. P/I preservados.\",\"C01, E03, E05, S3-VAL\",\"{\"\"backgroundColor\"\":\"\"#16213A\"\"}\"\n\"R-05\",\"8\",\"8\",\"Avaliação conservadora: as melhorias de detecção e investigação não demonstram redução de probabilidade ou impacto. P/I preservados.\",\"C01, C05, S3-VAL\",\"{\"\"backgroundColor\"\":\"\"#111A2E\"\"}\""
+            }
+          ],
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "sprint2-analysis"
+          },
+          "description": "Fonte: analysis/sprint3/analysis.json · risks[].inherent e residual. Recorte: checkpoint de 16/11/2026 · n=5. Meta/limiar: Sem limiar definido. Responsável: Operação / Segurança de TI. Decisão: Conferir a evidência antes de reconhecer redução.",
+          "links": [
+            {
+              "title": "Consultar fontes e localizadores",
+              "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
+              "targetBlank": false
+            }
+          ]
+        },
         {
           "id": 407,
           "title": "Achados históricos · situação atual",
@@ -1192,7 +1451,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 40,
+            "y": 39,
             "w": 24,
             "h": 11
           },
@@ -1205,7 +1464,7 @@
                 "uid": "sprint2-analysis"
               },
               "scenarioId": "csv_content",
-              "csvContent": "\"ID\",\"Ativo\",\"Achado\",\"Severidade\",\"Situação atual\"\n\"VUL-01\",\"APP-01\",\"Leitura sem vínculo entre profissional e prontuário\",\"Alta\",\"Achado permanece; tratamentos não concluídos\"\n\"VUL-02\",\"APP-01\",\"Autenticação sem limitação de tentativas\",\"Média\",\"Detecção verificada; limitação de tentativas pendente\"\n\"VUL-03\",\"DB-01\",\"Persistência em instância única\",\"Alta\",\"Achado permanece; tratamentos não concluídos\"\n\"VUL-04\",\"MON-01\",\"Monitoramento concentrado no mesmo host\",\"Média\",\"Achado permanece; tratamentos não concluídos\"\n\"VUL-05\",\"LOG-01\",\"Logs locais sujeitos a rotação sem arquivo central\",\"Média\",\"Tratamento parcial; armazenamento central no mesmo host\"",
+              "csvContent": "\"ID\",\"Ativo\",\"Achado\",\"Severidade\",\"Situação atual\",\"Estilo de apresentação\"\n\"VUL-01\",\"APP-01\",\"Leitura sem vínculo entre profissional e prontuário\",\"Alta\",\"Achado permanece; tratamentos não concluídos\",\"{\"\"backgroundColor\"\":\"\"#111A2E\"\"}\"\n\"VUL-02\",\"APP-01\",\"Autenticação sem limitação de tentativas\",\"Média\",\"Detecção verificada; limitação de tentativas pendente\",\"{\"\"backgroundColor\"\":\"\"#16213A\"\"}\"\n\"VUL-03\",\"DB-01\",\"Persistência em instância única\",\"Alta\",\"Achado permanece; tratamentos não concluídos\",\"{\"\"backgroundColor\"\":\"\"#111A2E\"\"}\"\n\"VUL-04\",\"MON-01\",\"Monitoramento concentrado no mesmo host\",\"Média\",\"Achado permanece; tratamentos não concluídos\",\"{\"\"backgroundColor\"\":\"\"#16213A\"\"}\"\n\"VUL-05\",\"LOG-01\",\"Logs locais sujeitos a rotação sem arquivo central\",\"Média\",\"Tratamento parcial; armazenamento central no mesmo host\",\"{\"\"backgroundColor\"\":\"\"#111A2E\"\"}\"",
               "dropPercent": 0
             }
           ],
@@ -1222,7 +1481,8 @@
                 "cellOptions": {
                   "type": "auto"
                 },
-                "inspect": true
+                "inspect": true,
+                "styleField": "Estilo de apresentação"
               }
             },
             "overrides": [
@@ -1271,6 +1531,18 @@
                   {
                     "id": "custom.width",
                     "value": 430
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Estilo de apresentação"
+                },
+                "properties": [
+                  {
+                    "id": "custom.hidden",
+                    "value": true
                   }
                 ]
               },
