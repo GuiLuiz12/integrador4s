@@ -1,218 +1,87 @@
 <!doctype html>
 <html lang="pt-BR">
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CyPark · Atendimento</title>
-<style>
-* {
-  box-sizing: border-box;
-}
-body {
-  margin: 0;
-  background: #eef3f5;
-  color: #192e36;
-  font: 17px/1.5 "Inter",system-ui,sans-serif;
-}
-header {
-  background: #142d36;
-  color: white;
-  padding: 18px max(5vw,24px);
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-header strong {
-  font-size: 23px;
-}
-header span {
-  color: #bfd8db;
-  border-left: 1px solid #78959c;
-  padding-left: 14px;
-}
-main {
-  max-width: 1000px;
-  margin: 6vh auto;
-  padding: 0 24px;
-}
-h1 {
-  font-size: clamp(32px,5vw,50px);
-  margin: 0 0 24px;
-  letter-spacing: -.04em;
-}
-section {
-  background: white;
-  padding: 26px;
-  border: 1px solid #cbd8da;
-  border-radius: 12px;
-}
-article {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-}
-h2 {
-  font-size: 22px;
-  margin: 0 0 14px;
-}
-label {
-  display: block;
-  font-size: 14px;
-  margin: 10px 0 2px;
-}
-input {
-  width: 100%;
-  padding: 8px;
-  font: inherit;
-  border: 1px solid #8eaaae;
-  border-radius: 5px;
-}
-button,a {
-  font: inherit;
-  font-weight: 600;
-}
-button {
-  background: #125e62;
-  color: white;
-  border: 0;
-  border-radius: 7px;
-  padding: 9px 16px;
-  margin: 14px 0 0;
-  cursor: pointer;
-}
-button:disabled {
-  opacity: .55;
-  cursor: default;
-}
-output {
-  display: block;
-  margin-top: 16px;
-  min-height: 28px;
-}
-output[data-http="503"] {
-  color: #992d20;
-  font-weight: bold;
-}
-output[data-http="200"] {
-  color: #125e50;
-}
-.tools {
-  margin-top: 14px;
-  display: flex;
-  gap: 18px;
-  align-items: baseline;
-  flex-wrap: wrap;
-}
-.tools button {
-  background: #293e55;
-}
-.tools a {
-  color: #155a68;
-}
-.tools output {
-  margin: 0;
-}
-p {
-  margin: 6px 0;
-  color: #506870;
-}
-@media(max-width:650px) {
-  article {
-    grid-template-columns: 1fr;
-  }
-  main {
-    margin: 22px auto;
-  }
-}
-</style>
-<header>
-  <strong>CyPark</strong>
-  <span>Clínica de demonstração</span>
-</header>
-<main>
-  <h1>Atendimento</h1>
-  <article>
-    <section>
-      <h2>Acesso profissional</h2>
-      <form id="access">
-        <label for="user">Usuário</label>
-        <input id="user" value="demo" required autocomplete="off">
-        <label for="password">Senha de demonstração</label>
-        <input id="password" type="password" value="demonstracao" required autocomplete="off">
-        <button>Entrar</button>
-      </form>
-      <output id="loginResult" aria-live="polite"></output>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#184f43">
+  <title>Acesso profissional · CyPark Clínica</title>
+  <link rel="stylesheet" href="/assets/clinica.css">
+  <script type="module" src="/assets/clinica.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="identity">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand">CyPark <span>Clínica</span></span>
+    </div>
+    <div class="header-actions">
+      <output id="simulation" aria-live="polite"></output>
+      <details id="presentation">
+        <summary>Apresentação</summary>
+        <div class="presenter-menu">
+          <a id="second" target="_blank" rel="noopener">Segunda janela de login <span aria-hidden="true">↗</span></a>
+          <a id="grafana" target="_blank" rel="noopener">Abrir Grafana <span aria-hidden="true">↗</span></a>
+          <button id="simulate" type="button">Iniciar simulação de 45 s</button>
+        </div>
+      </details>
+    </div>
+  </header>
+  <main>
+    <section id="login" class="login-layout" aria-labelledby="login-title">
+      <div class="login-pane">
+        <div class="login-form">
+          <h1 id="login-title" tabindex="-1">Acesso profissional</h1>
+          <p class="intro">Entre para consultar os prontuários da clínica.</p>
+          <form id="access">
+            <label for="user">Usuário</label>
+            <input id="user" name="username" value="demo" required autocomplete="username" autocapitalize="none" spellcheck="false">
+            <label for="password">Senha</label>
+            <input id="password" name="password" type="password" value="demonstracao" required autocomplete="current-password">
+            <output id="loginResult" class="notice" aria-live="polite"></output>
+            <button class="primary login-submit" type="submit">Entrar <span aria-hidden="true">→</span></button>
+          </form>
+        </div>
+      </div>
+      <div class="reception" aria-hidden="true"><img src="/assets/recepcao.webp" alt="" fetchpriority="high"></div>
     </section>
-    <section>
-      <h2>Prontuário 01</h2>
-      <p>Paciente fictício</p>
-      <button id="openRecord" disabled>Abrir prontuário</button>
-      <output id="recordResult" aria-live="polite">Entre para consultar.</output>
-    </section>
-  </article>
-  <div class="tools">
-    <button id="simulate">Iniciar simulação de 45 s</button>
-    <a id="second" target="_blank" rel="noopener">Segunda janela de login</a>
-    <a id="grafana" target="_blank" rel="noopener">Abrir Grafana</a>
-    <output id="simulation" aria-live="polite"></output>
-  </div>
-</main>
-<script type="module">
-const el = id => document.getElementById(id);
-const page = new URL(location.href);
-let run = page.searchParams.get('rodada');
-if (!/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(run || '')) {
-  run = crypto.randomUUID();
-  page.searchParams.set('rodada', run);
-  history.replaceState(null, '', page);
-}
-el('second').href = page.href;
-const grafana = new URL('/d/poc-atendimento/atendimento', location.href);
-grafana.port = '3321';
-grafana.search = new URLSearchParams({'var-rodada':run,from:'now-10m',to:'now',kiosk:'1'});
-el('grafana').href = grafana.href;
-let token;
-async function action(output, path, options, success) {
-  output.textContent = 'Aguarde…';
-  delete output.dataset.http;
-  try {
-    const response = await fetch(path, {...options, cache:'no-store', headers:{...options.headers,'x-poc-rodada':run}});
-    const data = await response.json();
-    output.dataset.http = response.status;
-    if (response.ok) output.textContent = success(data);
-    else if (response.status === 503) output.textContent = 'Serviço temporariamente indisponível · HTTP 503';
-    else if (response.status === 401) output.textContent = 'Acesso recusado · HTTP 401';
-    else output.textContent = 'Falha na solicitação · HTTP ' + response.status;
-  } catch { output.textContent = 'Falha de comunicação.'; }
-}
-el('access').onsubmit = async event => {
-  event.preventDefault();
-  token = undefined;
-  el('openRecord').disabled = true;
-  el('recordResult').textContent = 'Entre para consultar.';
-  const button = event.submitter;
-  button.disabled = true;
-  await action(el('loginResult'), '/auth/login', {method:'POST',headers:{'content-type':'application/json'},
-    body:JSON.stringify({username:el('user').value,password:el('password').value})}, data => {
-      token = data.access_token;
-      el('openRecord').disabled = false;
-      el('recordResult').textContent = 'Pronto para consulta.';
-      return 'Sessão iniciada · HTTP 200';
-  });
-  button.disabled = false;
-};
-el('openRecord').onclick = async () => {
-  el('openRecord').disabled = true;
-  await action(el('recordResult'), '/prontuarios/1', {headers:{authorization:'Bearer '+token}},
-    data => data.paciente + ' · ' + data.resumo + ' · HTTP 200');
-  el('openRecord').disabled = !token;
-};
-el('simulate').onclick = async () => {
-  el('simulate').disabled = true;
-  try {
-    const response = await fetch('/simulacao',{method:'POST',headers:{'x-poc-control':'1'}});
-    if (!response.ok) throw Error();
-    const {remainingMs} = await response.json();
-    el('simulation').textContent = 'Simulação ativa.';
-    setTimeout(() => {el('simulate').disabled=false;el('simulation').textContent='Simulação encerrada.';},remainingMs);
-  } catch {el('simulate').disabled=false;el('simulation').textContent='Falha ao iniciar.';}
-};
-</script></html>
+
+    <div id="workspace" class="workspace" hidden>
+      <nav aria-label="Localização" class="breadcrumbs">
+        <span>Atendimento</span><span aria-hidden="true">/</span>
+        <span id="listCrumb" aria-current="page">Prontuários</span>
+        <button id="backToList" type="button" hidden>Prontuários</button>
+        <span id="recordCrumb" hidden><span aria-hidden="true">/</span> <span aria-current="page">Prontuário 01</span></span>
+      </nav>
+      <section id="listing" aria-labelledby="list-title" hidden>
+        <h1 id="list-title" tabindex="-1">Prontuários</h1>
+        <div class="sheet">
+          <header class="sheet-header"><h2>Pacientes</h2><span class="count">1 registro</span></header>
+          <table aria-label="Pacientes com prontuário disponível">
+            <thead><tr><th scope="col">Paciente</th><th class="id-column" scope="col">Prontuário</th><th scope="col"><span class="sr-only">Ação</span></th></tr></thead>
+            <tbody><tr>
+              <th scope="row"><span class="patient-cell"><span class="avatar" aria-hidden="true">PF</span>Paciente fictício 01</span></th>
+              <td class="id-column record-id">01</td>
+              <td class="action-cell"><button id="openRecord" class="link-button" type="button">Abrir prontuário <span aria-hidden="true">→</span></button></td>
+            </tr></tbody>
+          </table>
+        </div>
+      </section>
+      <section id="record" aria-labelledby="record-title" hidden>
+        <div class="record-heading">
+          <h1 id="record-title" tabindex="-1">Prontuário 01</h1>
+          <button id="refreshRecord" class="secondary" type="button">Atualizar prontuário</button>
+        </div>
+        <div id="recordContent" class="record-sheet" hidden>
+          <header class="patient-header">
+            <span class="avatar large" aria-hidden="true">PF</span>
+            <div><p class="field-label">Paciente</p><h2 id="patientName"></h2></div>
+          </header>
+          <div class="clinical-summary"><h3>Resumo clínico</h3><p id="clinicalSummary"></p></div>
+        </div>
+        <output id="recordResult" class="notice" aria-live="polite"></output>
+      </section>
+    </div>
+  </main>
+  <footer><span>Portal clínico</span><span>Ambiente de demonstração</span></footer>
+</body>
+</html>

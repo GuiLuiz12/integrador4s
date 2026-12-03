@@ -8,7 +8,6 @@ const windowMs = 45_000;
 const uuid = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/;
 const professional = { id: 1, kind: 'clinical' as const, username: 'demo', password_hash: await hashPassword('demonstracao') };
 const record = { id: 1, paciente: 'Paciente fictício 01', resumo: 'Retorno de rotina agendado.' };
-const page = await readFile('apps/poc/index.html', 'utf8');
 let unavailableUntil = 0;
 
 function checkRepository() {
@@ -34,7 +33,13 @@ const app = await buildApp({
     async close() {},
   },
   extensions: async routes => {
-    routes.get('/', async (_, reply) => reply.type('text/html').header('Cache-Control', 'no-store').send(page));
+    routes.get('/', async (_, reply) => reply.type('text/html').header('Cache-Control', 'no-store')
+      .send(await readFile('apps/poc/index.html', 'utf8')));
+    const assets = { 'clinica.css': 'text/css', 'clinica.js': 'text/javascript', 'recepcao.webp': 'image/webp' };
+    for (const [name, type] of Object.entries(assets)) {
+      routes.get('/assets/' + name, async (_, reply) => reply.type(type)
+        .send(await readFile('apps/poc/public/' + name)));
+    }
     routes.post('/simulacao', async (request, reply) => {
       // Browser sessions control only this isolated, synthetic repository.
       if (request.headers.origin !== 'http://' + request.headers.host || request.headers['x-poc-control'] !== '1') {

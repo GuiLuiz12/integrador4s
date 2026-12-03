@@ -46,10 +46,17 @@ async function rehearse(browser, number) {
   try {
     const clinic = await context.newPage();
     await clinic.goto('http://127.0.0.1:3320');
-    const second = await context.newPage();
-    await second.goto(await clinic.locator('#second').getAttribute('href'));
-    const panel = await context.newPage();
-    await panel.goto(await clinic.locator('#grafana').getAttribute('href'));
+    async function openPresenterLink(linkName) {
+      await clinic.locator('#presentation summary').click();
+      const [opened] = await Promise.all([
+        clinic.waitForEvent('popup'),
+        clinic.getByRole('link', { name: linkName }).click(),
+      ]);
+      return opened;
+    }
+    const second = await openPresenterLink('Segunda janela de login');
+    await second.getByRole('heading', {name:'Acesso profissional'}).waitFor();
+    const panel = await openPresenterLink('Abrir Grafana');
     await panel.getByText('Login e consulta ao prontuário', {exact:true}).waitFor();
     const run = new URL(clinic.url()).searchParams.get('rodada');
     const check = await context.request.get('http://127.0.0.1:3320/health/ready');
@@ -65,23 +72,28 @@ async function rehearse(browser, number) {
         page.getByRole('button', {name:button, exact:true}).click(),
       ]);
       assert.equal(response.status(), expected);
-      await page.locator(outputSelector + '[data-http="' + expected + '"]').waitFor();
+      await page.locator(outputSelector + '[data-http="' + expected + '"]').waitFor({state:'attached'});
       mark(name);
     }
     await narrate(clinic, 0);
     await click(clinic, 'Entrar', '/auth/login', '#loginResult', 200, 'login200');
+    await clinic.getByRole('heading', {name:'Prontuários', exact:true}).waitFor();
     await narrate(clinic, 1);
     await click(clinic, 'Abrir prontuário', '/prontuarios/1', '#recordResult', 200, 'record200');
+    await clinic.getByText('Retorno de rotina agendado.', {exact:true}).waitFor();
     await clinic.screenshot({path:join(output, 'ensaio-' + number + '-antes.png')});
+    await clinic.locator('#presentation summary').click();
     await clinic.getByRole('button',{name:'Iniciar simulação de 45 s'}).click();
     await clinic.getByText('Simulação ativa.', {exact:true}).waitFor();
     mark('simulation');
-    await click(clinic, 'Abrir prontuário', '/prontuarios/1', '#recordResult', 503, 'record503');
-    assert.doesNotMatch(await clinic.locator('#recordResult').innerText(), /Retorno de rotina/);
+    await click(clinic, 'Atualizar prontuário', '/prontuarios/1', '#recordResult', 503, 'record503');
+    await clinic.locator('#recordResult').filter({hasText:/HTTP 503/}).waitFor();
+    assert.equal(await clinic.locator('#recordContent').isVisible(), false);
     await narrate(clinic, 2);
     await clinic.screenshot({path:join(output, 'ensaio-' + number + '-consulta.png')});
     await second.bringToFront();
     await click(second, 'Entrar', '/auth/login', '#loginResult', 503, 'login503');
+    await second.locator('#loginResult').filter({hasText:/HTTP 503/}).waitFor();
     await narrate(second, 3);
     await second.screenshot({path:join(output, 'ensaio-' + number + '-login.png')});
     await panel.bringToFront();

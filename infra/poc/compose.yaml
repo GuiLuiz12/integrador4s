@@ -11,6 +11,7 @@ services:
       - ../../node_modules:/app/node_modules:ro
       - ../../package.json:/app/package.json:ro
       - ../../apps/poc/index.html:/app/apps/poc/index.html:ro
+      - ../../apps/poc/public:/app/apps/poc/public:ro
       - events:/tmp
   loki:
     image: grafana/loki:3.7.10
