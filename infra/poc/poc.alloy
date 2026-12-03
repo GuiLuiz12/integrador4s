@@ -1,0 +1,30 @@
+loki.source.file "poc" {
+  targets = [{__path__ = "/events/clinica-poc.jsonl", job = "poc-clinica"}]
+  forward_to = [loki.process.poc.receiver]
+}
+loki.process "poc" {
+  stage.json {
+    expressions = {event = "event", ts = "time"}
+  }
+  stage.labels {
+    values = {event = ""}
+  }
+  stage.match {
+    selector = "{event!~\"authentication|record_access\"}"
+    action = "drop"
+  }
+  stage.timestamp {
+    source = "ts"
+    format = "UnixMs"
+  }
+  stage.label_drop {
+    values = ["event", "filename"]
+  }
+  forward_to = [loki.write.poc.receiver]
+}
+loki.write "poc" {
+  endpoint {
+    url = "http://loki:3100/loki/api/v1/push"
+    batch_wait = "250ms"
+  }
+}

@@ -8,6 +8,18 @@ O refinamento prepara a análise com baseline separado, falha isolada do probe e
 
 As cinco visões combinam operação ao vivo, eventos da API no Loki, análise histórica da Sprint 2 e registros de controles, riscos e ações da Sprint 3. O período operacional, o checkpoint de governança e os ensaios preservados aparecem identificados; os registros históricos não mudam com o seletor de tempo. `npm run analysis:sprint2` preserva a reprodução da análise histórica; `npm run analysis:sprint3` consolida as novas evidências. Ambos atualizam as cinco definições de dashboard. O relatório permanece como documento estático: a aplicação não gera nem serve relatórios. A limitação do verificador anterior está documentada no relatório; o resultado original foi mantido.
 
+## PoC de atendimento em dois minutos
+
+Com as dependências do projeto instaladas e o Docker disponível, execute `npm run poc:start`. Abra [Atendimento](http://127.0.0.1:3320/) e use os links da própria página para preparar a segunda janela de login e o Grafana. Cada visita à URL inicial abre uma rodada. Os links compartilham o identificador dessa rodada.
+
+1. Entre com a conta de demonstração já preenchida e abra o prontuário fictício.
+2. Clique em **Iniciar simulação de 45 s**. Reabra o mesmo prontuário e tente entrar com a mesma conta na segunda janela.
+3. Mostre o Grafana. A tabela exibe as quatro respostas reais da API em ordem de horário. O login e a primeira consulta retornam 200. Durante a janela simulada, a consulta e o novo login retornam 503.
+
+A PoC usa a autenticação e a consulta da API clínica com um repositório de dados fictícios em memória. A indisponibilidade é injetada nesse repositório e expira automaticamente. O Alloy lê as respostas da API, envia os eventos ao Loki e o Grafana filtra os identificadores da rodada. Para encerrar a instância, execute `npm run poc:stop`.
+
+Para repetir os dois ensaios automatizados em Linux, prepare o Chromium com `npm run browser:setup` e disponibilize a biblioteca e a voz portuguesa do eSpeak NG. Com a PoC ativa, execute `npm run poc:ensaio`. Cada ensaio reproduz a narração em português no navegador, cronometra os cliques e a troca de janela, confere as quatro linhas no painel e verifica a recuperação após a fala. Os relatórios JSON e as capturas ficam em `evidence/runs/poc/`. Veja também os [dois ensaios de 3 de dezembro](evidence/poc-atendimento/2026-12-03/).
+
 Este README concentra as instruções de execução. Os documentos técnicos e históricos estão no [índice de documentação](#documentação).
 
 - [Instalar e iniciar](#começar)

@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CyPark · Atendimento</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #eef3f5;
+  color: #192e36;
+  font: 17px/1.5 "Inter",system-ui,sans-serif;
+}
+header {
+  background: #142d36;
+  color: white;
+  padding: 18px max(5vw,24px);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+header strong {
+  font-size: 23px;
+}
+header span {
+  color: #bfd8db;
+  border-left: 1px solid #78959c;
+  padding-left: 14px;
+}
+main {
+  max-width: 1000px;
+  margin: 6vh auto;
+  padding: 0 24px;
+}
+h1 {
+  font-size: clamp(32px,5vw,50px);
+  margin: 0 0 24px;
+  letter-spacing: -.04em;
+}
+section {
+  background: white;
+  padding: 26px;
+  border: 1px solid #cbd8da;
+  border-radius: 12px;
+}
+article {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+h2 {
+  font-size: 22px;
+  margin: 0 0 14px;
+}
+label {
+  display: block;
+  font-size: 14px;
+  margin: 10px 0 2px;
+}
+input {
+  width: 100%;
+  padding: 8px;
+  font: inherit;
+  border: 1px solid #8eaaae;
+  border-radius: 5px;
+}
+button,a {
+  font: inherit;
+  font-weight: 600;
+}
+button {
+  background: #125e62;
+  color: white;
+  border: 0;
+  border-radius: 7px;
+  padding: 9px 16px;
+  margin: 14px 0 0;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: .55;
+  cursor: default;
+}
+output {
+  display: block;
+  margin-top: 16px;
+  min-height: 28px;
+}
+output[data-http="503"] {
+  color: #992d20;
+  font-weight: bold;
+}
+output[data-http="200"] {
+  color: #125e50;
+}
+.tools {
+  margin-top: 14px;
+  display: flex;
+  gap: 18px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+.tools button {
+  background: #293e55;
+}
+.tools a {
+  color: #155a68;
+}
+.tools output {
+  margin: 0;
+}
+p {
+  margin: 6px 0;
+  color: #506870;
+}
+@media(max-width:650px) {
+  article {
+    grid-template-columns: 1fr;
+  }
+  main {
+    margin: 22px auto;
+  }
+}
+</style>
+<header>
+  <strong>CyPark</strong>
+  <span>Clínica de demonstração</span>
+</header>
+<main>
+  <h1>Atendimento</h1>
+  <article>
+    <section>
+      <h2>Acesso profissional</h2>
+      <form id="access">
+        <label for="user">Usuário</label>
+        <input id="user" value="demo" required autocomplete="off">
+        <label for="password">Senha de demonstração</label>
+        <input id="password" type="password" value="demonstracao" required autocomplete="off">
+        <button>Entrar</button>
+      </form>
+      <output id="loginResult" aria-live="polite"></output>
+    </section>
+    <section>
+      <h2>Prontuário 01</h2>
+      <p>Paciente fictício</p>
+      <button id="openRecord" disabled>Abrir prontuário</button>
+      <output id="recordResult" aria-live="polite">Entre para consultar.</output>
+    </section>
+  </article>
+  <div class="tools">
+    <button id="simulate">Iniciar simulação de 45 s</button>
+    <a id="second" target="_blank" rel="noopener">Segunda janela de login</a>
+    <a id="grafana" target="_blank" rel="noopener">Abrir Grafana</a>
+    <output id="simulation" aria-live="polite"></output>
+  </div>
+</main>
+<script type="module">
+const el = id => document.getElementById(id);
+const page = new URL(location.href);
+let run = page.searchParams.get('rodada');
+if (!/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(run || '')) {
+  run = crypto.randomUUID();
+  page.searchParams.set('rodada', run);
+  history.replaceState(null, '', page);
+}
+el('second').href = page.href;
+const grafana = new URL('/d/poc-atendimento/atendimento', location.href);
+grafana.port = '3321';
+grafana.search = new URLSearchParams({'var-rodada':run,from:'now-10m',to:'now',kiosk:'1'});
+el('grafana').href = grafana.href;
+let token;
+async function action(output, path, options, success) {
+  output.textContent = 'Aguarde…';
+  delete output.dataset.http;
+  try {
+    const response = await fetch(path, {...options, cache:'no-store', headers:{...options.headers,'x-poc-rodada':run}});
+    const data = await response.json();
+    output.dataset.http = response.status;
+    if (response.ok) output.textContent = success(data);
+    else if (response.status === 503) output.textContent = 'Serviço temporariamente indisponível · HTTP 503';
+    else if (response.status === 401) output.textContent = 'Acesso recusado · HTTP 401';
+    else output.textContent = 'Falha na solicitação · HTTP ' + response.status;
+  } catch { output.textContent = 'Falha de comunicação.'; }
+}
+el('access').onsubmit = async event => {
+  event.preventDefault();
+  token = undefined;
+  el('openRecord').disabled = true;
+  el('recordResult').textContent = 'Entre para consultar.';
+  const button = event.submitter;
+  button.disabled = true;
+  await action(el('loginResult'), '/auth/login', {method:'POST',headers:{'content-type':'application/json'},
+    body:JSON.stringify({username:el('user').value,password:el('password').value})}, data => {
+      token = data.access_token;
+      el('openRecord').disabled = false;
+      el('recordResult').textContent = 'Pronto para consulta.';
+      return 'Sessão iniciada · HTTP 200';
+  });
+  button.disabled = false;
+};
+el('openRecord').onclick = async () => {
+  el('openRecord').disabled = true;
+  await action(el('recordResult'), '/prontuarios/1', {headers:{authorization:'Bearer '+token}},
+    data => data.paciente + ' · ' + data.resumo + ' · HTTP 200');
+  el('openRecord').disabled = !token;
+};
+el('simulate').onclick = async () => {
+  el('simulate').disabled = true;
+  try {
+    const response = await fetch('/simulacao',{method:'POST',headers:{'x-poc-control':'1'}});
+    if (!response.ok) throw Error();
+    const {remainingMs} = await response.json();
+    el('simulation').textContent = 'Simulação ativa.';
+    setTimeout(() => {el('simulate').disabled=false;el('simulation').textContent='Simulação encerrada.';},remainingMs);
+  } catch {el('simulate').disabled=false;el('simulation').textContent='Falha ao iniciar.';}
+};
+</script></html>

@@ -1,0 +1,46 @@
+{
+  "number": 1,
+  "run": "528914aa-97ff-4bf5-a0dd-82b112f8db08",
+  "startedAt": "2026-12-03T22:11:44.708Z",
+  "marks": {
+    "login200": 11.32,
+    "record200": 20.509,
+    "simulation": 20.656,
+    "record503": 20.726,
+    "login503": 32.167,
+    "grafanaOpened": 43.071,
+    "fourRowsConfirmed": 43.19,
+    "finished": 66.913
+  },
+  "rows": [
+    [
+      "2026-12-03 19:11:56.014",
+      "Login",
+      "200 · Sucesso",
+      "528914aa-97ff-4bf5-a0dd-82b112f8db08.97cf4e08-61ff-4e22-a697-afcf0dc58fea"
+    ],
+    [
+      "2026-12-03 19:12:05.201",
+      "Consulta ao prontuário",
+      "200 · Sucesso",
+      "528914aa-97ff-4bf5-a0dd-82b112f8db08.d178554c-f243-4c54-89c1-b5d70ad62918"
+    ],
+    [
+      "2026-12-03 19:12:05.418",
+      "Consulta ao prontuário",
+      "503 · Indisponível",
+      "528914aa-97ff-4bf5-a0dd-82b112f8db08.cba08cf5-6dde-4c91-a71f-f69b9ebf3516"
+    ],
+    [
+      "2026-12-03 19:12:16.851",
+      "Login",
+      "503 · Indisponível",
+      "528914aa-97ff-4bf5-a0dd-82b112f8db08.8940083a-87ef-4567-b0f4-f3cfcabd52bf"
+    ]
+  ],
+  "recovery": {
+    "login": 200,
+    "record": 200
+  },
+  "narration": "pt-BR, eSpeak NG, 155 palavras/min, Chromium headless"
+}
