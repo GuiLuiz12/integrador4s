@@ -5,3 +5,11 @@ export const COLORS = Object.freeze({
   cyan: '#26D0FF', blue: '#5B8CFF', violet: '#A59AFF',
   green: '#5EDC8A', yellow: '#F5C451', orange: '#FF9F5A', red: '#FF6B7A',
 });
+
+// Grafana Table reads a JSON style from a second field on the same record.
+export const stripeField = 'Estilo de apresentação';
+export function stripedTable(headers, rows) {
+  return [[...headers, stripeField], rows.map((row, index) => [
+    ...row, JSON.stringify({ backgroundColor: index % 2 ? COLORS.surface : COLORS.card }),
+  ])];
+}

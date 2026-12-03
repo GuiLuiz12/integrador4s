@@ -94,7 +94,7 @@ As notas de risco residual conservam P/I quando a evidência demonstra melhoria 
 
 ## Leitura dos dashboards CyPark
 
-A Executiva abre as quatro visões de investigação. Cada painel informa a fonte, o recorte, a meta disponível, o responsável e a decisão esperada. A [tabela de rastreabilidade](rastreabilidade-dashboards.md) acompanha o gerador e inclui os 40 blocos das cinco visões.
+A Executiva abre as quatro visões de investigação. Cada painel informa a fonte, o recorte, a meta disponível, o responsável e a decisão esperada. A [tabela de rastreabilidade](rastreabilidade-dashboards.md) acompanha o gerador e inclui os 42 painéis principais das cinco visões.
 
 | Indicador derivado | Cálculo e interpretação |
 |---|---|
@@ -102,6 +102,10 @@ A Executiva abre as quatro visões de investigação. Cada painel informa a font
 | Taxa de falhas de login | 100 × taxa de 401 / taxa de todas as respostas da rota de login nos últimos 5 min. Inclui 503 no denominador. Sem respostas, o painel fica sem valor. |
 | Exposição prioritária | 100 × riscos residuais altos ou críticos / riscos avaliados. Apetite formal não avaliado. |
 | Aderência interna e acesso | Implementados / aplicáveis × 100. O recorte de acesso abrange CT-01 a CT-04. Cada controle parcial recebe zero crédito no numerador. |
+| Proteção e recuperação por dimensão (15, 606) | Controles implementados divididos pelos aplicáveis em cada dimensão. CT-01 a CT-04 compõem acesso, CT-05 detecção, CT-06 a CT-08 minimização e evidências, CT-09 e CT-10 recuperação e observação. O total usa os dez controles únicos. |
+| Tratamento e redução comprovada (505) | Contagem de riscos com tratamento e ações associadas, ao lado dos que tiveram queda entre as notas inerente e residual no registro. |
+| Incidentes por categoria (111) | IDs distintos dos registros históricos e da avaliação de segurança, agrupados pela categoria registrada. |
+| Amostra de logs validada (609) | S3-VAL registra os campos permitidos e a comparação das entradas originais antes e após o reinício dos coletores. Cada razão usa o tamanho da respectiva amostra. |
 | Ações P1 concluídas | Ações P1 concluídas com fonte e localizador de conclusão / total de ações P1 × 100. Os prazos D+ dependem da aprovação. |
 | Eventos por tipo e status | Loki conta linhas de resposta `authentication` e `record_access` no intervalo. O verificador de logs e a exportação paginada permitem conferir requisições por `service + instance_id + correlation_id`. Um `request_error` permanece disponível na investigação. |
 

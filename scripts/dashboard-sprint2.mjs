@@ -1,3 +1,4 @@
+import { stripedTable } from './dashboard-palette.mjs';
 const datasource = { type: 'grafana-testdata-datasource', uid: 'sprint2-analysis' };
 const reference = 'Recorte fixo: 26/10/2026, 19:57–20:57 (UTC−03). Valores derivados das fontes preservadas; avaliações de risco são qualitativas. O seletor de tempo não altera este recorte.';
 const csv = (headers, rows) => [headers, ...rows].map(row => row.map(v => v === null || v === undefined ? '' : '"' + String(v).replaceAll('"', '""') + '"').join(',')).join('\n');
@@ -11,7 +12,7 @@ export function sprint2Panels(a) {
   function row(title, y) { panels.push({ id: id++, title, type: 'row', collapsed: false, gridPos: { x: 0, y, w: 24, h: 1 } }); }
   function panel(title, type, x, y, w, h, headers, rows, options = {}, defaults = {}) {
     const p = { id: id++, title, type, datasource, gridPos: { x, y, w, h }, description: reference,
-      targets: [{ refId: 'A', datasource, scenarioId: 'csv_content', csvContent: csv(headers, rows), dropPercent: 0 }],
+      targets: [{ refId: 'A', datasource, scenarioId: 'csv_content', csvContent: csv(...(type === 'table' && !title.startsWith('Matriz') ? stripedTable(headers, rows) : [headers, rows])), dropPercent: 0 }],
       fieldConfig: { defaults: { noValue: '—', unit: 'short', decimals: 2, ...defaults }, overrides: [] },
       options: { ...options } };
     panels.push(p); return p;

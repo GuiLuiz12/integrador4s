@@ -3,6 +3,22 @@
 Verificação com Grafana 13.2.1, Prometheus, Loki e os CSVs provisionados. As capturas usam o intervalo de 02/12/2026 19:17:19 a 02/12/2026 20:17:19 (America/Sao_Paulo).
 A prévia da branch usou uma instância temporária de Grafana em 127.0.0.1:3301 e as fontes de monitoramento do laboratório em execução.
 
+## Entrega v4.1
+
+Validada no Grafana 13.2.1 com tema Sapphire Dusk, zoom de 100%, em 1366 × 768 e 1920 × 1080, nos modos normal e kiosk. O período de apresentação foi 02/12/2026 das 19h17min19s às 20h17min19s em São Paulo. O verificador consultou 54 CSVs, 40 consultas PromQL e 3 LogQL. Registrou 158 referências, 10 navegações entre visões e 87 capturas. As consultas e o console do navegador passaram na verificação de erros.
+
+| Indicador novo ou ampliado | Onde conferir | Fonte e interpretação |
+|---|---|---|
+| Aderência técnica por dimensão | Executiva 15 e Governança 606, matriz 401 | Agrupamento dos dez controles aplicáveis do checkpoint. Acesso 2/4, detecção 1/1, minimização e evidências 3/3, recuperação e observação 0/2. O total de 6/10 mede o recorte técnico interno. |
+| Cobertura de tratamento e redução comprovada | Riscos 505 | Cinco riscos com tratamento e nenhuma queda de nota entre avaliações inerente e residual. |
+| Saúde da observação | Segurança 118, resumo 120 e detalhe 110 | Estado de Prometheus, Loki e Alloy. A cobertura incompleta tem indicação própria. |
+| Incidentes por categoria e tempos de resposta | Segurança 111 e 2 | Quatro IDs fechados nas análises. Os tempos usam a população de cada cenário. |
+| Amostra de minimização e preservação | Governança 609 | 70/70 eventos com campos permitidos e 70/70 preservados após reinício, em 16/11/2026. A política de retenção configurada é de 168 h. |
+
+No navegador, os oito painéis executivos abriram seus destinos. O clique no 60% chegou à matriz com CT-03 pendente, R-02, AC-02 e S3-VAL. O registro R-01 abriu INC-01, as referências E03/E05 e AC-01. As tabelas das cinco visões exibiram os dois tons alternados na ordem de origem. A cor acompanha o registro após ordenação. O menor contraste medido no texto visível foi 5.06:1.
+
+O Grafana distinguiu a janela normal, o alerta histórico FalhaDeColeta em pending, a cobertura parcial e o período sem dados. Os resultados históricos mantiveram seu recorte fixo. A validação usou o histórico disponível e não provocou indisponibilidade. Build, configuração Compose, regras, 41 testes Node e 37 testes de evidência passaram.
+
 ## CyPark Navy v3
 
 Os 41 testes da aplicação e os 37 testes de evidência passaram, assim como o build, a configuração Compose e os testes de regras. A seleção de Sapphire Dusk no perfil gravou `sapphiredusk`. As preferências da organização e do usuário retornaram esse mesmo valor após o reinício da instância de validação.
@@ -17,7 +33,7 @@ Os 41 testes da aplicação e os 37 testes de evidência passaram, assim como o 
 | Avaliação de firing | As observações preservadas de ConsultaAssistencialIndisponivel (critical) e FalhaDeColeta (warning) corresponderam aos mapeamentos de rosa e laranja. A janela consultada na fonte ativa tinha apenas o estado pending. |
 | Perda de cobertura | A janela que se estende além da coleta mostrou “Cobertura incompleta”. Um período completamente sem amostras mostrou “Sem dados” nos dois cartões. Nessa última janela, 48 consultas históricas conservaram o conteúdo. |
 
-Para reproduzir a captura do SOC, acrescente `--alert-from 2026-12-02T12:45:00Z --alert-to 2026-12-02T12:49:00Z` ao comando do verificador enquanto a fonte conservar o intervalo. O pacote inclui as fotos do SOC para alerta observado, cobertura incompleta e ausência de dados. Os resultados de contraste das capturas principais estão nas [convenções visuais](estilo-dashboards.md#verificação-na-janela-de-apresentação).
+Para reproduzir a captura do SOC, acrescente `--alert-from 2026-12-02T12:45:00Z --alert-to 2026-12-02T12:49:00Z` ao comando do verificador enquanto a fonte conservar o intervalo. O pacote inclui as fotos do SOC para alerta observado, cobertura incompleta e ausência de dados. Os resultados de contraste das capturas principais estão nas [convenções visuais](estilo-dashboards.md#medições-históricas-da-v3-na-janela-de-apresentação).
 
 ## Revisão visual v2
 
@@ -32,7 +48,7 @@ A revisão passou nos 40 testes da aplicação e nos 37 testes de evidência. O 
 | CPU e memória | As duas ordenações coincidiram com a seleção independente de oito dos dez ativos. O filtro de API retornou API e host. |
 | Eventos | 245 autenticações e 3.838 acessos, todos HTTP 200. A exportação paginada confirmou os totais do painel nessa janela. |
 
-As [convenções visuais](estilo-dashboards.md#verificação-na-janela-de-apresentação) registram as cores, as regras de leitura e o contraste medido.
+As [convenções visuais](estilo-dashboards.md#medições-históricas-da-v3-na-janela-de-apresentação) registram as cores, as regras de leitura e o contraste medido.
 
 ## Entrega funcional inicial
 

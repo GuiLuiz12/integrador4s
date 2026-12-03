@@ -7,7 +7,7 @@
     "sprint-3"
   ],
   "schemaVersion": 39,
-  "version": 7,
+  "version": 8,
   "editable": false,
   "timezone": "America/Sao_Paulo",
   "refresh": "15s",
@@ -293,7 +293,7 @@
       "fieldConfig": {
         "defaults": {
           "unit": "ms",
-          "decimals": 0,
+          "decimals": 2,
           "noValue": "Sem dados",
           "mappings": [],
           "color": {
@@ -317,23 +317,9 @@
               "viz": false
             },
             "thresholdsStyle": {
-              "mode": "dashed"
+              "mode": "off"
             },
-            "axisSoftMin": 0,
-            "axisSoftMax": 550
-          },
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "value": null,
-                "color": "transparent"
-              },
-              {
-                "value": 500,
-                "color": "#F5C451"
-              }
-            ]
+            "axisSoftMin": 0
           }
         },
         "overrides": []
@@ -343,9 +329,13 @@
           "mode": "multi"
         },
         "legend": {
+          "showLegend": true,
           "displayMode": "list",
           "placement": "bottom",
-          "calcs": []
+          "calcs": [
+            "mean",
+            "lastNotNull"
+          ]
         }
       },
       "targets": [
@@ -413,8 +403,7 @@
             "thresholdsStyle": {
               "mode": "off"
             },
-            "axisSoftMin": 0,
-            "axisSoftMax": 1
+            "axisSoftMin": 0
           }
         },
         "overrides": []
@@ -483,7 +472,7 @@
             "drawStyle": "line",
             "lineInterpolation": "linear",
             "lineWidth": 2,
-            "fillOpacity": 5,
+            "fillOpacity": 0,
             "gradientMode": "opacity",
             "showPoints": "never",
             "spanNulls": false,
@@ -924,7 +913,14 @@
                 "color": "#FF9F5A"
               }
             ]
-          }
+          },
+          "links": [
+            {
+              "title": "Ver séries completas de CPU",
+              "url": "/d/cypark-infra?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-439",
+              "targetBlank": false
+            }
+          ]
         },
         "overrides": []
       },
@@ -1040,7 +1036,14 @@
                 "color": "#FF9F5A"
               }
             ]
-          }
+          },
+          "links": [
+            {
+              "title": "Ver séries completas de memória",
+              "url": "/d/cypark-infra?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-440",
+              "targetBlank": false
+            }
+          ]
         },
         "overrides": []
       },
@@ -1120,7 +1123,7 @@
         "x": 0,
         "y": 32,
         "w": 24,
-        "h": 18
+        "h": 11
       },
       "fieldConfig": {
         "defaults": {
@@ -1140,7 +1143,8 @@
             "cellOptions": {
               "type": "auto"
             },
-            "inspect": true
+            "inspect": true,
+            "styleField": "Estilo de apresentação"
           }
         },
         "overrides": [
@@ -1219,6 +1223,18 @@
           {
             "matcher": {
               "id": "byName",
+              "options": "Estilo de apresentação"
+            },
+            "properties": [
+              {
+                "id": "custom.hidden",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
               "options": "Métrica"
             },
             "properties": [
@@ -1257,7 +1273,7 @@
             "uid": "sprint2-analysis"
           },
           "scenarioId": "csv_content",
-          "csvContent": "\"Métrica\",\"Unidade\",\"Base · média\",\"Base · pico\",\"Base · n\",\"Exp. · média\",\"Exp. · pico\",\"Exp. · n\",\"Fontes\",\"Estilo do pico\"\n\"CPU APP-01\",\"% do limite de 1 CPU\",\"2.57\",\"2.75\",\"120\",\"2.6\",\"3.58\",\"241\",\"B02, B03, E02, E03\",\"{\"\"color\"\":\"\"#EAF1FF\"\",\"\"fontWeight\"\":600}\"\n\"Memória APP-01\",\"% de 768 MiB\",\"14.05\",\"14.25\",\"81\",\"22.67\",\"23.91\",\"158\",\"B02, B03, E02, E03\",\"{\"\"color\"\":\"\"#EAF1FF\"\",\"\"fontWeight\"\":600}\"\n\"CPU DB-01\",\"% do limite de 1 CPU\",\"1.4\",\"1.46\",\"120\",\"1.43\",\"1.8\",\"241\",\"B02, B03, E02, E03\",\"{\"\"color\"\":\"\"#EAF1FF\"\",\"\"fontWeight\"\":600}\"\n\"Memória DB-01\",\"% de 1.536 MiB\",\"1.93\",\"2.18\",\"80\",\"2.78\",\"4.34\",\"160\",\"B02, B03, E02, E03\",\"{\"\"color\"\":\"\"#EAF1FF\"\",\"\"fontWeight\"\":600}\"\n\"CPU HOST-01\",\"%\",\"6.58\",\"11.96\",\"120\",\"8.33\",\"10.75\",\"241\",\"B02, B03, E02, E03\",\"{\"\"color\"\":\"\"#EAF1FF\"\",\"\"fontWeight\"\":600}\"\n\"Memória HOST-01\",\"%\",\"21.52\",\"23.78\",\"120\",\"33.09\",\"33.76\",\"241\",\"B02, B03, E02, E03\",\"{\"\"color\"\":\"\"#EAF1FF\"\",\"\"fontWeight\"\":600}\"\n\"Tráfego APP-01\",\"KiB/s\",\"2.81\",\"2.9\",\"120\",\"3.71\",\"8.5\",\"241\",\"B02, B03, E02, E03\",\"{\"\"color\"\":\"\"#EAF1FF\"\",\"\"fontWeight\"\":600}\"\n\"Consultas concluídas\",\"respostas/s\",\"1\",\"1\",\"120\",\"1.64\",\"4.99\",\"241\",\"B02, B03, E02, E03\",\"{\"\"color\"\":\"\"#EAF1FF\"\",\"\"fontWeight\"\":600}\"\n\"Latência p95\",\"ms\",\"9.51\",\"9.53\",\"120\",\"9.5\",\"9.53\",\"241\",\"B02, B03, E02, E03\",\"{\"\"color\"\":\"\"#EAF1FF\"\",\"\"fontWeight\"\":600}\"\n\"Erros de consulta\",\"%\",\"0\",\"0\",\"120\",\"0.86\",\"11.87\",\"241\",\"B02, B03, E02, E03\",\"{\"\"color\"\":\"\"#FF6B7A\"\",\"\"fontWeight\"\":600}\"\n\"Disponibilidade assistencial\",\"%\",\"100\",\"100\",\"120\",\"96.58\",\"100\",\"234\",\"B02, B03, E02, E03\",\"{\"\"color\"\":\"\"#EAF1FF\"\",\"\"fontWeight\"\":600}\""
+          "csvContent": "\"Métrica\",\"Unidade\",\"Base · média\",\"Base · pico\",\"Base · n\",\"Exp. · média\",\"Exp. · pico\",\"Exp. · n\",\"Fontes\",\"Estilo do pico\",\"Estilo de apresentação\"\n\"CPU APP-01\",\"% do limite de 1 CPU\",\"2.57\",\"2.75\",\"120\",\"2.6\",\"3.58\",\"241\",\"B02, B03, E02, E03\",\"{\"\"color\"\":\"\"#EAF1FF\"\",\"\"fontWeight\"\":600}\",\"{\"\"backgroundColor\"\":\"\"#111A2E\"\"}\"\n\"Memória APP-01\",\"% de 768 MiB\",\"14.05\",\"14.25\",\"81\",\"22.67\",\"23.91\",\"158\",\"B02, B03, E02, E03\",\"{\"\"color\"\":\"\"#EAF1FF\"\",\"\"fontWeight\"\":600}\",\"{\"\"backgroundColor\"\":\"\"#16213A\"\"}\"\n\"CPU DB-01\",\"% do limite de 1 CPU\",\"1.4\",\"1.46\",\"120\",\"1.43\",\"1.8\",\"241\",\"B02, B03, E02, E03\",\"{\"\"color\"\":\"\"#EAF1FF\"\",\"\"fontWeight\"\":600}\",\"{\"\"backgroundColor\"\":\"\"#111A2E\"\"}\"\n\"Memória DB-01\",\"% de 1.536 MiB\",\"1.93\",\"2.18\",\"80\",\"2.78\",\"4.34\",\"160\",\"B02, B03, E02, E03\",\"{\"\"color\"\":\"\"#EAF1FF\"\",\"\"fontWeight\"\":600}\",\"{\"\"backgroundColor\"\":\"\"#16213A\"\"}\"\n\"CPU HOST-01\",\"%\",\"6.58\",\"11.96\",\"120\",\"8.33\",\"10.75\",\"241\",\"B02, B03, E02, E03\",\"{\"\"color\"\":\"\"#EAF1FF\"\",\"\"fontWeight\"\":600}\",\"{\"\"backgroundColor\"\":\"\"#111A2E\"\"}\"\n\"Memória HOST-01\",\"%\",\"21.52\",\"23.78\",\"120\",\"33.09\",\"33.76\",\"241\",\"B02, B03, E02, E03\",\"{\"\"color\"\":\"\"#EAF1FF\"\",\"\"fontWeight\"\":600}\",\"{\"\"backgroundColor\"\":\"\"#16213A\"\"}\"\n\"Tráfego APP-01\",\"KiB/s\",\"2.81\",\"2.9\",\"120\",\"3.71\",\"8.5\",\"241\",\"B02, B03, E02, E03\",\"{\"\"color\"\":\"\"#EAF1FF\"\",\"\"fontWeight\"\":600}\",\"{\"\"backgroundColor\"\":\"\"#111A2E\"\"}\"\n\"Consultas concluídas\",\"respostas/s\",\"1\",\"1\",\"120\",\"1.64\",\"4.99\",\"241\",\"B02, B03, E02, E03\",\"{\"\"color\"\":\"\"#EAF1FF\"\",\"\"fontWeight\"\":600}\",\"{\"\"backgroundColor\"\":\"\"#16213A\"\"}\"\n\"Latência p95\",\"ms\",\"9.51\",\"9.53\",\"120\",\"9.5\",\"9.53\",\"241\",\"B02, B03, E02, E03\",\"{\"\"color\"\":\"\"#EAF1FF\"\",\"\"fontWeight\"\":600}\",\"{\"\"backgroundColor\"\":\"\"#111A2E\"\"}\"\n\"Erros de consulta\",\"%\",\"0\",\"0\",\"120\",\"0.86\",\"11.87\",\"241\",\"B02, B03, E02, E03\",\"{\"\"color\"\":\"\"#FF6B7A\"\",\"\"fontWeight\"\":600}\",\"{\"\"backgroundColor\"\":\"\"#16213A\"\"}\"\n\"Disponibilidade assistencial\",\"%\",\"100\",\"100\",\"120\",\"96.58\",\"100\",\"234\",\"B02, B03, E02, E03\",\"{\"\"color\"\":\"\"#EAF1FF\"\",\"\"fontWeight\"\":600}\",\"{\"\"backgroundColor\"\":\"\"#111A2E\"\"}\""
         }
       ],
       "datasource": {
@@ -1280,7 +1296,7 @@
       "collapsed": true,
       "gridPos": {
         "x": 0,
-        "y": 50,
+        "y": 43,
         "w": 24,
         "h": 1
       },
@@ -1291,7 +1307,7 @@
           "type": "timeseries",
           "gridPos": {
             "x": 0,
-            "y": 51,
+            "y": 44,
             "w": 24,
             "h": 6
           },
@@ -1381,7 +1397,7 @@
           "type": "timeseries",
           "gridPos": {
             "x": 0,
-            "y": 57,
+            "y": 50,
             "w": 24,
             "h": 6
           },
@@ -1471,7 +1487,7 @@
           "type": "timeseries",
           "gridPos": {
             "x": 0,
-            "y": 63,
+            "y": 56,
             "w": 24,
             "h": 6
           },
@@ -1550,7 +1566,7 @@
           "type": "timeseries",
           "gridPos": {
             "x": 0,
-            "y": 69,
+            "y": 62,
             "w": 24,
             "h": 6
           },
@@ -1629,7 +1645,7 @@
           "type": "timeseries",
           "gridPos": {
             "x": 0,
-            "y": 75,
+            "y": 68,
             "w": 24,
             "h": 6
           },
@@ -1730,7 +1746,7 @@
           "type": "timeseries",
           "gridPos": {
             "x": 0,
-            "y": 81,
+            "y": 74,
             "w": 24,
             "h": 6
           },
@@ -1809,7 +1825,7 @@
           "type": "stat",
           "gridPos": {
             "x": 0,
-            "y": 87,
+            "y": 80,
             "w": 24,
             "h": 6
           },
@@ -1880,7 +1896,7 @@
           "type": "stat",
           "gridPos": {
             "x": 0,
-            "y": 93,
+            "y": 86,
             "w": 24,
             "h": 6
           },
