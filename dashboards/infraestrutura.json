@@ -7,7 +7,7 @@
     "sprint-3"
   ],
   "schemaVersion": 39,
-  "version": 6,
+  "version": 7,
   "editable": false,
   "timezone": "America/Sao_Paulo",
   "refresh": "15s",
@@ -39,14 +39,14 @@
                 "match": "null",
                 "result": {
                   "text": "Sem dados",
-                  "color": "#CDBFD8"
+                  "color": "#A9B7D6"
                 }
               }
             }
           ],
           "color": {
             "mode": "fixed",
-            "fixedColor": "#27D7E7"
+            "fixedColor": "#26D0FF"
           }
         },
         "overrides": []
@@ -80,14 +80,14 @@
                 "match": "null",
                 "result": {
                   "text": "Sem dados",
-                  "color": "#CDBFD8"
+                  "color": "#A9B7D6"
                 }
               }
             }
           ],
           "color": {
             "mode": "fixed",
-            "fixedColor": "#27D7E7"
+            "fixedColor": "#26D0FF"
           }
         },
         "overrides": []
@@ -121,14 +121,14 @@
                 "match": "null",
                 "result": {
                   "text": "Sem dados",
-                  "color": "#CDBFD8"
+                  "color": "#A9B7D6"
                 }
               }
             }
           ],
           "color": {
             "mode": "fixed",
-            "fixedColor": "#27D7E7"
+            "fixedColor": "#26D0FF"
           }
         },
         "overrides": [
@@ -146,11 +146,11 @@
                     "options": {
                       "0": {
                         "text": "Indisponível",
-                        "color": "#FF6B8A"
+                        "color": "#FF6B7A"
                       },
                       "1": {
                         "text": "Disponível",
-                        "color": "#66E28F"
+                        "color": "#5EDC8A"
                       }
                     }
                   }
@@ -298,7 +298,7 @@
           "mappings": [],
           "color": {
             "mode": "fixed",
-            "fixedColor": "#27D7E7"
+            "fixedColor": "#26D0FF"
           },
           "custom": {
             "drawStyle": "line",
@@ -331,7 +331,7 @@
               },
               {
                 "value": 500,
-                "color": "#FFCF5A"
+                "color": "#F5C451"
               }
             ]
           }
@@ -392,13 +392,13 @@
           "mappings": [],
           "color": {
             "mode": "fixed",
-            "fixedColor": "#27D7E7"
+            "fixedColor": "#26D0FF"
           },
           "custom": {
             "drawStyle": "line",
-            "lineInterpolation": "smooth",
+            "lineInterpolation": "linear",
             "lineWidth": 2,
-            "fillOpacity": 12,
+            "fillOpacity": 7,
             "gradientMode": "opacity",
             "showPoints": "never",
             "spanNulls": false,
@@ -477,13 +477,13 @@
           "mappings": [],
           "color": {
             "mode": "fixed",
-            "fixedColor": "#27D7E7"
+            "fixedColor": "#26D0FF"
           },
           "custom": {
-            "drawStyle": "bars",
+            "drawStyle": "line",
             "lineInterpolation": "linear",
-            "lineWidth": 1,
-            "fillOpacity": 45,
+            "lineWidth": 2,
+            "fillOpacity": 5,
             "gradientMode": "opacity",
             "showPoints": "never",
             "spanNulls": false,
@@ -499,12 +499,11 @@
               "mode": "off"
             },
             "stacking": {
-              "mode": "normal",
+              "mode": "none",
               "group": "A"
-            },
-            "axisSoftMin": 0,
-            "axisSoftMax": 1
-          }
+            }
+          },
+          "min": 0
         },
         "overrides": [
           {
@@ -517,7 +516,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "#FF8C42"
+                  "fixedColor": "#FF9F5A"
                 }
               }
             ]
@@ -532,7 +531,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "#FF6B8A"
+                  "fixedColor": "#FF6B7A"
                 }
               }
             ]
@@ -616,14 +615,14 @@
                 "match": "null",
                 "result": {
                   "text": "Sem dados",
-                  "color": "#CDBFD8"
+                  "color": "#A9B7D6"
                 }
               }
             }
           ],
           "color": {
             "mode": "fixed",
-            "fixedColor": "#27D7E7"
+            "fixedColor": "#26D0FF"
           }
         },
         "overrides": []
@@ -657,14 +656,14 @@
                 "match": "null",
                 "result": {
                   "text": "Sem dados",
-                  "color": "#CDBFD8"
+                  "color": "#A9B7D6"
                 }
               }
             }
           ],
           "color": {
             "mode": "fixed",
-            "fixedColor": "#27D7E7"
+            "fixedColor": "#26D0FF"
           }
         },
         "overrides": [
@@ -763,14 +762,14 @@
                 "match": "null",
                 "result": {
                   "text": "Sem dados",
-                  "color": "#CDBFD8"
+                  "color": "#A9B7D6"
                 }
               }
             }
           ],
           "color": {
             "mode": "fixed",
-            "fixedColor": "#27D7E7"
+            "fixedColor": "#26D0FF"
           },
           "links": [
             {
@@ -903,7 +902,7 @@
                 "match": "null",
                 "result": {
                   "text": "Sem dados",
-                  "color": "#CDBFD8"
+                  "color": "#A9B7D6"
                 }
               }
             }
@@ -918,19 +917,11 @@
             "steps": [
               {
                 "value": null,
-                "color": "#4FA3FF"
-              },
-              {
-                "value": 25,
-                "color": "#27D7E7"
-              },
-              {
-                "value": 50,
-                "color": "#8B5CF6"
+                "color": "#5B8CFF"
               },
               {
                 "value": 80.00000000000001,
-                "color": "#FF6B8A"
+                "color": "#FF9F5A"
               }
             ]
           }
@@ -991,8 +982,13 @@
           }
         }
       ],
-      "description": "Fonte: Prometheus · cAdvisor · uso / quota dos contêineres ativos e node_cpu_seconds_total. Recorte: período selecionado, coleta a cada 15 s. Meta/limiar: 80%. Responsável: Operação de TI. Decisão: Investigar saturação do ativo.",
+      "description": "Fonte: Prometheus · cAdvisor · uso / quota dos contêineres ativos e node_cpu_seconds_total. Recorte: período selecionado, coleta a cada 15 s. Meta/limiar: >80%. Responsável: Operação de TI. Decisão: Comparar CPU usada com a quota do contêiner ou com todos os núcleos do host.",
       "links": [
+        {
+          "title": "Ver séries completas de CPU",
+          "url": "/d/cypark-infra?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-439",
+          "targetBlank": false
+        },
         {
           "title": "Consultar fontes e localizadores",
           "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
@@ -1022,7 +1018,7 @@
                 "match": "null",
                 "result": {
                   "text": "Sem dados",
-                  "color": "#CDBFD8"
+                  "color": "#A9B7D6"
                 }
               }
             }
@@ -1037,19 +1033,11 @@
             "steps": [
               {
                 "value": null,
-                "color": "#4FA3FF"
-              },
-              {
-                "value": 25,
-                "color": "#27D7E7"
-              },
-              {
-                "value": 50,
-                "color": "#8B5CF6"
+                "color": "#A59AFF"
               },
               {
                 "value": 80.00000000000001,
-                "color": "#FF6B8A"
+                "color": "#FF9F5A"
               }
             ]
           }
@@ -1110,8 +1098,13 @@
           }
         }
       ],
-      "description": "Fonte: Prometheus · cAdvisor · working set / limite dos contêineres ativos e node_memory_MemAvailable_bytes / MemTotal. Recorte: período selecionado, coleta a cada 15 s. Meta/limiar: 80%. Responsável: Operação de TI. Decisão: Conferir limite do contêiner e capacidade do host.",
+      "description": "Fonte: Prometheus · cAdvisor · working set / limite dos contêineres ativos e node_memory_MemAvailable_bytes / MemTotal. Recorte: período selecionado, coleta a cada 15 s. Meta/limiar: >80%. Responsável: Operação de TI. Decisão: Comparar working set com limite do contêiner ou memória ocupada com memória total do host.",
       "links": [
+        {
+          "title": "Ver séries completas de memória",
+          "url": "/d/cypark-infra?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-440",
+          "targetBlank": false
+        },
         {
           "title": "Consultar fontes e localizadores",
           "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
@@ -1127,7 +1120,7 @@
         "x": 0,
         "y": 32,
         "w": 24,
-        "h": 9
+        "h": 18
       },
       "fieldConfig": {
         "defaults": {
@@ -1137,17 +1130,17 @@
           "mappings": [],
           "color": {
             "mode": "fixed",
-            "fixedColor": "#27D7E7"
+            "fixedColor": "#26D0FF"
           },
           "custom": {
-            "minWidth": 40,
+            "minWidth": 86,
             "align": "auto",
-            "wrapText": true,
+            "wrapText": false,
             "wrapHeaderText": true,
             "cellOptions": {
               "type": "auto"
             },
-            "inspect": false
+            "inspect": true
           }
         },
         "overrides": [
@@ -1178,6 +1171,30 @@
           {
             "matcher": {
               "id": "byName",
+              "options": "Base · n"
+            },
+            "properties": [
+              {
+                "id": "decimals",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Exp. · n"
+            },
+            "properties": [
+              {
+                "id": "decimals",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
               "options": "Estilo do pico"
             },
             "properties": [
@@ -1198,12 +1215,36 @@
                 "value": "Estilo do pico"
               }
             ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Métrica"
+            },
+            "properties": [
+              {
+                "id": "custom.wrapText",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Unidade"
+            },
+            "properties": [
+              {
+                "id": "custom.wrapText",
+                "value": true
+              }
+            ]
           }
         ]
       },
       "options": {
         "showHeader": true,
-        "cellHeight": "sm",
+        "cellHeight": "md",
         "footer": {
           "show": false
         }
@@ -1216,7 +1257,7 @@
             "uid": "sprint2-analysis"
           },
           "scenarioId": "csv_content",
-          "csvContent": "\"Métrica\",\"Unidade\",\"Base · média\",\"Base · pico\",\"Base · n\",\"Exp. · média\",\"Exp. · pico\",\"Exp. · n\",\"Fontes\",\"Estilo do pico\"\n\"CPU APP-01\",\"% do limite de 1 CPU\",\"2.57\",\"2.75\",\"120\",\"2.6\",\"3.58\",\"241\",\"B02, B03, E02, E03\",\"{\"\"color\"\":\"\"#F2EAF7\"\",\"\"fontWeight\"\":600}\"\n\"Memória APP-01\",\"% de 768 MiB\",\"14.05\",\"14.25\",\"81\",\"22.67\",\"23.91\",\"158\",\"B02, B03, E02, E03\",\"{\"\"color\"\":\"\"#F2EAF7\"\",\"\"fontWeight\"\":600}\"\n\"CPU DB-01\",\"% do limite de 1 CPU\",\"1.4\",\"1.46\",\"120\",\"1.43\",\"1.8\",\"241\",\"B02, B03, E02, E03\",\"{\"\"color\"\":\"\"#F2EAF7\"\",\"\"fontWeight\"\":600}\"\n\"Memória DB-01\",\"% de 1.536 MiB\",\"1.93\",\"2.18\",\"80\",\"2.78\",\"4.34\",\"160\",\"B02, B03, E02, E03\",\"{\"\"color\"\":\"\"#F2EAF7\"\",\"\"fontWeight\"\":600}\"\n\"CPU HOST-01\",\"%\",\"6.58\",\"11.96\",\"120\",\"8.33\",\"10.75\",\"241\",\"B02, B03, E02, E03\",\"{\"\"color\"\":\"\"#F2EAF7\"\",\"\"fontWeight\"\":600}\"\n\"Memória HOST-01\",\"%\",\"21.52\",\"23.78\",\"120\",\"33.09\",\"33.76\",\"241\",\"B02, B03, E02, E03\",\"{\"\"color\"\":\"\"#F2EAF7\"\",\"\"fontWeight\"\":600}\"\n\"Tráfego APP-01\",\"KiB/s\",\"2.81\",\"2.9\",\"120\",\"3.71\",\"8.5\",\"241\",\"B02, B03, E02, E03\",\"{\"\"color\"\":\"\"#F2EAF7\"\",\"\"fontWeight\"\":600}\"\n\"Consultas concluídas\",\"respostas/s\",\"1\",\"1\",\"120\",\"1.64\",\"4.99\",\"241\",\"B02, B03, E02, E03\",\"{\"\"color\"\":\"\"#F2EAF7\"\",\"\"fontWeight\"\":600}\"\n\"Latência p95\",\"ms\",\"9.51\",\"9.53\",\"120\",\"9.5\",\"9.53\",\"241\",\"B02, B03, E02, E03\",\"{\"\"color\"\":\"\"#F2EAF7\"\",\"\"fontWeight\"\":600}\"\n\"Erros de consulta\",\"%\",\"0\",\"0\",\"120\",\"0.86\",\"11.87\",\"241\",\"B02, B03, E02, E03\",\"{\"\"color\"\":\"\"#FF6B8A\"\",\"\"fontWeight\"\":600}\"\n\"Disponibilidade assistencial\",\"%\",\"100\",\"100\",\"120\",\"96.58\",\"100\",\"234\",\"B02, B03, E02, E03\",\"{\"\"color\"\":\"\"#F2EAF7\"\",\"\"fontWeight\"\":600}\""
+          "csvContent": "\"Métrica\",\"Unidade\",\"Base · média\",\"Base · pico\",\"Base · n\",\"Exp. · média\",\"Exp. · pico\",\"Exp. · n\",\"Fontes\",\"Estilo do pico\"\n\"CPU APP-01\",\"% do limite de 1 CPU\",\"2.57\",\"2.75\",\"120\",\"2.6\",\"3.58\",\"241\",\"B02, B03, E02, E03\",\"{\"\"color\"\":\"\"#EAF1FF\"\",\"\"fontWeight\"\":600}\"\n\"Memória APP-01\",\"% de 768 MiB\",\"14.05\",\"14.25\",\"81\",\"22.67\",\"23.91\",\"158\",\"B02, B03, E02, E03\",\"{\"\"color\"\":\"\"#EAF1FF\"\",\"\"fontWeight\"\":600}\"\n\"CPU DB-01\",\"% do limite de 1 CPU\",\"1.4\",\"1.46\",\"120\",\"1.43\",\"1.8\",\"241\",\"B02, B03, E02, E03\",\"{\"\"color\"\":\"\"#EAF1FF\"\",\"\"fontWeight\"\":600}\"\n\"Memória DB-01\",\"% de 1.536 MiB\",\"1.93\",\"2.18\",\"80\",\"2.78\",\"4.34\",\"160\",\"B02, B03, E02, E03\",\"{\"\"color\"\":\"\"#EAF1FF\"\",\"\"fontWeight\"\":600}\"\n\"CPU HOST-01\",\"%\",\"6.58\",\"11.96\",\"120\",\"8.33\",\"10.75\",\"241\",\"B02, B03, E02, E03\",\"{\"\"color\"\":\"\"#EAF1FF\"\",\"\"fontWeight\"\":600}\"\n\"Memória HOST-01\",\"%\",\"21.52\",\"23.78\",\"120\",\"33.09\",\"33.76\",\"241\",\"B02, B03, E02, E03\",\"{\"\"color\"\":\"\"#EAF1FF\"\",\"\"fontWeight\"\":600}\"\n\"Tráfego APP-01\",\"KiB/s\",\"2.81\",\"2.9\",\"120\",\"3.71\",\"8.5\",\"241\",\"B02, B03, E02, E03\",\"{\"\"color\"\":\"\"#EAF1FF\"\",\"\"fontWeight\"\":600}\"\n\"Consultas concluídas\",\"respostas/s\",\"1\",\"1\",\"120\",\"1.64\",\"4.99\",\"241\",\"B02, B03, E02, E03\",\"{\"\"color\"\":\"\"#EAF1FF\"\",\"\"fontWeight\"\":600}\"\n\"Latência p95\",\"ms\",\"9.51\",\"9.53\",\"120\",\"9.5\",\"9.53\",\"241\",\"B02, B03, E02, E03\",\"{\"\"color\"\":\"\"#EAF1FF\"\",\"\"fontWeight\"\":600}\"\n\"Erros de consulta\",\"%\",\"0\",\"0\",\"120\",\"0.86\",\"11.87\",\"241\",\"B02, B03, E02, E03\",\"{\"\"color\"\":\"\"#FF6B7A\"\",\"\"fontWeight\"\":600}\"\n\"Disponibilidade assistencial\",\"%\",\"100\",\"100\",\"120\",\"96.58\",\"100\",\"234\",\"B02, B03, E02, E03\",\"{\"\"color\"\":\"\"#EAF1FF\"\",\"\"fontWeight\"\":600}\""
         }
       ],
       "datasource": {
@@ -1239,18 +1280,18 @@
       "collapsed": true,
       "gridPos": {
         "x": 0,
-        "y": 41,
+        "y": 50,
         "w": 24,
         "h": 1
       },
       "panels": [
         {
-          "id": 104,
-          "title": "Erros clínicos 5xx · percentual",
+          "id": 439,
+          "title": "CPU · séries completas",
           "type": "timeseries",
           "gridPos": {
             "x": 0,
-            "y": 42,
+            "y": 51,
             "w": 24,
             "h": 6
           },
@@ -1262,7 +1303,187 @@
               "mappings": [],
               "color": {
                 "mode": "fixed",
-                "fixedColor": "#27D7E7"
+                "fixedColor": "#26D0FF"
+              },
+              "custom": {
+                "drawStyle": "line",
+                "lineInterpolation": "linear",
+                "lineWidth": 2,
+                "fillOpacity": 7,
+                "gradientMode": "opacity",
+                "showPoints": "never",
+                "spanNulls": false,
+                "insertNulls": false,
+                "axisPlacement": "auto",
+                "axisColorMode": "text",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              }
+            },
+            "overrides": []
+          },
+          "options": {
+            "tooltip": {
+              "mode": "multi"
+            },
+            "legend": {
+              "displayMode": "list",
+              "placement": "bottom",
+              "calcs": []
+            }
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+              },
+              "expr": "100 * (sum by (container_label_com_docker_compose_service) (rate(container_cpu_usage_seconds_total{container_label_com_docker_compose_project=\"governanca-saude\",container_label_com_docker_compose_service=~\"${servico:regex}\"}[5m]) and on(id,instance) (container_last_seen{container_label_com_docker_compose_project=\"governanca-saude\",container_label_com_docker_compose_service=~\"${servico:regex}\"} > (time() - 60)))) / (sum by (container_label_com_docker_compose_service) ((container_spec_cpu_quota{container_label_com_docker_compose_project=\"governanca-saude\",container_label_com_docker_compose_service=~\"${servico:regex}\"} / container_spec_cpu_period{container_label_com_docker_compose_project=\"governanca-saude\",container_label_com_docker_compose_service=~\"${servico:regex}\"}) and on(id,instance) (container_last_seen{container_label_com_docker_compose_project=\"governanca-saude\",container_label_com_docker_compose_service=~\"${servico:regex}\"} > (time() - 60))) > 0)",
+              "legendFormat": "{{container_label_com_docker_compose_service}}",
+              "range": true,
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+              },
+              "expr": "100 * (1 - avg(rate(node_cpu_seconds_total{mode=\"idle\"}[5m])))",
+              "legendFormat": "Host",
+              "range": true,
+              "instant": false
+            }
+          ],
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "description": "Operação no período selecionado. Lacunas preservadas; ausência de dados não representa normalidade. Fonte: Prometheus · cAdvisor e node_exporter. Recorte: período selecionado, coleta a cada 15 s. Meta/limiar: >80%. Responsável: Operação de TI. Decisão: Comparar contêineres ativos com o host no período.",
+          "links": [
+            {
+              "title": "Consultar fontes e localizadores",
+              "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
+              "targetBlank": false
+            }
+          ]
+        },
+        {
+          "id": 440,
+          "title": "Memória · séries completas",
+          "type": "timeseries",
+          "gridPos": {
+            "x": 0,
+            "y": 57,
+            "w": 24,
+            "h": 6
+          },
+          "fieldConfig": {
+            "defaults": {
+              "unit": "percent",
+              "decimals": 2,
+              "noValue": "Sem dados",
+              "mappings": [],
+              "color": {
+                "mode": "fixed",
+                "fixedColor": "#26D0FF"
+              },
+              "custom": {
+                "drawStyle": "line",
+                "lineInterpolation": "linear",
+                "lineWidth": 2,
+                "fillOpacity": 7,
+                "gradientMode": "opacity",
+                "showPoints": "never",
+                "spanNulls": false,
+                "insertNulls": false,
+                "axisPlacement": "auto",
+                "axisColorMode": "text",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              }
+            },
+            "overrides": []
+          },
+          "options": {
+            "tooltip": {
+              "mode": "multi"
+            },
+            "legend": {
+              "displayMode": "list",
+              "placement": "bottom",
+              "calcs": []
+            }
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+              },
+              "expr": "100 * (sum by (container_label_com_docker_compose_service) (container_memory_working_set_bytes{container_label_com_docker_compose_project=\"governanca-saude\",container_label_com_docker_compose_service=~\"${servico:regex}\"} and on(id,instance) (container_last_seen{container_label_com_docker_compose_project=\"governanca-saude\",container_label_com_docker_compose_service=~\"${servico:regex}\"} > (time() - 60)))) / (sum by (container_label_com_docker_compose_service) (container_spec_memory_limit_bytes{container_label_com_docker_compose_project=\"governanca-saude\",container_label_com_docker_compose_service=~\"${servico:regex}\"} and on(id,instance) (container_last_seen{container_label_com_docker_compose_project=\"governanca-saude\",container_label_com_docker_compose_service=~\"${servico:regex}\"} > (time() - 60))) > 0)",
+              "legendFormat": "{{container_label_com_docker_compose_service}}",
+              "range": true,
+              "instant": false
+            },
+            {
+              "refId": "B",
+              "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+              },
+              "expr": "100 * (1 - node_memory_MemAvailable_bytes / (node_memory_MemTotal_bytes > 0))",
+              "legendFormat": "Host",
+              "range": true,
+              "instant": false
+            }
+          ],
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "description": "Operação no período selecionado. Lacunas preservadas; ausência de dados não representa normalidade. Fonte: Prometheus · cAdvisor e node_exporter. Recorte: período selecionado, coleta a cada 15 s. Meta/limiar: >80%. Responsável: Operação de TI. Decisão: Conferir as séries anteriores ao ranking final.",
+          "links": [
+            {
+              "title": "Consultar fontes e localizadores",
+              "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
+              "targetBlank": false
+            }
+          ]
+        },
+        {
+          "id": 104,
+          "title": "Erros clínicos 5xx · percentual",
+          "type": "timeseries",
+          "gridPos": {
+            "x": 0,
+            "y": 63,
+            "w": 24,
+            "h": 6
+          },
+          "fieldConfig": {
+            "defaults": {
+              "unit": "percent",
+              "decimals": 2,
+              "noValue": "Sem dados",
+              "mappings": [],
+              "color": {
+                "mode": "fixed",
+                "fixedColor": "#26D0FF"
               },
               "custom": {
                 "drawStyle": "line",
@@ -1329,7 +1550,7 @@
           "type": "timeseries",
           "gridPos": {
             "x": 0,
-            "y": 48,
+            "y": 69,
             "w": 24,
             "h": 6
           },
@@ -1341,7 +1562,7 @@
               "mappings": [],
               "color": {
                 "mode": "fixed",
-                "fixedColor": "#27D7E7"
+                "fixedColor": "#26D0FF"
               },
               "custom": {
                 "drawStyle": "line",
@@ -1408,7 +1629,7 @@
           "type": "timeseries",
           "gridPos": {
             "x": 0,
-            "y": 54,
+            "y": 75,
             "w": 24,
             "h": 6
           },
@@ -1420,7 +1641,7 @@
               "mappings": [],
               "color": {
                 "mode": "fixed",
-                "fixedColor": "#27D7E7"
+                "fixedColor": "#26D0FF"
               },
               "custom": {
                 "drawStyle": "line",
@@ -1509,7 +1730,7 @@
           "type": "timeseries",
           "gridPos": {
             "x": 0,
-            "y": 60,
+            "y": 81,
             "w": 24,
             "h": 6
           },
@@ -1521,7 +1742,7 @@
               "mappings": [],
               "color": {
                 "mode": "fixed",
-                "fixedColor": "#27D7E7"
+                "fixedColor": "#26D0FF"
               },
               "custom": {
                 "drawStyle": "line",
@@ -1588,7 +1809,7 @@
           "type": "stat",
           "gridPos": {
             "x": 0,
-            "y": 66,
+            "y": 87,
             "w": 24,
             "h": 6
           },
@@ -1604,14 +1825,14 @@
                     "match": "null",
                     "result": {
                       "text": "Sem dados",
-                      "color": "#CDBFD8"
+                      "color": "#A9B7D6"
                     }
                   }
                 }
               ],
               "color": {
                 "mode": "fixed",
-                "fixedColor": "#27D7E7"
+                "fixedColor": "#26D0FF"
               }
             },
             "overrides": []
@@ -1659,7 +1880,7 @@
           "type": "stat",
           "gridPos": {
             "x": 0,
-            "y": 72,
+            "y": 93,
             "w": 24,
             "h": 6
           },
@@ -1675,14 +1896,14 @@
                     "match": "null",
                     "result": {
                       "text": "Sem dados",
-                      "color": "#CDBFD8"
+                      "color": "#A9B7D6"
                     }
                   }
                 }
               ],
               "color": {
                 "mode": "fixed",
-                "fixedColor": "#27D7E7"
+                "fixedColor": "#26D0FF"
               }
             },
             "overrides": []

@@ -3,7 +3,7 @@ const sections = [
   ['Preparação e operação (sem npm ci)', [
     ['setup', 'Verifica/instala requisitos e prepara .env; não sobe contêineres. Internet/sudo quando necessários.'],
     ['setup:check', 'Somente verifica requisitos do host; não instala nem inicia serviços.'],
-    ['start', 'Constrói/sobe o laboratório, aplica o tema Aubergine e confirma prontidão (pode levar minutos). Requer setup.'],
+    ['start', 'Constrói/sobe o laboratório, aplica o tema Sapphire Dusk e confirma prontidão (pode levar minutos). Requer setup.'],
     ['stop', 'Encerra somente este laboratório; preserva volumes e senhas.'],
     ['status', 'Mostra estado e portas dos nove serviços. Requer setup.'],
     ['logs [-- SERVIÇO]', 'Acompanha as últimas 100 linhas e novos logs; Ctrl+C encerra somente a leitura.'],

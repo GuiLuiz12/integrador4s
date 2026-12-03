@@ -7,7 +7,7 @@
     "sprint-3"
   ],
   "schemaVersion": 39,
-  "version": 6,
+  "version": 7,
   "editable": false,
   "timezone": "America/Sao_Paulo",
   "refresh": "15s",
@@ -39,14 +39,14 @@
                 "match": "null",
                 "result": {
                   "text": "Sem dados",
-                  "color": "#CDBFD8"
+                  "color": "#A9B7D6"
                 }
               }
             }
           ],
           "color": {
             "mode": "fixed",
-            "fixedColor": "#27D7E7"
+            "fixedColor": "#26D0FF"
           }
         },
         "overrides": []
@@ -75,27 +75,11 @@
           "noValue": "Sem dados",
           "mappings": [],
           "color": {
-            "mode": "thresholds"
+            "mode": "fixed",
+            "fixedColor": "#5B8CFF"
           },
           "min": 0,
-          "max": 100,
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "value": null,
-                "color": "#FF6B8A"
-              },
-              {
-                "value": 50,
-                "color": "#FFCF5A"
-              },
-              {
-                "value": 80,
-                "color": "#66E28F"
-              }
-            ]
-          }
+          "max": 100
         },
         "overrides": []
       },
@@ -111,7 +95,7 @@
         "textMode": "value_and_name",
         "colorMode": "value",
         "orientation": "auto",
-        "showThresholdMarkers": true,
+        "showThresholdMarkers": false,
         "shape": "gauge"
       },
       "targets": [
@@ -158,20 +142,20 @@
             "mode": "thresholds"
           },
           "min": 0,
+          "max": 10,
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
                 "value": null,
-                "color": "#66E28F"
+                "color": "#5EDC8A"
               },
               {
                 "value": 1,
-                "color": "#FF6B8A"
+                "color": "#FF6B7A"
               }
             ]
           },
-          "max": 10,
           "links": [
             {
               "title": "Consultar gaps prioritários",
@@ -194,7 +178,7 @@
         "textMode": "value_and_name",
         "colorMode": "value",
         "orientation": "auto",
-        "showThresholdMarkers": true,
+        "showThresholdMarkers": false,
         "shape": "gauge"
       },
       "targets": [
@@ -243,27 +227,11 @@
           "noValue": "Sem dados",
           "mappings": [],
           "color": {
-            "mode": "thresholds"
+            "mode": "fixed",
+            "fixedColor": "#5B8CFF"
           },
           "min": 0,
-          "max": 100,
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "value": null,
-                "color": "#FF6B8A"
-              },
-              {
-                "value": 50,
-                "color": "#FFCF5A"
-              },
-              {
-                "value": 80,
-                "color": "#66E28F"
-              }
-            ]
-          }
+          "max": 100
         },
         "overrides": []
       },
@@ -279,7 +247,7 @@
         "textMode": "value_and_name",
         "colorMode": "value",
         "orientation": "auto",
-        "showThresholdMarkers": true,
+        "showThresholdMarkers": false,
         "shape": "gauge"
       },
       "targets": [
@@ -323,27 +291,11 @@
           "noValue": "Sem dados",
           "mappings": [],
           "color": {
-            "mode": "thresholds"
+            "mode": "fixed",
+            "fixedColor": "#5B8CFF"
           },
           "min": 0,
-          "max": 100,
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "value": null,
-                "color": "#FF6B8A"
-              },
-              {
-                "value": 50,
-                "color": "#FFCF5A"
-              },
-              {
-                "value": 80,
-                "color": "#66E28F"
-              }
-            ]
-          }
+          "max": 100
         },
         "overrides": []
       },
@@ -359,7 +311,7 @@
         "textMode": "value_and_name",
         "colorMode": "value",
         "orientation": "auto",
-        "showThresholdMarkers": true,
+        "showThresholdMarkers": false,
         "shape": "gauge"
       },
       "targets": [
@@ -393,8 +345,8 @@
       "gridPos": {
         "x": 0,
         "y": 7,
-        "w": 12,
-        "h": 7
+        "w": 10,
+        "h": 10
       },
       "fieldConfig": {
         "defaults": {
@@ -404,7 +356,7 @@
           "mappings": [],
           "color": {
             "mode": "fixed",
-            "fixedColor": "#27D7E7"
+            "fixedColor": "#26D0FF"
           },
           "min": 0,
           "max": 100
@@ -424,11 +376,11 @@
                     "options": {
                       "S3-INI · 16/11/2026": {
                         "text": "S3-INI · 16/11/2026",
-                        "color": "#8B5CF6"
+                        "color": "#A59AFF"
                       },
                       "S3-VAL · 16/11/2026": {
                         "text": "S3-VAL · 16/11/2026",
-                        "color": "#27D7E7"
+                        "color": "#5B8CFF"
                       }
                     }
                   }
@@ -482,10 +434,10 @@
       "title": "Minimização, retenção e preservação",
       "type": "table",
       "gridPos": {
-        "x": 12,
+        "x": 10,
         "y": 7,
-        "w": 12,
-        "h": 7
+        "w": 14,
+        "h": 10
       },
       "fieldConfig": {
         "defaults": {
@@ -495,17 +447,17 @@
           "mappings": [],
           "color": {
             "mode": "fixed",
-            "fixedColor": "#27D7E7"
+            "fixedColor": "#26D0FF"
           },
           "custom": {
-            "minWidth": 40,
+            "minWidth": 86,
             "align": "auto",
-            "wrapText": true,
+            "wrapText": false,
             "wrapHeaderText": true,
             "cellOptions": {
               "type": "auto"
             },
-            "inspect": false
+            "inspect": true
           }
         },
         "overrides": [
@@ -559,23 +511,23 @@
                     "options": {
                       "Implementado": {
                         "text": "Implementado",
-                        "color": "#66E28F"
+                        "color": "#5EDC8A"
                       },
                       "Pendente": {
                         "text": "Pendente",
-                        "color": "#FFCF5A"
+                        "color": "#F5C451"
                       },
                       "Parcial": {
                         "text": "Parcial",
-                        "color": "#FF8C42"
+                        "color": "#FF9F5A"
                       },
                       "Crítico": {
                         "text": "Crítico",
-                        "color": "#FF6B8A"
+                        "color": "#FF6B7A"
                       },
                       "Ausente": {
                         "text": "Ausente",
-                        "color": "#FF6B8A"
+                        "color": "#FF6B7A"
                       }
                     }
                   }
@@ -588,12 +540,52 @@
                 }
               }
             ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ID"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 82
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Controle e configuração"
+            },
+            "properties": [
+              {
+                "id": "custom.wrapText",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Evidência"
+            },
+            "properties": [
+              {
+                "id": "custom.wrapText",
+                "value": true
+              },
+              {
+                "id": "custom.width",
+                "value": 190
+              }
+            ]
           }
         ]
       },
       "options": {
         "showHeader": true,
-        "cellHeight": "sm",
+        "cellHeight": "md",
         "footer": {
           "show": false
         }
@@ -628,9 +620,9 @@
       "type": "table",
       "gridPos": {
         "x": 0,
-        "y": 14,
+        "y": 17,
         "w": 24,
-        "h": 9
+        "h": 19
       },
       "fieldConfig": {
         "defaults": {
@@ -640,17 +632,17 @@
           "mappings": [],
           "color": {
             "mode": "fixed",
-            "fixedColor": "#27D7E7"
+            "fixedColor": "#26D0FF"
           },
           "custom": {
-            "minWidth": 40,
+            "minWidth": 86,
             "align": "auto",
-            "wrapText": true,
+            "wrapText": false,
             "wrapHeaderText": true,
             "cellOptions": {
               "type": "auto"
             },
-            "inspect": false
+            "inspect": true
           }
         },
         "overrides": [
@@ -749,12 +741,88 @@
                 "value": "Estilo do status"
               }
             ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ID"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 82
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Objetivo técnico"
+            },
+            "properties": [
+              {
+                "id": "custom.wrapText",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Controle"
+            },
+            "properties": [
+              {
+                "id": "custom.wrapText",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Responsável"
+            },
+            "properties": [
+              {
+                "id": "custom.wrapText",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Critério"
+            },
+            "properties": [
+              {
+                "id": "custom.wrapText",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Evidências"
+            },
+            "properties": [
+              {
+                "id": "custom.wrapText",
+                "value": true
+              },
+              {
+                "id": "custom.width",
+                "value": 190
+              }
+            ]
           }
         ]
       },
       "options": {
         "showHeader": true,
-        "cellHeight": "sm",
+        "cellHeight": "md",
         "footer": {
           "show": false
         }
@@ -767,7 +835,7 @@
             "uid": "sprint2-analysis"
           },
           "scenarioId": "csv_content",
-          "csvContent": "\"ID\",\"Objetivo técnico\",\"Controle\",\"Status\",\"Responsável\",\"Critério\",\"Evidências\",\"Estilo do status\"\n\"CT-01\",\"Segurança e prevenção\",\"Autenticação obrigatória\",\"Implementado\",\"Desenvolvimento\",\"A consulta exige JWT válido.\",\"S3-VAL\",\"{\"\"color\"\":\"\"#66E28F\"\",\"\"backgroundColor\"\":\"\"#1C1027\"\",\"\"border\"\":\"\"1px solid #66E28F\"\",\"\"borderRadius\"\":\"\"12px\"\",\"\"alignSelf\"\":\"\"center\"\",\"\"width\"\":\"\"fit-content\"\",\"\"maxWidth\"\":\"\"100%\"\",\"\"height\"\":\"\"24px\"\",\"\"padding\"\":\"\"2px 8px\"\",\"\"marginLeft\"\":\"\"4px\"\",\"\"fontWeight\"\":600}\"\n\"CT-02\",\"Segurança e prevenção\",\"Privilégio de leitura no banco\",\"Implementado\",\"Operação de TI\",\"Conta da aplicação possui SELECT, sem escrita clínica.\",\"S3-VAL\",\"{\"\"color\"\":\"\"#66E28F\"\",\"\"backgroundColor\"\":\"\"#1C1027\"\",\"\"border\"\":\"\"1px solid #66E28F\"\",\"\"borderRadius\"\":\"\"12px\"\",\"\"alignSelf\"\":\"\"center\"\",\"\"width\"\":\"\"fit-content\"\",\"\"maxWidth\"\":\"\"100%\"\",\"\"height\"\":\"\"24px\"\",\"\"padding\"\":\"\"2px 8px\"\",\"\"marginLeft\"\":\"\"4px\"\",\"\"fontWeight\"\":600}\"\n\"CT-03\",\"Segurança e prevenção\",\"Autorização por prontuário\",\"Pendente\",\"Desenvolvimento\",\"O vínculo profissional–prontuário é aplicado e testado.\",\"S3-VAL\",\"{\"\"color\"\":\"\"#FFCF5A\"\",\"\"backgroundColor\"\":\"\"#1C1027\"\",\"\"border\"\":\"\"1px solid #FFCF5A\"\",\"\"borderRadius\"\":\"\"12px\"\",\"\"alignSelf\"\":\"\"center\"\",\"\"width\"\":\"\"fit-content\"\",\"\"maxWidth\"\":\"\"100%\"\",\"\"height\"\":\"\"24px\"\",\"\"padding\"\":\"\"2px 8px\"\",\"\"marginLeft\"\":\"\"4px\"\",\"\"fontWeight\"\":600}\"\n\"CT-04\",\"Segurança e prevenção\",\"Limitação de tentativas\",\"Pendente\",\"Segurança de TI\",\"Tentativas repetidas são bloqueadas ou limitadas.\",\"S3-VAL\",\"{\"\"color\"\":\"\"#FFCF5A\"\",\"\"backgroundColor\"\":\"\"#1C1027\"\",\"\"border\"\":\"\"1px solid #FFCF5A\"\",\"\"borderRadius\"\":\"\"12px\"\",\"\"alignSelf\"\":\"\"center\"\",\"\"width\"\":\"\"fit-content\"\",\"\"maxWidth\"\":\"\"100%\"\",\"\"height\"\":\"\"24px\"\",\"\"padding\"\":\"\"2px 8px\"\",\"\"marginLeft\"\":\"\"4px\"\",\"\"fontWeight\"\":600}\"\n\"CT-05\",\"Monitoramento e evidência\",\"Detecção de falhas de login\",\"Implementado\",\"Segurança de TI\",\"Alerta funcional, disparo e resolução preservados.\",\"S3-VAL\",\"{\"\"color\"\":\"\"#66E28F\"\",\"\"backgroundColor\"\":\"\"#1C1027\"\",\"\"border\"\":\"\"1px solid #66E28F\"\",\"\"borderRadius\"\":\"\"12px\"\",\"\"alignSelf\"\":\"\"center\"\",\"\"width\"\":\"\"fit-content\"\",\"\"maxWidth\"\":\"\"100%\"\",\"\"height\"\":\"\"24px\"\",\"\"padding\"\":\"\"2px 8px\"\",\"\"marginLeft\"\":\"\"4px\"\",\"\"fontWeight\"\":600}\"\n\"CT-06\",\"Minimização\",\"Logs estruturados e minimizados\",\"Implementado\",\"Operação de TI\",\"Eventos exportados têm somente campos permitidos.\",\"S3-VAL\",\"{\"\"color\"\":\"\"#66E28F\"\",\"\"backgroundColor\"\":\"\"#1C1027\"\",\"\"border\"\":\"\"1px solid #66E28F\"\",\"\"borderRadius\"\":\"\"12px\"\",\"\"alignSelf\"\":\"\"center\"\",\"\"width\"\":\"\"fit-content\"\",\"\"maxWidth\"\":\"\"100%\"\",\"\"height\"\":\"\"24px\"\",\"\"padding\"\":\"\"2px 8px\"\",\"\"marginLeft\"\":\"\"4px\"\",\"\"fontWeight\"\":600}\"\n\"CT-07\",\"Monitoramento e evidência\",\"Centralização e retenção\",\"Implementado\",\"Operação de TI\",\"Eventos consultáveis, persistentes após reinício; retenção de sete dias configurada.\",\"S3-VAL\",\"{\"\"color\"\":\"\"#66E28F\"\",\"\"backgroundColor\"\":\"\"#1C1027\"\",\"\"border\"\":\"\"1px solid #66E28F\"\",\"\"borderRadius\"\":\"\"12px\"\",\"\"alignSelf\"\":\"\"center\"\",\"\"width\"\":\"\"fit-content\"\",\"\"maxWidth\"\":\"\"100%\"\",\"\"height\"\":\"\"24px\"\",\"\"padding\"\":\"\"2px 8px\"\",\"\"marginLeft\"\":\"\"4px\"\",\"\"fontWeight\"\":600}\"\n\"CT-08\",\"Monitoramento e evidência\",\"Exportação íntegra\",\"Implementado\",\"Operação de TI\",\"Fontes, consultas e eventos exportados com hashes válidos.\",\"S3-VAL\",\"{\"\"color\"\":\"\"#66E28F\"\",\"\"backgroundColor\"\":\"\"#1C1027\"\",\"\"border\"\":\"\"1px solid #66E28F\"\",\"\"borderRadius\"\":\"\"12px\"\",\"\"alignSelf\"\":\"\"center\"\",\"\"width\"\":\"\"fit-content\"\",\"\"maxWidth\"\":\"\"100%\"\",\"\"height\"\":\"\"24px\"\",\"\"padding\"\":\"\"2px 8px\"\",\"\"marginLeft\"\":\"\"4px\"\",\"\"fontWeight\"\":600}\"\n\"CT-09\",\"Recuperação e prevenção\",\"Restauração de backup ensaiada\",\"Pendente\",\"Operação de TI\",\"Backup restaurado e conteúdo recuperado conferido.\",\"S3-VAL\",\"{\"\"color\"\":\"\"#FFCF5A\"\",\"\"backgroundColor\"\":\"\"#1C1027\"\",\"\"border\"\":\"\"1px solid #FFCF5A\"\",\"\"borderRadius\"\":\"\"12px\"\",\"\"alignSelf\"\":\"\"center\"\",\"\"width\"\":\"\"fit-content\"\",\"\"maxWidth\"\":\"\"100%\"\",\"\"height\"\":\"\"24px\"\",\"\"padding\"\":\"\"2px 8px\"\",\"\"marginLeft\"\":\"\"4px\"\",\"\"fontWeight\"\":600}\"\n\"CT-10\",\"Recuperação e prevenção\",\"Observação independente do host\",\"Pendente\",\"Operação de TI\",\"Disponibilidade observada por fonte externa ao host.\",\"S3-VAL\",\"{\"\"color\"\":\"\"#FFCF5A\"\",\"\"backgroundColor\"\":\"\"#1C1027\"\",\"\"border\"\":\"\"1px solid #FFCF5A\"\",\"\"borderRadius\"\":\"\"12px\"\",\"\"alignSelf\"\":\"\"center\"\",\"\"width\"\":\"\"fit-content\"\",\"\"maxWidth\"\":\"\"100%\"\",\"\"height\"\":\"\"24px\"\",\"\"padding\"\":\"\"2px 8px\"\",\"\"marginLeft\"\":\"\"4px\"\",\"\"fontWeight\"\":600}\""
+          "csvContent": "\"ID\",\"Objetivo técnico\",\"Controle\",\"Status\",\"Responsável\",\"Critério\",\"Evidências\",\"Estilo do status\"\n\"CT-01\",\"Segurança e prevenção\",\"Autenticação obrigatória\",\"Implementado\",\"Desenvolvimento\",\"A consulta exige JWT válido.\",\"S3-VAL\",\"{\"\"color\"\":\"\"#5EDC8A\"\",\"\"fontWeight\"\":600}\"\n\"CT-02\",\"Segurança e prevenção\",\"Privilégio de leitura no banco\",\"Implementado\",\"Operação de TI\",\"Conta da aplicação possui SELECT, sem escrita clínica.\",\"S3-VAL\",\"{\"\"color\"\":\"\"#5EDC8A\"\",\"\"fontWeight\"\":600}\"\n\"CT-03\",\"Segurança e prevenção\",\"Autorização por prontuário\",\"Pendente\",\"Desenvolvimento\",\"O vínculo profissional–prontuário é aplicado e testado.\",\"S3-VAL\",\"{\"\"color\"\":\"\"#F5C451\"\",\"\"fontWeight\"\":600}\"\n\"CT-04\",\"Segurança e prevenção\",\"Limitação de tentativas\",\"Pendente\",\"Segurança de TI\",\"Tentativas repetidas são bloqueadas ou limitadas.\",\"S3-VAL\",\"{\"\"color\"\":\"\"#F5C451\"\",\"\"fontWeight\"\":600}\"\n\"CT-05\",\"Monitoramento e evidência\",\"Detecção de falhas de login\",\"Implementado\",\"Segurança de TI\",\"Alerta funcional, disparo e resolução preservados.\",\"S3-VAL\",\"{\"\"color\"\":\"\"#5EDC8A\"\",\"\"fontWeight\"\":600}\"\n\"CT-06\",\"Minimização\",\"Logs estruturados e minimizados\",\"Implementado\",\"Operação de TI\",\"Eventos exportados têm somente campos permitidos.\",\"S3-VAL\",\"{\"\"color\"\":\"\"#5EDC8A\"\",\"\"fontWeight\"\":600}\"\n\"CT-07\",\"Monitoramento e evidência\",\"Centralização e retenção\",\"Implementado\",\"Operação de TI\",\"Eventos consultáveis, persistentes após reinício; retenção de sete dias configurada.\",\"S3-VAL\",\"{\"\"color\"\":\"\"#5EDC8A\"\",\"\"fontWeight\"\":600}\"\n\"CT-08\",\"Monitoramento e evidência\",\"Exportação íntegra\",\"Implementado\",\"Operação de TI\",\"Fontes, consultas e eventos exportados com hashes válidos.\",\"S3-VAL\",\"{\"\"color\"\":\"\"#5EDC8A\"\",\"\"fontWeight\"\":600}\"\n\"CT-09\",\"Recuperação e prevenção\",\"Restauração de backup ensaiada\",\"Pendente\",\"Operação de TI\",\"Backup restaurado e conteúdo recuperado conferido.\",\"S3-VAL\",\"{\"\"color\"\":\"\"#F5C451\"\",\"\"fontWeight\"\":600}\"\n\"CT-10\",\"Recuperação e prevenção\",\"Observação independente do host\",\"Pendente\",\"Operação de TI\",\"Disponibilidade observada por fonte externa ao host.\",\"S3-VAL\",\"{\"\"color\"\":\"\"#F5C451\"\",\"\"fontWeight\"\":600}\""
         }
       ],
       "datasource": {
@@ -793,9 +861,9 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 23,
+        "y": 36,
         "w": 24,
-        "h": 9
+        "h": 16
       },
       "description": "Avaliação em 2026-11-16T22:24:19.831708+00:00. Diretriz interna do projeto; não representa certificação ou conformidade legal. Recortes fixos: INC-03: 2026-11-16T22:17:05.165095+00:00 a 2026-11-16T22:19:39.700898+00:00; INC-04: 2026-11-16T22:20:26.861220+00:00 a 2026-11-16T22:23:08.017920+00:00. O seletor de tempo afeta somente painéis de operação e logs. Fonte: analysis/sprint3/analysis.json · actions[].priority, owner, deadline_days, status, completion_evidence. Recorte: checkpoint de 16/11/2026 · n=10. Meta/limiar: Sem limiar definido. Responsável: Operação / Segurança de TI. Decisão: Verificar cada conclusão e manter prazos relativos à aprovação.",
       "targets": [
@@ -816,14 +884,14 @@
           "unit": "short",
           "decimals": 0,
           "custom": {
-            "minWidth": 50,
+            "minWidth": 86,
             "align": "auto",
-            "wrapText": true,
+            "wrapText": false,
             "wrapHeaderText": true,
             "cellOptions": {
               "type": "auto"
             },
-            "inspect": false
+            "inspect": true
           }
         },
         "overrides": [
@@ -910,12 +978,60 @@
                 "value": 190
               }
             ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ID"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 82
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Ação"
+            },
+            "properties": [
+              {
+                "id": "custom.wrapText",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Responsável"
+            },
+            "properties": [
+              {
+                "id": "custom.wrapText",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Conclusão"
+            },
+            "properties": [
+              {
+                "id": "custom.wrapText",
+                "value": true
+              }
+            ]
           }
         ]
       },
       "options": {
         "showHeader": true,
-        "cellHeight": "sm",
+        "cellHeight": "md",
         "footer": {
           "show": false
         }
@@ -935,7 +1051,7 @@
       "collapsed": true,
       "gridPos": {
         "x": 0,
-        "y": 32,
+        "y": 52,
         "w": 24,
         "h": 1
       },
@@ -946,7 +1062,7 @@
           "type": "table",
           "gridPos": {
             "x": 0,
-            "y": 33,
+            "y": 53,
             "w": 24,
             "h": 20
           },
@@ -958,17 +1074,17 @@
               "mappings": [],
               "color": {
                 "mode": "fixed",
-                "fixedColor": "#27D7E7"
+                "fixedColor": "#26D0FF"
               },
               "custom": {
-                "minWidth": 40,
+                "minWidth": 86,
                 "align": "auto",
-                "wrapText": true,
+                "wrapText": false,
                 "wrapHeaderText": true,
                 "cellOptions": {
                   "type": "auto"
                 },
-                "inspect": false
+                "inspect": true
               }
             },
             "overrides": [
@@ -1043,12 +1159,48 @@
                     "value": true
                   }
                 ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Arquivo preservado"
+                },
+                "properties": [
+                  {
+                    "id": "custom.wrapText",
+                    "value": true
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Localizador"
+                },
+                "properties": [
+                  {
+                    "id": "custom.wrapText",
+                    "value": true
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Observação"
+                },
+                "properties": [
+                  {
+                    "id": "custom.wrapText",
+                    "value": true
+                  }
+                ]
               }
             ]
           },
           "options": {
             "showHeader": true,
-            "cellHeight": "sm",
+            "cellHeight": "md",
             "footer": {
               "show": false
             }
@@ -1080,7 +1232,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 53,
+            "y": 73,
             "w": 24,
             "h": 32
           },
@@ -1103,14 +1255,14 @@
               "unit": "short",
               "decimals": 0,
               "custom": {
-                "minWidth": 50,
+                "minWidth": 86,
                 "align": "auto",
-                "wrapText": true,
+                "wrapText": false,
                 "wrapHeaderText": true,
                 "cellOptions": {
                   "type": "auto"
                 },
-                "inspect": false
+                "inspect": true
               }
             },
             "overrides": [
@@ -1161,12 +1313,72 @@
                     "value": 300
                   }
                 ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Indicador"
+                },
+                "properties": [
+                  {
+                    "id": "custom.wrapText",
+                    "value": true
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Resultado"
+                },
+                "properties": [
+                  {
+                    "id": "custom.wrapText",
+                    "value": true
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Meta / limiar"
+                },
+                "properties": [
+                  {
+                    "id": "custom.wrapText",
+                    "value": true
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Fórmula"
+                },
+                "properties": [
+                  {
+                    "id": "custom.wrapText",
+                    "value": true
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Decisão"
+                },
+                "properties": [
+                  {
+                    "id": "custom.wrapText",
+                    "value": true
+                  }
+                ]
               }
             ]
           },
           "options": {
             "showHeader": true,
-            "cellHeight": "sm",
+            "cellHeight": "md",
             "footer": {
               "show": false
             }
@@ -1188,7 +1400,7 @@
       "collapsed": true,
       "gridPos": {
         "x": 0,
-        "y": 33,
+        "y": 53,
         "w": 24,
         "h": 1
       },
@@ -1203,7 +1415,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 34,
+            "y": 54,
             "w": 24,
             "h": 4
           },
@@ -1272,7 +1484,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 38,
+            "y": 58,
             "w": 24,
             "h": 4
           },
@@ -1341,7 +1553,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 42,
+            "y": 62,
             "w": 24,
             "h": 4
           },
@@ -1406,7 +1618,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 46,
+            "y": 66,
             "w": 24,
             "h": 4
           },
@@ -1475,7 +1687,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 50,
+            "y": 70,
             "w": 24,
             "h": 4
           },
@@ -1544,7 +1756,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 54,
+            "y": 74,
             "w": 24,
             "h": 4
           },
@@ -1613,7 +1825,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 58,
+            "y": 78,
             "w": 24,
             "h": 15
           },
@@ -1636,14 +1848,14 @@
               "unit": "short",
               "decimals": 2,
               "custom": {
-                "minWidth": 40,
+                "minWidth": 86,
                 "align": "auto",
-                "wrapText": true,
+                "wrapText": false,
                 "wrapHeaderText": true,
                 "cellOptions": {
                   "type": "auto"
                 },
-                "inspect": false
+                "inspect": true
               }
             },
             "overrides": [
@@ -1670,12 +1882,36 @@
                     "value": 140
                   }
                 ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Métrica"
+                },
+                "properties": [
+                  {
+                    "id": "custom.wrapText",
+                    "value": true
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Unidade"
+                },
+                "properties": [
+                  {
+                    "id": "custom.wrapText",
+                    "value": true
+                  }
+                ]
               }
             ]
           },
           "options": {
             "showHeader": true,
-            "cellHeight": "sm",
+            "cellHeight": "md",
             "footer": {
               "show": false
             }
@@ -1698,7 +1934,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 73,
+            "y": 93,
             "w": 24,
             "h": 15
           },
@@ -1760,7 +1996,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 88,
+            "y": 108,
             "w": 24,
             "h": 9
           },
@@ -1783,14 +2019,14 @@
               "unit": "short",
               "decimals": 2,
               "custom": {
-                "minWidth": 40,
+                "minWidth": 86,
                 "align": "auto",
-                "wrapText": true,
+                "wrapText": false,
                 "wrapHeaderText": true,
                 "cellOptions": {
                   "type": "auto"
                 },
-                "inspect": false
+                "inspect": true
               }
             },
             "overrides": [
@@ -2215,7 +2451,7 @@
           },
           "options": {
             "showHeader": true,
-            "cellHeight": "sm",
+            "cellHeight": "md",
             "footer": {
               "show": false
             }
@@ -2238,7 +2474,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 97,
+            "y": 117,
             "w": 24,
             "h": 9
           },
@@ -2261,14 +2497,14 @@
               "unit": "short",
               "decimals": 0,
               "custom": {
-                "minWidth": 40,
+                "minWidth": 86,
                 "align": "auto",
-                "wrapText": true,
+                "wrapText": false,
                 "wrapHeaderText": true,
                 "cellOptions": {
                   "type": "auto"
                 },
-                "inspect": false
+                "inspect": true
               }
             },
             "overrides": [
@@ -2418,12 +2654,60 @@
                     "value": 60
                   }
                 ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "ID"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 82
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Ativo"
+                },
+                "properties": [
+                  {
+                    "id": "custom.wrapText",
+                    "value": true
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Responsável"
+                },
+                "properties": [
+                  {
+                    "id": "custom.wrapText",
+                    "value": true
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Estratégia"
+                },
+                "properties": [
+                  {
+                    "id": "custom.wrapText",
+                    "value": true
+                  }
+                ]
               }
             ]
           },
           "options": {
             "showHeader": true,
-            "cellHeight": "sm",
+            "cellHeight": "md",
             "footer": {
               "show": false
             }
@@ -2446,7 +2730,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 106,
+            "y": 126,
             "w": 24,
             "h": 11
           },
@@ -2508,7 +2792,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 117,
+            "y": 137,
             "w": 24,
             "h": 11
           },
@@ -2570,7 +2854,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 128,
+            "y": 148,
             "w": 24,
             "h": 11
           },
@@ -2593,14 +2877,14 @@
               "unit": "short",
               "decimals": 2,
               "custom": {
-                "minWidth": 40,
+                "minWidth": 86,
                 "align": "auto",
-                "wrapText": true,
+                "wrapText": false,
                 "wrapHeaderText": true,
                 "cellOptions": {
                   "type": "auto"
                 },
-                "inspect": false
+                "inspect": true
               }
             },
             "overrides": [
@@ -2651,12 +2935,48 @@
                     "value": 100
                   }
                 ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "ID"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 82
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Ativo"
+                },
+                "properties": [
+                  {
+                    "id": "custom.wrapText",
+                    "value": true
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Achado"
+                },
+                "properties": [
+                  {
+                    "id": "custom.wrapText",
+                    "value": true
+                  }
+                ]
               }
             ]
           },
           "options": {
             "showHeader": true,
-            "cellHeight": "sm",
+            "cellHeight": "md",
             "footer": {
               "show": false
             }
@@ -2679,7 +2999,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 139,
+            "y": 159,
             "w": 24,
             "h": 8
           },
@@ -2702,14 +3022,14 @@
               "unit": "short",
               "decimals": 2,
               "custom": {
-                "minWidth": 40,
+                "minWidth": 86,
                 "align": "auto",
-                "wrapText": true,
+                "wrapText": false,
                 "wrapHeaderText": true,
                 "cellOptions": {
                   "type": "auto"
                 },
-                "inspect": false
+                "inspect": true
               }
             },
             "overrides": [
@@ -2820,12 +3140,40 @@
                     "value": 85
                   }
                 ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "ID"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 82
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Categoria"
+                },
+                "properties": [
+                  {
+                    "id": "custom.wrapText",
+                    "value": true
+                  },
+                  {
+                    "id": "custom.width",
+                    "value": 225
+                  }
+                ]
               }
             ]
           },
           "options": {
             "showHeader": true,
-            "cellHeight": "sm",
+            "cellHeight": "md",
             "footer": {
               "show": false
             }
@@ -2848,7 +3196,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 147,
+            "y": 167,
             "w": 24,
             "h": 8
           },
@@ -2910,7 +3258,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 155,
+            "y": 175,
             "w": 24,
             "h": 27
           },
@@ -2933,14 +3281,14 @@
               "unit": "short",
               "decimals": 2,
               "custom": {
-                "minWidth": 40,
+                "minWidth": 86,
                 "align": "auto",
-                "wrapText": true,
+                "wrapText": false,
                 "wrapHeaderText": true,
                 "cellOptions": {
                   "type": "auto"
                 },
-                "inspect": false
+                "inspect": true
               }
             },
             "overrides": [
@@ -2991,12 +3339,60 @@
                     "value": 80
                   }
                 ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Indicador"
+                },
+                "properties": [
+                  {
+                    "id": "custom.wrapText",
+                    "value": true
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Resultado"
+                },
+                "properties": [
+                  {
+                    "id": "custom.wrapText",
+                    "value": true
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Meta / limiar"
+                },
+                "properties": [
+                  {
+                    "id": "custom.wrapText",
+                    "value": true
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Tendência / decisão"
+                },
+                "properties": [
+                  {
+                    "id": "custom.wrapText",
+                    "value": true
+                  }
+                ]
               }
             ]
           },
           "options": {
             "showHeader": true,
-            "cellHeight": "sm",
+            "cellHeight": "md",
             "footer": {
               "show": false
             }

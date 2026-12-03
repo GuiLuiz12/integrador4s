@@ -1,34 +1,34 @@
-# Estilo dos dashboards CyPark
+# Estilo dos dashboards CyPark Navy
 
-Os cinco dashboards usam o tema escuro Aubergine e visualizações nativas do Grafana. Os nomes, unidades, IDs de evidência e rótulos de estado acompanham as cores. A paleta usada pelo gerador está em [dashboard-palette.mjs](../scripts/dashboard-palette.mjs).
+Os cinco dashboards usam o tema nativo Sapphire Dusk do Grafana 13.2.1. O seletor de preferências gravou o identificador `sapphiredusk`, confirmado para a organização e o administrador após reiniciar o Grafana. A fonte é a sans-serif distribuída com o Grafana. A inspeção usou zoom de 100%.
 
-| Função | Cores | Aplicação |
+| Uso | Paleta de referência | Aplicação |
 |---|---|---|
-| Superfícies | Fundo `#1C1027`, linha `#241431`, alternância `#291739`, card de referência `#2B1839`, borda `#3A2148` | As tabelas executivas alternam as duas cores de linha. Os cabeçalhos herdam o fundo nativo Aubergine `#3C2136` no Grafana 13.2.1. |
-| Texto | Principal `#F2EAF7`, secundário `#CDBFD8`, auxiliar `#8D79A0` | O texto principal identifica medidas e registros. As matrizes usam texto escuro sobre as células de cor intensa. |
-| Séries | Ciano `#27D7E7`, azul `#4FA3FF`, violeta `#8B5CF6`, magenta de apoio `#FF5DA2` | Ciano identifica a vazão e o checkpoint atual. Violeta distingue o checkpoint inicial e a operação de consulta no gráfico executivo de 503. |
-| Estado | Saudável `#66E28F`, atenção `#FFCF5A`, aviso `#FF8C42`, crítico `#FF6B8A`, risco baixo `#2B7FFF` | O nível de risco, o status do controle e o estado de alerta também têm rótulos. |
+| Superfícies | Fundo `#0B1220`, card `#111A2E`, superfície `#16213A`, borda `#233454` | O tema nativo determina as superfícies globais e os cabeçalhos. As tabelas executivas alternam as duas superfícies de célula pela opção nativa de estilo. |
+| Texto | Principal `#EAF1FF`, secundário `#A9B7D6`, auxiliar `#7F91B2` | Valores neutros, rótulos e informações auxiliares. O texto nos indicadores de estado acompanha a cor. |
+| Séries | Ciano `#26D0FF`, azul `#5B8CFF`, violeta `#A59AFF` | Vazão em ciano. CPU, progresso e checkpoint final em azul. Memória, comparação histórica e checkpoint inicial em violeta. |
+| Estado | Verde `#5EDC8A`, amarelo `#F5C451`, laranja `#FF9F5A`, rosa `#FF6B7A` | Saúde ou conclusão, atenção ou pendência, risco alto ou aviso disparado, criticidade ou violação. |
 
-## Leitura das medidas
+Os tokens estão no [módulo de paleta](../scripts/dashboard-palette.mjs). Para exportar a identidade completa, o gerador e a configuração das preferências acompanham os cinco JSONs na branch.
 
-- **Controles e execução.** Os arcos usam três faixas visuais. Abaixo de 50% o arco fica rosa, de 50% até antes de 80% fica amarelo e, a partir de 80%, fica verde. A meta interna de implementação continua em 100%. Na exposição a riscos, as cores seguem a direção inversa de gravidade. As faixas da exposição servem à leitura do gráfico e o apetite de risco segue pendente de definição formal.
-- **Jornada clínica.** A vazão está em respostas clínicas por segundo. A legenda informa a média e o último valor da série. O painel vizinho coloca login 503 e consulta 5xx no mesmo eixo, em respostas por segundo. O link de detalhe abre a taxa percentual de 5xx e sua meta de menos de 1%. A série de p95 está em milissegundos e a linha amarela tracejada marca 500 ms.
-- **CPU e memória.** Cada ranking usa o instante final do intervalo, reúne os contêineres ativos selecionados e o host e mostra até oito valores em ordem decrescente. CPU usa a taxa de 5 min. A memória representa a utilização observada no instante. A barra azul passa a ciano em 25% e a violeta em 50% para facilitar a comparação. Acima de 80%, a cor de atenção operacional passa a rosa.
-- **Baseline e experimento.** Cada pico usa a unidade e o limiar do próprio registro. Em limites superiores, os últimos 10% até o limiar aparecem em amarelo. Ultrapassagens aparecem em rosa, incluindo igualdade para a meta estrita de erros. Na disponibilidade, ficar abaixo da meta produz rosa e os primeiros 10% da margem entre a meta e 100% aparecem em amarelo. Os demais valores usam a cor de texto principal.
-- **Segurança.** O indicador de falhas de login apresenta o incremento observado. Zero fica verde, falhas positivas ficam amarelas e o alerta em `firing` determina o rosa. A timeline separa pendência, aviso disparado e crítico disparado. As barras de eventos HTTP 200, 401 e 503 usam ciano, amarelo e rosa.
-- **Governança.** O badge de cada controle combina texto, contorno e fundo escuro. O checkpoint inicial é violeta e o atual é ciano. Os campos auxiliares de apresentação ficam ocultos nas tabelas.
+## Leitura das visões
 
-O contraste dos textos é aferido nas cores renderizadas. O critério AA estabelece razão mínima de 4,5 para texto comum e de 3 para texto grande. [WCAG 2.2, critério 1.4.3](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
+- **Executiva e riscos.** O valor numérico precede o total de riscos do registro. No checkpoint de 16/11/2026 há um risco crítico e três altos entre cinco avaliados. Os quatro prioritários representam 80%. O rosa na exposição sinaliza o risco crítico associado. O apetite formal está pendente. As barras históricas de 503 representam respostas por operação em 26/10/2026.
+- **Infraestrutura.** A disponibilidade exibe a cobertura do período. O orçamento usa a meta de 99% e mostra amostras e cobertura. Vazão e erros têm painéis próprios em respostas por segundo. As linhas de login 503 e consulta 5xx partem de zero na escala automática. O detalhe mantém o percentual clínico de 5xx e a meta de menos de 1%. A p95 aparece em milissegundos com referência de 500 ms.
+- **Capacidade.** Cada ranking mostra até oito ativos no instante final. CPU dos contêineres usa a quota configurada e memória usa o limite individual. CPU do host considera todos os núcleos e memória considera o total físico. Acima de 80%, a barra recebe a cor de aviso. Os links dos rankings abrem as séries completas. Na comparação histórica, cada pico assume a cor de violação apenas quando alcança um limite estrito ou ultrapassa o limite aplicável à métrica.
+- **SOC.** A timeline mostra a regra, o alvo, a severidade e o estado de cada alerta observado. O cartão de coleta usa a última amostra dos 15 segundos finais. O cartão do período verifica as amostras esperadas em intervalos de 15 segundos e a avaliação dos grupos de continuidade e segurança. A falta de cobertura e a presença de um alerta podem ocorrer juntas. Na ausência de amostras de alerta, um único valor nulo fornece o eixo temporal ao Grafana. O painel mantém as lacunas. A cronologia exibe os quatro registros em BRT e abre os timestamps originais, com fuso e frações de segundo.
+- **Governança.** Os indicadores de execução usam arcos azuis. As metas oficiais estão nas descrições. Gaps críticos recebem destaque próprio. As tabelas preservam os dez controles, as dez ações e os três controles de minimização, retenção e preservação.
+- **Tabelas.** Os cabeçalhos ficam visíveis, com células de altura média e quebra nas colunas descritivas. Tabelas largas permitem rolagem horizontal e inspeção de célula. A seção de sustentação técnica mantém os registros consultáveis por ID.
+
+A implementação usa os componentes nativos. [Stat](https://grafana.com/docs/grafana/latest/visualizations/panels-visualizations/visualizations/stat/) · [State timeline](https://grafana.com/docs/grafana/latest/visualizations/panels-visualizations/visualizations/state-timeline/) · [Table](https://grafana.com/docs/grafana/latest/visualizations/panels-visualizations/visualizations/table/)
 
 ## Verificação na janela de apresentação
 
-A leitura de 2 de dezembro de 2026, das 19h17min19s às 20h17min19s (São Paulo), usa os mesmos dados das capturas anteriores. Os rankings coincidiram com os oito maiores valores entre dez ativos observados. Com o filtro de API, cada ranking mostrou API e host.
-
-No Chromium, a inspeção dos cinco panoramas a 1.920 px considerou o texto visível e os rótulos desenhados no canvas. Os resultados correspondem aos estados exibidos nessa janela.
+Os prints usam 02/12/2026, das 19h17min19s às 20h17min19s de São Paulo, o mesmo intervalo das versões anteriores. A inspeção no Chromium cobriu 1366 × 768 e 1920 × 1080. A tabela abaixo registra o contraste do texto visível nos cinco panoramas de 1920 px, incluindo texto desenhado em canvas. Os critérios usados foram 4,5 para texto comum e 3 para texto grande. [WCAG 2.2, contraste mínimo](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
 
 | Elementos avaliados | Amostras | Menor razão de contraste |
 |---|---:|---:|
-| Títulos de painéis | 42 | 9,79:1 |
-| Células e cabeçalhos de tabela | 395 | 5,28:1 |
-| Rótulos e valores | 119 | 5,28:1 |
-| Texto desenhado em gráficos | 206 | 9,79:1 |
+| Títulos | 44 | 17,44:1 |
+| Tabelas | 535 | 6,34:1 |
+| Rótulos e valores | 124 | 5,25:1 |
+| Texto em gráficos | 205 | 17,44:1 |

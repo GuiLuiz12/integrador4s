@@ -89,10 +89,14 @@ function validateLinks(definitions) {
 export async function main(argv = process.argv.slice(2)) {
   const { DASHBOARDS } = await import('./dashboard-model.mjs');
   const { values } = parseArgs({ args: argv, options: {
-    from: { type: 'string' }, to: { type: 'string' }, 'output-dir': { type: 'string' }, 'session-dir': { type: 'string' }, port: { type: 'string', default: '3001' },
+    from: { type: 'string' }, to: { type: 'string' }, 'output-dir': { type: 'string' },
+    'alert-from': { type: 'string' }, 'alert-to': { type: 'string' }, 'session-dir': { type: 'string' }, port: { type: 'string', default: '3001' },
   } });
   assert.equal(values.from !== undefined, values.to !== undefined, 'Informe --from e --to juntos, em formato ISO 8601');
   assert.ok(!values['session-dir'] || values.from === undefined, 'Use --session-dir ou --from/--to.');
+  assert.equal(values['alert-from'] !== undefined, values['alert-to'] !== undefined, 'Informe os dois extremos do intervalo de alertas');
+  const alertFrom = Date.parse(values['alert-from']), alertTo = Date.parse(values['alert-to']);
+  if (values['alert-from']) assert.ok(Number.isFinite(alertFrom) && alertFrom < alertTo, 'Intervalo de alertas inválido');
   const manifestText = values['session-dir'] ? readFileSync(join(resolve(values['session-dir']), 'manifest.json'), 'utf8') : undefined;
   const manifest = manifestText ? JSON.parse(manifestText) : undefined;
   const to = manifest ? Date.parse(manifest.range_end) : values.to === undefined ? Date.now() : Date.parse(values.to);
@@ -118,13 +122,16 @@ export async function main(argv = process.argv.slice(2)) {
   const browser = await chromium.launch({ headless: true });
   try {
     assert.match(values.port, /^\d{1,5}$/);
-    const context = await browser.newContext({ viewport: { width: 1366, height: 1000 }, locale: 'pt-BR', timezoneId: 'America/Sao_Paulo', baseURL: 'http://127.0.0.1:' + values.port });
+    const context = await browser.newContext({ viewport: { width: 1366, height: 768 }, locale: 'pt-BR', timezoneId: 'America/Sao_Paulo', baseURL: 'http://127.0.0.1:' + values.port });
     const login = await context.request.post('/login', { data: { user: 'admin', password: env.GRAFANA_PASSWORD } });
     assert.equal(login.status(), 200, 'Login do Grafana deve funcionar');
     const preferences = await context.request.get('/api/user/preferences');
     assert.ok(preferences.ok(), 'Preferências do usuário devem estar acessíveis');
     result.theme = (await preferences.json()).theme;
-    assert.equal(result.theme, 'aubergine', 'A preferência nativa Aubergine deve estar persistida');
+    assert.equal(result.theme, 'sapphiredusk', 'A preferência nativa Sapphire Dusk deve estar persistida');
+    const org = await context.request.get('/api/org/preferences');
+    assert.ok(org.ok());
+    assert.equal((await org.json()).theme, result.theme);
     result.links_checked = validateLinks(expected);
 
     const csvFrames = new Map();
@@ -270,6 +277,10 @@ export async function main(argv = process.argv.slice(2)) {
             assert.equal(data.hash, csvFrames.get(`${key}:${panel.id}:${target.refId}`), `Histórico não deve mudar com o período: ${panel.title}`);
             fixedQueries++;
           } else if (data?.result) {
+            if (key === 'technical' && panel.id === 110 && target.refId === 'C') {
+              assert.deepEqual(data.result.map(s => s.value[1]), ['NaN'], 'Eixo vazio deve ter apenas um marcador nulo');
+              continue;
+            }
             assert.equal(data.result.length, 0, `Período sem coleta não deve fabricar sucesso: ${panel.title}`);
           }
         }
@@ -315,7 +326,7 @@ export async function main(argv = process.argv.slice(2)) {
       result.screenshots.push(filename);
     }
 
-    for (const viewport of [{ width: 1366, height: 1000 }, { width: 1920, height: 1080 }]) {
+    for (const viewport of [{ width: 1366, height: 768 }, { width: 1920, height: 1080 }]) {
       await page.setViewportSize(viewport);
       for (const kiosk of [false, true]) {
         for (const [key] of entries) {
@@ -324,6 +335,23 @@ export async function main(argv = process.argv.slice(2)) {
         }
       }
     }
+    if (values['alert-from']) {
+      const panel = technicalPanels.find(p => p.id === 110);
+      const selector = panel.targets.find(t => t.refId === 'A').expr;
+      const params = new URLSearchParams({ query: selector, start: String(alertFrom / 1000), end: String(alertTo / 1000), step: '15' });
+      const response = await context.request.get('/api/datasources/proxy/uid/prometheus/api/v1/query_range?' + params);
+      assert.ok(response.ok());
+      const payload = await response.json();
+      const states = payload.data.result.filter(s => s.values.some(([, value]) => Number(value) > 0)).map(s => s.metric);
+      assert.ok(states.length && states.every(s => s.alertname && s.severity && ['pending', 'firing'].includes(s.alertstate)), 'A janela informada precisa conter um alerta real');
+      await show(technical, alertFrom, alertTo, { kiosk: true });
+      const activity = page.getByRole('region', { name: 'Observação de alertas no período', exact: true });
+      assert.match(await activity.innerText(), /Alerta observado/);
+      const timeline = page.getByRole('region', { name: panel.title, exact: true });
+      assert.ok(await timeline.locator('canvas').count(), 'A timeline deve renderizar os estados');
+      await capture('technical-observed-alert.png');
+      result.alert_window = { from: values['alert-from'], to: values['alert-to'], states: [...new Set(states.map(s => [s.alertname, s.alertstate, s.severity].join(' / ')))] };
+    }
     // Include every primary block in a single presentation screenshot.
     for (const [key, contract] of entries) {
       const rows = contract.rows.reduce((total, [height]) => total + height, 2);
@@ -331,7 +359,7 @@ export async function main(argv = process.argv.slice(2)) {
       await show(snapshots.get(key), from, to, { kiosk: true });
       await capture(`${key}-overview.png`);
     }
-    await page.setViewportSize({ width: 1366, height: 1000 });
+    await page.setViewportSize({ width: 1366, height: 768 });
     for (const [key] of entries) {
       const definition = snapshots.get(key);
       await show(definition, 'now-1h', 'now', { kiosk: true });

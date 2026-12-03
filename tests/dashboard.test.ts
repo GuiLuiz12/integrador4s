@@ -106,9 +106,31 @@ test('a apresentação mantém unidades comparáveis, ordenação e semântica d
   const executive = readDashboard('saude');
   for (const id of [11, 12]) {
     const gauge = panel(executive, id);
-    assert.deepEqual(gauge.fieldConfig.defaults.thresholds.steps.map((s: any) => s.value), [null, 50, 80]);
-    assert.equal(gauge.options.showThresholdMarkers, true);
+    assert.equal(gauge.fieldConfig.defaults.color.fixedColor, '#5B8CFF');
+    assert.equal(gauge.options.showThresholdMarkers, false);
   }
   const failures = panel(readDashboard('secops'), 3);
   assert.match(failures.targets[0].expr, /ALERTS\{alertname="FalhasDeLoginRepetidas",alertstate="firing"\}/);
+});
+
+test('Navy mantém os números de risco, a cronologia e o estado de coleta independentes', () => {
+  const read = (name: string) => JSON.parse(readFileSync(new URL('../dashboards/' + name + '.json', import.meta.url), 'utf8'));
+  const panels = (name: string) => read(name).panels.flatMap((p: any) => p.panels ?? [p]);
+  const risks = panels('riscos'), executive = panels('saude'), sec = panels('secops');
+  const n = JSON.parse(readFileSync(new URL('../analysis/sprint3/analysis.json', import.meta.url), 'utf8')).risks.length;
+  for (const panel of [...risks, ...executive].filter(p => [4, 501, 502].includes(p.id))) {
+    assert.equal(panel.fieldConfig.defaults.unit, 'suffix: de ' + n);
+    assert.equal(panel.options.textMode, 'value');
+  }
+  const timeline = sec.find((p: any) => p.id === 110);
+  assert.equal(timeline.targets.filter((t: any) => t.range).length, 1);
+  assert.match(timeline.targets[1].expr, /^absent_over_time\(ALERTS.*\) \* NaN$/);
+  assert.match(timeline.targets[0].expr, /^ALERTS/);
+  assert.match(sec.find((p: any) => p.id === 119).targets[0].expr, /up\{job="prometheus"/);
+  assert.equal(sec.find((p: any) => p.id === 425).gridPos.w, 24);
+  for (const p of ['saude', 'secops', 'governanca', 'infraestrutura', 'riscos'].flatMap(panels).filter(p => p.type === 'table')) {
+    assert.equal(p.options.cellHeight, 'md');
+    assert.equal(p.options.showHeader, true);
+    assert.equal(p.fieldConfig.defaults.custom.wrapText, false);
+  }
 });

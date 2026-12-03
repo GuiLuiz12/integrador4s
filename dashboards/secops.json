@@ -7,7 +7,7 @@
     "sprint-3"
   ],
   "schemaVersion": 39,
-  "version": 6,
+  "version": 7,
   "editable": false,
   "timezone": "America/Sao_Paulo",
   "refresh": "15s",
@@ -39,14 +39,14 @@
                 "match": "null",
                 "result": {
                   "text": "Sem dados",
-                  "color": "#CDBFD8"
+                  "color": "#A9B7D6"
                 }
               }
             }
           ],
           "color": {
             "mode": "fixed",
-            "fixedColor": "#27D7E7"
+            "fixedColor": "#26D0FF"
           }
         },
         "overrides": []
@@ -65,8 +65,8 @@
       "gridPos": {
         "x": 0,
         "y": 2,
-        "w": 8,
-        "h": 6
+        "w": 6,
+        "h": 5
       },
       "fieldConfig": {
         "defaults": {
@@ -80,14 +80,14 @@
                 "match": "null",
                 "result": {
                   "text": "Sem dados",
-                  "color": "#CDBFD8"
+                  "color": "#A9B7D6"
                 }
               }
             }
           ],
           "color": {
             "mode": "fixed",
-            "fixedColor": "#27D7E7"
+            "fixedColor": "#26D0FF"
           },
           "links": [
             {
@@ -108,7 +108,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "#FF6B8A"
+                  "fixedColor": "#FF6B7A"
                 }
               }
             ]
@@ -123,7 +123,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "#FFCF5A"
+                  "fixedColor": "#F5C451"
                 }
               }
             ]
@@ -138,7 +138,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "#66E28F"
+                  "fixedColor": "#5EDC8A"
                 }
               }
             ]
@@ -190,14 +190,293 @@
       ]
     },
     {
-      "id": 111,
-      "title": "Incidentes por categoria",
-      "type": "table",
+      "id": 119,
+      "title": "Coleta Prometheus",
+      "type": "stat",
       "gridPos": {
-        "x": 8,
+        "x": 6,
         "y": 2,
-        "w": 8,
-        "h": 6
+        "w": 5,
+        "h": 5
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 2,
+          "noValue": "Sem dados",
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Sem dados",
+                  "color": "#A9B7D6"
+                }
+              }
+            },
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "Indisponível",
+                  "color": "#FF6B7A"
+                },
+                "1": {
+                  "text": "Ativa",
+                  "color": "#5EDC8A"
+                }
+              }
+            }
+          ],
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#26D0FF"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "text": {
+          "valueSize": 24
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "last_over_time(up{job=\"prometheus\"}[15s])",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "description": "Fonte: Prometheus · up{job=\"prometheus\"}. Recorte: período selecionado, coleta a cada 15 s. Meta/limiar: 1 = ativa. Responsável: Operação de TI. Decisão: Conferir a última amostra de coleta nos 15 s finais.",
+      "links": [
+        {
+          "title": "Consultar fontes e localizadores",
+          "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
+          "targetBlank": false
+        }
+      ]
+    },
+    {
+      "id": 120,
+      "title": "Observação de alertas no período",
+      "type": "stat",
+      "gridPos": {
+        "x": 11,
+        "y": 2,
+        "w": 13,
+        "h": 5
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 2,
+          "noValue": "Sem dados",
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Sem dados",
+                  "color": "#A9B7D6"
+                }
+              }
+            },
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "Cobertura incompleta",
+                  "color": "#F5C451"
+                },
+                "1": {
+                  "text": "Nenhum alerta ativo observado",
+                  "color": "#A9B7D6"
+                },
+                "2": {
+                  "text": "Alerta observado",
+                  "color": "#FF9F5A"
+                },
+                "3": {
+                  "text": "Alerta observado · cobertura incompleta",
+                  "color": "#FF9F5A"
+                }
+              }
+            }
+          ],
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#26D0FF"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "text": {
+          "valueSize": 24
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "(2 * (count(max_over_time(ALERTS{alertname=~\"ConsultaAssistencialIndisponivel|FalhaDeColeta|FalhasDeLoginRepetidas\",alertstate=~\"pending|firing\"}[$__range])) > 0 > bool 0)) and on() (((count(increase(prometheus_rule_evaluation_failures_total{job=\"prometheus\",rule_group=~\".*;(continuity|security)\"}[$__range]) == 0) == 2) and on() (count(increase(prometheus_rule_group_iterations_missed_total{job=\"prometheus\",rule_group=~\".*;(continuity|security)\"}[$__range]) == 0) == 2)) and on() (min(min_over_time(up{job=\"prometheus\"}[$__range])) == 1) and on() (min(count_over_time(up{job=\"prometheus\"}[$__range])) >= clamp_min(ceil(vector($__range_s / 15)), 1))) or on() (3 * (count(max_over_time(ALERTS{alertname=~\"ConsultaAssistencialIndisponivel|FalhaDeColeta|FalhasDeLoginRepetidas\",alertstate=~\"pending|firing\"}[$__range])) > 0 > bool 0)) or on() ((((count(increase(prometheus_rule_evaluation_failures_total{job=\"prometheus\",rule_group=~\".*;(continuity|security)\"}[$__range]) == 0) == 2) and on() (count(increase(prometheus_rule_group_iterations_missed_total{job=\"prometheus\",rule_group=~\".*;(continuity|security)\"}[$__range]) == 0) == 2)) and on() (min(min_over_time(up{job=\"prometheus\"}[$__range])) == 1) and on() (min(count_over_time(up{job=\"prometheus\"}[$__range])) >= clamp_min(ceil(vector($__range_s / 15)), 1))) > bool 0) or on() (0 * min(count_over_time(up{job=\"prometheus\"}[$__range])))",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "description": "Fonte: Prometheus · ALERTS e up do Prometheus. Recorte: período selecionado, coleta a cada 15 s. Meta/limiar: uma amostra a cada 15 s. Responsável: Segurança de TI. Decisão: Ler a timeline quando houver alertas. A ausência observada exige todas as amostras esperadas com valor 1 e avaliações sem falhas ou iterações perdidas nos grupos de continuidade e segurança. A consulta conta presença, não episódios.",
+      "links": [
+        {
+          "title": "Consultar fontes e localizadores",
+          "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
+          "targetBlank": false
+        }
+      ]
+    },
+    {
+      "id": 116,
+      "title": "Respostas 401 no login · taxa em 5 min",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 7,
+        "w": 10,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 2,
+          "noValue": "Sem dados",
+          "mappings": [],
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#26D0FF"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "fillOpacity": 7,
+            "gradientMode": "opacity",
+            "showPoints": "never",
+            "spanNulls": false,
+            "insertNulls": false,
+            "axisPlacement": "auto",
+            "axisColorMode": "text",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Login 401"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF9F5A"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "tooltip": {
+          "mode": "multi"
+        },
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "calcs": []
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "100 * (sum(rate(clinical_requests_total{route=\"/auth/login\",status=\"401\"}[5m])) or on() (0 * sum(rate(clinical_requests_total{route=\"/auth/login\"}[5m])))) / (sum(rate(clinical_requests_total{route=\"/auth/login\"}[5m])) > 0)",
+          "legendFormat": "Login 401",
+          "range": true,
+          "instant": false
+        }
+      ],
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "description": "Operação no período selecionado. Lacunas preservadas; ausência de dados não representa normalidade. Fonte: Prometheus · clinical_requests_total · 401 / todas as respostas de login, incluindo 503. Recorte: período selecionado, coleta a cada 15 s. Meta/limiar: Sem limiar definido. Responsável: Segurança de TI. Decisão: Conferir status de autenticação e indisponibilidade.",
+      "links": [
+        {
+          "title": "Consultar fontes e localizadores",
+          "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
+          "targetBlank": false
+        }
+      ]
+    },
+    {
+      "id": 110,
+      "title": "Atividade de alertas · período",
+      "type": "state-timeline",
+      "gridPos": {
+        "x": 10,
+        "y": 7,
+        "w": 14,
+        "h": 8
       },
       "fieldConfig": {
         "defaults": {
@@ -207,17 +486,182 @@
           "mappings": [],
           "color": {
             "mode": "fixed",
-            "fixedColor": "#27D7E7"
+            "fixedColor": "#26D0FF"
           },
           "custom": {
-            "minWidth": 40,
+            "lineWidth": 1,
+            "fillOpacity": 48,
+            "spanNulls": false
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*pending$"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#F5C451"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "1": {
+                        "text": "Pendente",
+                        "color": "#F5C451"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*warning · firing$"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF9F5A"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "1": {
+                        "text": "Aviso disparado",
+                        "color": "#FF9F5A"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*critical · firing$"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF6B7A"
+                }
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "1": {
+                        "text": "Crítico disparado",
+                        "color": "#FF6B7A"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showValue": "auto",
+        "mergeValues": true,
+        "rowHeight": 0.45,
+        "legend": {
+          "showLegend": false
+        },
+        "tooltip": {
+          "mode": "single"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "ALERTS{alertname=~\"ConsultaAssistencialIndisponivel|FalhaDeColeta|FalhasDeLoginRepetidas\",alertstate=~\"pending|firing\"}",
+          "legendFormat": "{{alertname}} · {{job}} · {{severity}} · {{alertstate}}",
+          "range": true,
+          "instant": false,
+          "interval": "15s"
+        },
+        {
+          "refId": "C",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "legendFormat": " ",
+          "instant": true,
+          "range": false,
+          "expr": "absent_over_time(ALERTS{alertname=~\"ConsultaAssistencialIndisponivel|FalhaDeColeta|FalhasDeLoginRepetidas\",alertstate=~\"pending|firing\"}[$__range]) * NaN"
+        }
+      ],
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "description": "Operação no período selecionado. Lacunas preservadas; ausência de dados não representa normalidade. Fonte: Prometheus · ALERTS por regra, alvo, estado e severidade. Recorte: período selecionado, coleta a cada 15 s. Meta/limiar: clínico e coleta 1 min, login 15 s. Responsável: Segurança de TI. Decisão: Ler cada faixa junto do resumo de cobertura. A resolução da regra não determina encerramento do incidente.",
+      "links": [
+        {
+          "title": "Consultar fontes e localizadores",
+          "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
+          "targetBlank": false
+        }
+      ]
+    },
+    {
+      "id": 111,
+      "title": "Incidentes por categoria",
+      "type": "table",
+      "gridPos": {
+        "x": 0,
+        "y": 15,
+        "w": 12,
+        "h": 10
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 2,
+          "noValue": "Sem dados",
+          "mappings": [],
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#26D0FF"
+          },
+          "custom": {
+            "minWidth": 86,
             "align": "auto",
-            "wrapText": true,
+            "wrapText": false,
             "wrapHeaderText": true,
             "cellOptions": {
               "type": "auto"
             },
-            "inspect": false
+            "inspect": true
           }
         },
         "overrides": [
@@ -244,12 +688,40 @@
                 "value": 95
               }
             ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Categoria"
+            },
+            "properties": [
+              {
+                "id": "custom.wrapText",
+                "value": true
+              },
+              {
+                "id": "custom.width",
+                "value": 225
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Data"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 108
+              }
+            ]
           }
         ]
       },
       "options": {
         "showHeader": true,
-        "cellHeight": "sm",
+        "cellHeight": "md",
         "footer": {
           "show": false
         }
@@ -283,10 +755,10 @@
       "title": "Tempos de resposta por cenário",
       "type": "table",
       "gridPos": {
-        "x": 16,
-        "y": 2,
-        "w": 8,
-        "h": 6
+        "x": 12,
+        "y": 15,
+        "w": 12,
+        "h": 10
       },
       "fieldConfig": {
         "defaults": {
@@ -296,17 +768,17 @@
           "mappings": [],
           "color": {
             "mode": "fixed",
-            "fixedColor": "#27D7E7"
+            "fixedColor": "#26D0FF"
           },
           "custom": {
-            "minWidth": 40,
+            "minWidth": 86,
             "align": "auto",
-            "wrapText": true,
+            "wrapText": false,
             "wrapHeaderText": true,
             "cellOptions": {
               "type": "auto"
             },
-            "inspect": false
+            "inspect": true
           }
         },
         "overrides": [
@@ -357,12 +829,36 @@
                 "value": 90
               }
             ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Cenário (n)"
+            },
+            "properties": [
+              {
+                "id": "custom.wrapText",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Data"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 108
+              }
+            ]
           }
         ]
       },
       "options": {
         "showHeader": true,
-        "cellHeight": "sm",
+        "cellHeight": "md",
         "footer": {
           "show": false
         }
@@ -397,109 +893,14 @@
       ]
     },
     {
-      "id": 116,
-      "title": "Respostas 401 no login · taxa em 5 min",
-      "type": "timeseries",
+      "id": 425,
+      "title": "Cronologia dos ensaios · BRT",
+      "type": "table",
       "gridPos": {
         "x": 0,
-        "y": 8,
-        "w": 12,
-        "h": 7
-      },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "percent",
-          "decimals": 2,
-          "noValue": "Sem dados",
-          "mappings": [],
-          "color": {
-            "mode": "fixed",
-            "fixedColor": "#27D7E7"
-          },
-          "custom": {
-            "drawStyle": "line",
-            "lineInterpolation": "linear",
-            "lineWidth": 2,
-            "fillOpacity": 7,
-            "gradientMode": "opacity",
-            "showPoints": "never",
-            "spanNulls": false,
-            "insertNulls": false,
-            "axisPlacement": "auto",
-            "axisColorMode": "text",
-            "hideFrom": {
-              "legend": false,
-              "tooltip": false,
-              "viz": false
-            },
-            "thresholdsStyle": {
-              "mode": "off"
-            }
-          }
-        },
-        "overrides": [
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Login 401"
-            },
-            "properties": [
-              {
-                "id": "color",
-                "value": {
-                  "mode": "fixed",
-                  "fixedColor": "#FF8C42"
-                }
-              }
-            ]
-          }
-        ]
-      },
-      "options": {
-        "tooltip": {
-          "mode": "multi"
-        },
-        "legend": {
-          "displayMode": "list",
-          "placement": "bottom",
-          "calcs": []
-        }
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "datasource": {
-            "type": "prometheus",
-            "uid": "prometheus"
-          },
-          "expr": "100 * (sum(rate(clinical_requests_total{route=\"/auth/login\",status=\"401\"}[5m])) or on() (0 * sum(rate(clinical_requests_total{route=\"/auth/login\"}[5m])))) / (sum(rate(clinical_requests_total{route=\"/auth/login\"}[5m])) > 0)",
-          "legendFormat": "Login 401",
-          "range": true,
-          "instant": false
-        }
-      ],
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
-      "description": "Operação no período selecionado. Lacunas preservadas; ausência de dados não representa normalidade. Fonte: Prometheus · clinical_requests_total · 401 / todas as respostas de login, incluindo 503. Recorte: período selecionado, coleta a cada 15 s. Meta/limiar: Sem limiar definido. Responsável: Segurança de TI. Decisão: Conferir status de autenticação e indisponibilidade.",
-      "links": [
-        {
-          "title": "Consultar fontes e localizadores",
-          "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
-          "targetBlank": false
-        }
-      ]
-    },
-    {
-      "id": 110,
-      "title": "Alertas por estado e severidade",
-      "type": "state-timeline",
-      "gridPos": {
-        "x": 12,
-        "y": 8,
-        "w": 12,
-        "h": 7
+        "y": 25,
+        "w": 24,
+        "h": 10
       },
       "fieldConfig": {
         "defaults": {
@@ -509,129 +910,203 @@
           "mappings": [],
           "color": {
             "mode": "fixed",
-            "fixedColor": "#27D7E7"
+            "fixedColor": "#26D0FF"
           },
           "custom": {
-            "lineWidth": 0,
-            "fillOpacity": 85,
-            "spanNulls": false
+            "minWidth": 86,
+            "align": "auto",
+            "wrapText": false,
+            "wrapHeaderText": true,
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": true
           }
         },
         "overrides": [
           {
             "matcher": {
-              "id": "byRegexp",
-              "options": ".*pending$"
+              "id": "byName",
+              "options": "ID"
             },
             "properties": [
               {
-                "id": "color",
-                "value": {
-                  "mode": "fixed",
-                  "fixedColor": "#FFCF5A"
-                }
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byRegexp",
-              "options": ".*warning · firing$"
-            },
-            "properties": [
-              {
-                "id": "color",
-                "value": {
-                  "mode": "fixed",
-                  "fixedColor": "#FF8C42"
-                }
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byRegexp",
-              "options": ".*critical · firing$"
-            },
-            "properties": [
-              {
-                "id": "color",
-                "value": {
-                  "mode": "fixed",
-                  "fixedColor": "#FF6B8A"
-                }
+                "id": "custom.width",
+                "value": 82
               }
             ]
           },
           {
             "matcher": {
               "id": "byName",
-              "options": "Coleta de Prometheus"
+              "options": "Categoria"
             },
             "properties": [
               {
-                "id": "mappings",
-                "value": [
-                  {
-                    "type": "value",
-                    "options": {
-                      "0": {
-                        "text": "Indisponível",
-                        "color": "#CDBFD8"
-                      },
-                      "1": {
-                        "text": "Coleta ativa",
-                        "color": "#4FA3FF"
-                      }
-                    }
-                  }
-                ]
+                "id": "custom.width",
+                "value": 235
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Data"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 110
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Início"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 105
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Detecção"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 105
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Ação"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 105
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Encerramento"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 115
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Evidências"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 210
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ID"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 82
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Categoria"
+            },
+            "properties": [
+              {
+                "id": "custom.wrapText",
+                "value": true
+              },
+              {
+                "id": "custom.width",
+                "value": 225
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Data"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 108
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Evidências"
+            },
+            "properties": [
+              {
+                "id": "custom.wrapText",
+                "value": true
+              },
+              {
+                "id": "custom.width",
+                "value": 190
               }
             ]
           }
         ]
       },
       "options": {
-        "showValue": "never",
-        "mergeValues": true,
-        "rowHeight": 0.8,
-        "legend": {
-          "showLegend": false
-        },
-        "tooltip": {
-          "mode": "single"
+        "showHeader": true,
+        "cellHeight": "md",
+        "footer": {
+          "show": false
         }
       },
       "targets": [
         {
           "refId": "A",
           "datasource": {
-            "type": "prometheus",
-            "uid": "prometheus"
+            "type": "grafana-testdata-datasource",
+            "uid": "sprint2-analysis"
           },
-          "expr": "ALERTS{alertname=~\"ConsultaAssistencialIndisponivel|FalhaDeColeta|FalhasDeLoginRepetidas\",alertstate=~\"pending|firing\"}",
-          "legendFormat": "{{alertname}} · {{severity}} · {{alertstate}}",
-          "range": true,
-          "instant": false
-        },
-        {
-          "refId": "B",
-          "datasource": {
-            "type": "prometheus",
-            "uid": "prometheus"
-          },
-          "expr": "up{job=\"prometheus\"}",
-          "legendFormat": "Coleta de Prometheus",
-          "range": true,
-          "instant": false
+          "scenarioId": "csv_content",
+          "csvContent": "\"ID\",\"Categoria\",\"Data\",\"Início\",\"Detecção\",\"Ação\",\"Encerramento\",\"Evidências\"\n\"INC-01\",\"Indisponibilidade assistencial\",\"26/10/2026\",\"20:27:04\",\"20:28:35\",\"20:29:04\",\"20:29:16\",\"E05, E03\"\n\"INC-02\",\"Perda de observabilidade\",\"26/10/2026\",\"20:37:05\",\"20:38:35\",\"20:38:35\",\"20:38:46\",\"E05, E03\"\n\"INC-03\",\"Tentativas repetidas de autenticação\",\"16/11/2026\",\"19:18:05\",\"19:18:34\",\"19:18:36\",\"19:19:39\",\"S3-E1-TIM, S3-E1-LOG, S3-E1-SER\"\n\"INC-04\",\"Tentativas repetidas de autenticação\",\"16/11/2026\",\"19:21:26\",\"19:22:04\",\"19:22:04\",\"19:23:08\",\"S3-E2-TIM, S3-E2-LOG, S3-E2-SER\""
         }
       ],
       "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
+        "type": "grafana-testdata-datasource",
+        "uid": "sprint2-analysis"
       },
-      "description": "Operação no período selecionado. Lacunas preservadas; ausência de dados não representa normalidade. Fonte: Prometheus · ALERTS e up{job=\"prometheus\"}. Recorte: período selecionado, coleta a cada 15 s. Meta/limiar: clínico e coleta 1 min, login 15 s. Responsável: Segurança de TI. Decisão: Investigar estados pending/firing; a faixa de coleta indica apenas a observação do Prometheus.",
+      "description": "Fonte: analysis/sprint{2,3}/analysis.json · incidents[].onset/detected/response/recovered/technical_evidence. Recorte: S2 26/10/2026 e S3 16/11/2026; n=2 e 2 incidentes respectivamente. Meta/limiar: Sem limiar definido. Responsável: Segurança de TI. Decisão: Verificar disparo, ação e encerramento nas fontes.",
       "links": [
+        {
+          "title": "Abrir horários originais com fuso e precisão",
+          "url": "/d/cypark-secops?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-426",
+          "targetBlank": false
+        },
         {
           "title": "Consultar fontes e localizadores",
           "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
@@ -645,8 +1120,8 @@
       "type": "barchart",
       "gridPos": {
         "x": 0,
-        "y": 15,
-        "w": 12,
+        "y": 35,
+        "w": 9,
         "h": 8
       },
       "fieldConfig": {
@@ -661,14 +1136,14 @@
                 "match": "null",
                 "result": {
                   "text": "Sem dados",
-                  "color": "#CDBFD8"
+                  "color": "#A9B7D6"
                 }
               }
             }
           ],
           "color": {
             "mode": "fixed",
-            "fixedColor": "#27D7E7"
+            "fixedColor": "#26D0FF"
           },
           "min": 0
         },
@@ -687,7 +1162,7 @@
                     "options": {
                       "pattern": "HTTP 200$",
                       "result": {
-                        "color": "#27D7E7"
+                        "color": "#26D0FF"
                       }
                     }
                   },
@@ -696,7 +1171,7 @@
                     "options": {
                       "pattern": "HTTP 401$",
                       "result": {
-                        "color": "#FFCF5A"
+                        "color": "#F5C451"
                       }
                     }
                   },
@@ -705,7 +1180,7 @@
                     "options": {
                       "pattern": "HTTP 503$",
                       "result": {
-                        "color": "#FF6B8A"
+                        "color": "#FF6B7A"
                       }
                     }
                   }
@@ -772,102 +1247,13 @@
       ]
     },
     {
-      "id": 425,
-      "title": "Cronologia dos ensaios",
-      "type": "table",
-      "gridPos": {
-        "x": 12,
-        "y": 15,
-        "w": 12,
-        "h": 8
-      },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "short",
-          "decimals": 2,
-          "noValue": "Sem dados",
-          "mappings": [],
-          "color": {
-            "mode": "fixed",
-            "fixedColor": "#27D7E7"
-          },
-          "custom": {
-            "minWidth": 40,
-            "align": "auto",
-            "wrapText": true,
-            "wrapHeaderText": true,
-            "cellOptions": {
-              "type": "auto"
-            },
-            "inspect": false
-          }
-        },
-        "overrides": [
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "ID"
-            },
-            "properties": [
-              {
-                "id": "custom.width",
-                "value": 75
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Categoria"
-            },
-            "properties": [
-              {
-                "id": "custom.width",
-                "value": 150
-              }
-            ]
-          }
-        ]
-      },
-      "options": {
-        "showHeader": true,
-        "cellHeight": "sm",
-        "footer": {
-          "show": false
-        }
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "datasource": {
-            "type": "grafana-testdata-datasource",
-            "uid": "sprint2-analysis"
-          },
-          "scenarioId": "csv_content",
-          "csvContent": "\"ID\",\"Categoria\",\"Início BRT\",\"Detecção BRT\",\"Ação BRT\",\"Encerramento BRT\",\"Evidências\"\n\"INC-01\",\"Indisponibilidade assistencial\",\"26/10/2026, 20:27:04\",\"26/10/2026, 20:28:35\",\"26/10/2026, 20:29:04\",\"26/10/2026, 20:29:16\",\"E05, E03\"\n\"INC-02\",\"Perda de observabilidade\",\"26/10/2026, 20:37:05\",\"26/10/2026, 20:38:35\",\"26/10/2026, 20:38:35\",\"26/10/2026, 20:38:46\",\"E05, E03\"\n\"INC-03\",\"Tentativas repetidas de autenticação\",\"16/11/2026, 19:18:05\",\"16/11/2026, 19:18:34\",\"16/11/2026, 19:18:36\",\"16/11/2026, 19:19:39\",\"S3-E1-TIM, S3-E1-LOG, S3-E1-SER\"\n\"INC-04\",\"Tentativas repetidas de autenticação\",\"16/11/2026, 19:21:26\",\"16/11/2026, 19:22:04\",\"16/11/2026, 19:22:04\",\"16/11/2026, 19:23:08\",\"S3-E2-TIM, S3-E2-LOG, S3-E2-SER\""
-        }
-      ],
-      "datasource": {
-        "type": "grafana-testdata-datasource",
-        "uid": "sprint2-analysis"
-      },
-      "description": "Fonte: analysis/sprint{2,3}/analysis.json · incidents[].onset/detected/response/recovered/technical_evidence. Recorte: S2 26/10/2026 e S3 16/11/2026; n=2 e 2 incidentes respectivamente. Meta/limiar: Sem limiar definido. Responsável: Segurança de TI. Decisão: Verificar disparo, ação e encerramento nas fontes.",
-      "links": [
-        {
-          "title": "Consultar fontes e localizadores",
-          "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
-          "targetBlank": false
-        }
-      ]
-    },
-    {
       "id": 114,
       "title": "Investigação · eventos da API",
       "type": "logs",
       "gridPos": {
-        "x": 0,
-        "y": 23,
-        "w": 18,
+        "x": 9,
+        "y": 35,
+        "w": 10,
         "h": 8
       },
       "fieldConfig": {
@@ -882,14 +1268,14 @@
                 "match": "null",
                 "result": {
                   "text": "Sem dados",
-                  "color": "#CDBFD8"
+                  "color": "#A9B7D6"
                 }
               }
             }
           ],
           "color": {
             "mode": "fixed",
-            "fixedColor": "#27D7E7"
+            "fixedColor": "#26D0FF"
           }
         },
         "overrides": []
@@ -939,9 +1325,9 @@
       "title": "Coleta das fontes de logs",
       "type": "stat",
       "gridPos": {
-        "x": 18,
-        "y": 23,
-        "w": 6,
+        "x": 19,
+        "y": 35,
+        "w": 5,
         "h": 8
       },
       "fieldConfig": {
@@ -955,18 +1341,18 @@
               "options": {
                 "0": {
                   "text": "Sem coleta",
-                  "color": "#CDBFD8"
+                  "color": "#A9B7D6"
                 },
                 "1": {
                   "text": "Ativa",
-                  "color": "#66E28F"
+                  "color": "#5EDC8A"
                 }
               }
             }
           ],
           "color": {
             "mode": "fixed",
-            "fixedColor": "#27D7E7"
+            "fixedColor": "#26D0FF"
           }
         },
         "overrides": []
@@ -1016,7 +1402,7 @@
       "collapsed": true,
       "gridPos": {
         "x": 0,
-        "y": 31,
+        "y": 43,
         "w": 24,
         "h": 1
       },
@@ -1027,7 +1413,7 @@
           "type": "logs",
           "gridPos": {
             "x": 0,
-            "y": 32,
+            "y": 44,
             "w": 24,
             "h": 15
           },
@@ -1043,14 +1429,14 @@
                     "match": "null",
                     "result": {
                       "text": "Sem dados",
-                      "color": "#CDBFD8"
+                      "color": "#A9B7D6"
                     }
                   }
                 }
               ],
               "color": {
                 "mode": "fixed",
-                "fixedColor": "#27D7E7"
+                "fixedColor": "#26D0FF"
               }
             },
             "overrides": []
@@ -1091,6 +1477,187 @@
           ]
         },
         {
+          "id": 426,
+          "title": "Cronologia integral · timestamps de origem",
+          "type": "table",
+          "gridPos": {
+            "x": 0,
+            "y": 59,
+            "w": 24,
+            "h": 6
+          },
+          "fieldConfig": {
+            "defaults": {
+              "unit": "short",
+              "decimals": 2,
+              "noValue": "Sem dados",
+              "mappings": [],
+              "color": {
+                "mode": "fixed",
+                "fixedColor": "#26D0FF"
+              },
+              "custom": {
+                "minWidth": 86,
+                "align": "auto",
+                "wrapText": false,
+                "wrapHeaderText": true,
+                "cellOptions": {
+                  "type": "auto"
+                },
+                "inspect": true
+              }
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "ID"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 82
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Categoria"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 225
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "ID"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 82
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Categoria"
+                },
+                "properties": [
+                  {
+                    "id": "custom.wrapText",
+                    "value": true
+                  },
+                  {
+                    "id": "custom.width",
+                    "value": 225
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Início UTC"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 230
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Detecção UTC"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 230
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Ação UTC"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 230
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Encerramento UTC"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 230
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Evidências"
+                },
+                "properties": [
+                  {
+                    "id": "custom.wrapText",
+                    "value": true
+                  },
+                  {
+                    "id": "custom.width",
+                    "value": 190
+                  }
+                ]
+              }
+            ]
+          },
+          "options": {
+            "showHeader": true,
+            "cellHeight": "md",
+            "footer": {
+              "show": false
+            }
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "datasource": {
+                "type": "grafana-testdata-datasource",
+                "uid": "sprint2-analysis"
+              },
+              "scenarioId": "csv_content",
+              "csvContent": "\"ID\",\"Categoria\",\"Início UTC\",\"Detecção UTC\",\"Ação UTC\",\"Encerramento UTC\",\"Evidências\"\n\"INC-01\",\"Indisponibilidade assistencial\",\"2026-10-26T23:27:04.964592+00:00\",\"2026-10-26T23:28:35.747000+00:00\",\"2026-10-26T23:29:04.966495+00:00\",\"2026-10-26T23:29:16.790000+00:00\",\"E05, E03\"\n\"INC-02\",\"Perda de observabilidade\",\"2026-10-26T23:37:05.016169+00:00\",\"2026-10-26T23:38:35.747000+00:00\",\"2026-10-26T23:38:35.018003+00:00\",\"2026-10-26T23:38:46.790000+00:00\",\"E05, E03\"\n\"INC-03\",\"Tentativas repetidas de autenticação\",\"2026-11-16T22:18:05.241000+00:00\",\"2026-11-16T22:18:34.495000+00:00\",\"2026-11-16T22:18:36.567839+00:00\",\"2026-11-16T22:19:39.700496+00:00\",\"S3-E1-TIM, S3-E1-LOG, S3-E1-SER\"\n\"INC-04\",\"Tentativas repetidas de autenticação\",\"2026-11-16T22:21:26.924000+00:00\",\"2026-11-16T22:22:04.495000+00:00\",\"2026-11-16T22:22:04.889670+00:00\",\"2026-11-16T22:23:08.017535+00:00\",\"S3-E2-TIM, S3-E2-LOG, S3-E2-SER\""
+            }
+          ],
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "sprint2-analysis"
+          },
+          "description": "Fonte: analysis/sprint{2,3}/analysis.json · incidents[].onset/detected/response/recovered. Recorte: S2 26/10/2026 e S3 16/11/2026; n=2 e 2 incidentes respectivamente. Meta/limiar: Sem limiar definido. Responsável: Segurança de TI. Decisão: Conferir datas, fuso e precisão de cada marco.",
+          "links": [
+            {
+              "title": "Consultar fontes e localizadores",
+              "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
+              "targetBlank": false
+            }
+          ]
+        },
+        {
           "id": 421,
           "title": "Incidentes de segurança · cronologia",
           "type": "table",
@@ -1100,7 +1667,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 47,
+            "y": 65,
             "w": 24,
             "h": 10
           },
@@ -1123,14 +1690,14 @@
               "unit": "short",
               "decimals": 0,
               "custom": {
-                "minWidth": 50,
+                "minWidth": 86,
                 "align": "auto",
-                "wrapText": true,
+                "wrapText": false,
                 "wrapHeaderText": true,
                 "cellOptions": {
                   "type": "auto"
                 },
-                "inspect": false
+                "inspect": true
               }
             },
             "overrides": [
@@ -1169,12 +1736,72 @@
                     "value": 90
                   }
                 ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "ID"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 82
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Início UTC"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 230
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Detecção UTC"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 230
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Ação UTC"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 230
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Encerramento UTC"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 230
+                  }
+                ]
               }
             ]
           },
           "options": {
             "showHeader": true,
-            "cellHeight": "sm",
+            "cellHeight": "md",
             "footer": {
               "show": false
             }
@@ -1197,7 +1824,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 57,
+            "y": 75,
             "w": 24,
             "h": 7
           },
@@ -1220,21 +1847,34 @@
               "unit": "short",
               "decimals": 2,
               "custom": {
-                "minWidth": 50,
+                "minWidth": 86,
                 "align": "auto",
-                "wrapText": true,
+                "wrapText": false,
                 "wrapHeaderText": true,
                 "cellOptions": {
                   "type": "auto"
                 },
-                "inspect": false
+                "inspect": true
               }
             },
-            "overrides": []
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Responsável"
+                },
+                "properties": [
+                  {
+                    "id": "custom.wrapText",
+                    "value": true
+                  }
+                ]
+              }
+            ]
           },
           "options": {
             "showHeader": true,
-            "cellHeight": "sm",
+            "cellHeight": "md",
             "footer": {
               "show": false
             }

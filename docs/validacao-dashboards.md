@@ -3,7 +3,23 @@
 Verificação com Grafana 13.2.1, Prometheus, Loki e os CSVs provisionados. As capturas usam o intervalo de 02/12/2026 19:17:19 a 02/12/2026 20:17:19 (America/Sao_Paulo).
 A prévia da branch usou uma instância temporária de Grafana em 127.0.0.1:3301 e as fontes de monitoramento do laboratório em execução.
 
-## Revisão visual do guia CyPark
+## CyPark Navy v3
+
+Os 41 testes da aplicação e os 37 testes de evidência passaram, assim como o build, a configuração Compose e os testes de regras. A seleção de Sapphire Dusk no perfil gravou `sapphiredusk`. As preferências da organização e do usuário retornaram esse mesmo valor após o reinício da instância de validação.
+
+| Verificação | Resultado |
+|---|---|
+| Dados da v2 | 47 conjuntos de dados CSV confrontados linha a linha. As 31 consultas PromQL e as três LogQL que permaneceram em seus painéis mantêm as expressões anteriores. A consulta de coleta que acompanhava a timeline passou para o Stat 119 com janela explícita de 15 s. |
+| Verificação no Grafana | 48 consultas CSV, 39 PromQL e 3 LogQL. 121 referências verificadas e 10 navegações preservaram período e filtros. O ensaio gerou 89 capturas. |
+| Leitura em 1366 × 768 e 1920 × 1080 | Cards com 1 de 5, 3 de 5 e 4 de 5. Quatro marcos de incidente por linha e quatro incidentes em 425. Cinco riscos, dez controles, dez ações e três controles de retenção visíveis nas respectivas tabelas. |
+| Janela normal | Em 02/12/2026 das 19h17min19s às 20h17min19s BRT, a coleta estava ativa e o resumo indicou “Nenhum alerta ativo observado”. O gráfico exibiu o eixo temporal vazio. |
+| Alerta com cobertura parcial | Das 09h45 às 09h49 BRT do mesmo dia, o Prometheus retornou a regra FalhaDeColeta, severidade warning, estado pending. A timeline exibiu as faixas dos alvos e o resumo indicou “Alerta observado · cobertura incompleta”. |
+| Avaliação de firing | As observações preservadas de ConsultaAssistencialIndisponivel (critical) e FalhaDeColeta (warning) corresponderam aos mapeamentos de rosa e laranja. A janela consultada na fonte ativa tinha apenas o estado pending. |
+| Perda de cobertura | A janela que se estende além da coleta mostrou “Cobertura incompleta”. Um período completamente sem amostras mostrou “Sem dados” nos dois cartões. Nessa última janela, 48 consultas históricas conservaram o conteúdo. |
+
+Para reproduzir a captura do SOC, acrescente `--alert-from 2026-12-02T12:45:00Z --alert-to 2026-12-02T12:49:00Z` ao comando do verificador enquanto a fonte conservar o intervalo. O pacote inclui as fotos do SOC para alerta observado, cobertura incompleta e ausência de dados. Os resultados de contraste das capturas principais estão nas [convenções visuais](estilo-dashboards.md#verificação-na-janela-de-apresentação).
+
+## Revisão visual v2
 
 A revisão passou nos 40 testes da aplicação e nos 37 testes de evidência. O build, a configuração do Compose e os testes de regras do Prometheus também passaram. A janela de apresentação foi repetida para comparar diretamente os resultados.
 

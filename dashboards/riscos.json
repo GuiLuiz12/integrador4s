@@ -7,7 +7,7 @@
     "sprint-3"
   ],
   "schemaVersion": 39,
-  "version": 6,
+  "version": 7,
   "editable": false,
   "timezone": "America/Sao_Paulo",
   "refresh": "15s",
@@ -39,14 +39,14 @@
                 "match": "null",
                 "result": {
                   "text": "Sem dados",
-                  "color": "#CDBFD8"
+                  "color": "#A9B7D6"
                 }
               }
             }
           ],
           "color": {
             "mode": "fixed",
-            "fixedColor": "#27D7E7"
+            "fixedColor": "#26D0FF"
           }
         },
         "overrides": []
@@ -70,27 +70,15 @@
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "short",
+          "unit": "suffix: de 5",
           "decimals": 0,
           "noValue": "Sem dados",
           "mappings": [],
           "color": {
-            "mode": "thresholds"
+            "mode": "fixed",
+            "fixedColor": "#FF6B7A"
           },
-          "min": 0,
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "value": null,
-                "color": "#CDBFD8"
-              },
-              {
-                "value": 1,
-                "color": "#FF6B8A"
-              }
-            ]
-          }
+          "min": 0
         },
         "overrides": []
       },
@@ -103,10 +91,14 @@
           "values": false
         },
         "graphMode": "none",
-        "textMode": "value_and_name",
+        "textMode": "value",
         "colorMode": "value",
         "orientation": "auto",
-        "showThresholdMarkers": false
+        "showThresholdMarkers": false,
+        "justifyMode": "center",
+        "text": {
+          "valueSize": 40
+        }
       },
       "targets": [
         {
@@ -116,7 +108,7 @@
             "uid": "sprint2-analysis"
           },
           "scenarioId": "csv_content",
-          "csvContent": "\"de 5 riscos\"\n\"1\""
+          "csvContent": "\"Riscos\"\n\"1\""
         }
       ],
       "datasource": {
@@ -144,27 +136,15 @@
       },
       "fieldConfig": {
         "defaults": {
-          "unit": "short",
+          "unit": "suffix: de 5",
           "decimals": 0,
           "noValue": "Sem dados",
           "mappings": [],
           "color": {
-            "mode": "thresholds"
+            "mode": "fixed",
+            "fixedColor": "#FF9F5A"
           },
-          "min": 0,
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "value": null,
-                "color": "#CDBFD8"
-              },
-              {
-                "value": 1,
-                "color": "#FF6B8A"
-              }
-            ]
-          }
+          "min": 0
         },
         "overrides": []
       },
@@ -177,10 +157,14 @@
           "values": false
         },
         "graphMode": "none",
-        "textMode": "value_and_name",
+        "textMode": "value",
         "colorMode": "value",
         "orientation": "auto",
-        "showThresholdMarkers": false
+        "showThresholdMarkers": false,
+        "justifyMode": "center",
+        "text": {
+          "valueSize": 40
+        }
       },
       "targets": [
         {
@@ -190,7 +174,7 @@
             "uid": "sprint2-analysis"
           },
           "scenarioId": "csv_content",
-          "csvContent": "\"de 5 riscos\"\n\"3\""
+          "csvContent": "\"Riscos\"\n\"3\""
         }
       ],
       "datasource": {
@@ -223,27 +207,11 @@
           "noValue": "Sem dados",
           "mappings": [],
           "color": {
-            "mode": "thresholds"
+            "mode": "fixed",
+            "fixedColor": "#FF6B7A"
           },
           "min": 0,
-          "max": 100,
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "value": null,
-                "color": "#4FA3FF"
-              },
-              {
-                "value": 50,
-                "color": "#FFCF5A"
-              },
-              {
-                "value": 80,
-                "color": "#FF6B8A"
-              }
-            ]
-          }
+          "max": 100
         },
         "overrides": []
       },
@@ -259,7 +227,7 @@
         "textMode": "value_and_name",
         "colorMode": "value",
         "orientation": "auto",
-        "showThresholdMarkers": true,
+        "showThresholdMarkers": false,
         "shape": "gauge"
       },
       "targets": [
@@ -277,7 +245,7 @@
         "type": "grafana-testdata-datasource",
         "uid": "sprint2-analysis"
       },
-      "description": "Fonte: analysis/sprint3/analysis.json · counts.residual_risks_high_critical / risks.length × 100. Recorte: checkpoint de 16/11/2026 · n=5. Meta/limiar: Sem limiar definido. Responsável: Operação / Segurança de TI. Decisão: Priorizar o tratamento dos riscos altos e críticos.",
+      "description": "Fonte: analysis/sprint3/analysis.json · counts.residual_risks_high_critical / risks.length × 100. Recorte: checkpoint de 16/11/2026 · n=5. Meta/limiar: Sem limiar definido. Responsável: Operação / Segurança de TI. Decisão: Priorizar o tratamento dos riscos altos e críticos. O destaque rosa identifica a presença de risco residual crítico no registro.",
       "links": [
         {
           "title": "Consultar fontes e localizadores",
@@ -304,7 +272,7 @@
           "mappings": [],
           "color": {
             "mode": "fixed",
-            "fixedColor": "#27D7E7"
+            "fixedColor": "#26D0FF"
           },
           "min": 0
         },
@@ -323,11 +291,11 @@
                     "options": {
                       "Alta": {
                         "text": "Alta",
-                        "color": "#FF6B8A"
+                        "color": "#FF9F5A"
                       },
                       "Média": {
                         "text": "Média",
-                        "color": "#FFCF5A"
+                        "color": "#F5C451"
                       }
                     }
                   }
@@ -399,7 +367,7 @@
           "mappings": [],
           "color": {
             "mode": "fixed",
-            "fixedColor": "#27D7E7"
+            "fixedColor": "#26D0FF"
           },
           "min": 0
         },
@@ -414,7 +382,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "#FF6B8A"
+                  "fixedColor": "#FF9F5A"
                 }
               }
             ]
@@ -429,7 +397,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "#FFCF5A"
+                  "fixedColor": "#F5C451"
                 }
               }
             ]
@@ -487,7 +455,7 @@
         "x": 0,
         "y": 13,
         "w": 12,
-        "h": 7
+        "h": 10
       },
       "fieldConfig": {
         "defaults": {
@@ -497,17 +465,17 @@
           "mappings": [],
           "color": {
             "mode": "fixed",
-            "fixedColor": "#27D7E7"
+            "fixedColor": "#26D0FF"
           },
           "custom": {
-            "minWidth": 40,
+            "minWidth": 86,
             "align": "auto",
-            "wrapText": true,
+            "wrapText": false,
             "wrapHeaderText": true,
             "cellOptions": {
               "type": "auto"
             },
-            "inspect": false
+            "inspect": true
           }
         },
         "overrides": [
@@ -667,7 +635,7 @@
       },
       "options": {
         "showHeader": true,
-        "cellHeight": "sm",
+        "cellHeight": "md",
         "footer": {
           "show": false
         }
@@ -680,7 +648,7 @@
             "uid": "sprint2-analysis"
           },
           "scenarioId": "csv_content",
-          "csvContent": "\"P ↓ / I →\",\"1\",\"2\",\"3\",\"4\",\"5\",\"Estilo I=1\",\"Estilo I=2\",\"Estilo I=3\",\"Estilo I=4\",\"Estilo I=5\"\n\"P 5\",\"—\",\"—\",\"—\",\"—\",\"—\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\"\n\"P 4\",\"—\",\"—\",\"—\",\"—\",\"R-01\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#1C1027\"\",\"\"backgroundColor\"\":\"\"#FF6B8A\"\",\"\"fontWeight\"\":600}\"\n\"P 3\",\"—\",\"—\",\"—\",\"R-03 / R-04\",\"R-02\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#1C1027\"\",\"\"backgroundColor\"\":\"\"#FF6B8A\"\",\"\"fontWeight\"\":600}\",\"{\"\"color\"\":\"\"#1C1027\"\",\"\"backgroundColor\"\":\"\"#FF6B8A\"\",\"\"fontWeight\"\":600}\"\n\"P 2\",\"—\",\"—\",\"—\",\"R-05\",\"—\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#1C1027\"\",\"\"backgroundColor\"\":\"\"#FFCF5A\"\",\"\"fontWeight\"\":600}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\"\n\"P 1\",\"—\",\"—\",\"—\",\"—\",\"—\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\""
+          "csvContent": "\"P ↓ / I →\",\"1\",\"2\",\"3\",\"4\",\"5\",\"Estilo I=1\",\"Estilo I=2\",\"Estilo I=3\",\"Estilo I=4\",\"Estilo I=5\"\n\"P 5\",\"—\",\"—\",\"—\",\"—\",\"—\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\"\n\"P 4\",\"—\",\"—\",\"—\",\"—\",\"R-01\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#0B1220\"\",\"\"backgroundColor\"\":\"\"#FF6B7A\"\",\"\"fontWeight\"\":600}\"\n\"P 3\",\"—\",\"—\",\"—\",\"R-03 / R-04\",\"R-02\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#0B1220\"\",\"\"backgroundColor\"\":\"\"#FF9F5A\"\",\"\"fontWeight\"\":600}\",\"{\"\"color\"\":\"\"#0B1220\"\",\"\"backgroundColor\"\":\"\"#FF9F5A\"\",\"\"fontWeight\"\":600}\"\n\"P 2\",\"—\",\"—\",\"—\",\"R-05\",\"—\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#0B1220\"\",\"\"backgroundColor\"\":\"\"#F5C451\"\",\"\"fontWeight\"\":600}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\"\n\"P 1\",\"—\",\"—\",\"—\",\"—\",\"—\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\""
         }
       ],
       "datasource": {
@@ -704,7 +672,7 @@
         "x": 12,
         "y": 13,
         "w": 12,
-        "h": 7
+        "h": 10
       },
       "fieldConfig": {
         "defaults": {
@@ -714,17 +682,17 @@
           "mappings": [],
           "color": {
             "mode": "fixed",
-            "fixedColor": "#27D7E7"
+            "fixedColor": "#26D0FF"
           },
           "custom": {
-            "minWidth": 40,
+            "minWidth": 86,
             "align": "auto",
-            "wrapText": true,
+            "wrapText": false,
             "wrapHeaderText": true,
             "cellOptions": {
               "type": "auto"
             },
-            "inspect": false
+            "inspect": true
           }
         },
         "overrides": [
@@ -884,7 +852,7 @@
       },
       "options": {
         "showHeader": true,
-        "cellHeight": "sm",
+        "cellHeight": "md",
         "footer": {
           "show": false
         }
@@ -897,7 +865,7 @@
             "uid": "sprint2-analysis"
           },
           "scenarioId": "csv_content",
-          "csvContent": "\"P ↓ / I →\",\"1\",\"2\",\"3\",\"4\",\"5\",\"Estilo I=1\",\"Estilo I=2\",\"Estilo I=3\",\"Estilo I=4\",\"Estilo I=5\"\n\"P 5\",\"—\",\"—\",\"—\",\"—\",\"—\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\"\n\"P 4\",\"—\",\"—\",\"—\",\"—\",\"R-01\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#1C1027\"\",\"\"backgroundColor\"\":\"\"#FF6B8A\"\",\"\"fontWeight\"\":600}\"\n\"P 3\",\"—\",\"—\",\"—\",\"R-03 / R-04\",\"R-02\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#1C1027\"\",\"\"backgroundColor\"\":\"\"#FF6B8A\"\",\"\"fontWeight\"\":600}\",\"{\"\"color\"\":\"\"#1C1027\"\",\"\"backgroundColor\"\":\"\"#FF6B8A\"\",\"\"fontWeight\"\":600}\"\n\"P 2\",\"—\",\"—\",\"—\",\"R-05\",\"—\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#1C1027\"\",\"\"backgroundColor\"\":\"\"#FFCF5A\"\",\"\"fontWeight\"\":600}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\"\n\"P 1\",\"—\",\"—\",\"—\",\"—\",\"—\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\""
+          "csvContent": "\"P ↓ / I →\",\"1\",\"2\",\"3\",\"4\",\"5\",\"Estilo I=1\",\"Estilo I=2\",\"Estilo I=3\",\"Estilo I=4\",\"Estilo I=5\"\n\"P 5\",\"—\",\"—\",\"—\",\"—\",\"—\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\"\n\"P 4\",\"—\",\"—\",\"—\",\"—\",\"R-01\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#0B1220\"\",\"\"backgroundColor\"\":\"\"#FF6B7A\"\",\"\"fontWeight\"\":600}\"\n\"P 3\",\"—\",\"—\",\"—\",\"R-03 / R-04\",\"R-02\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#0B1220\"\",\"\"backgroundColor\"\":\"\"#FF9F5A\"\",\"\"fontWeight\"\":600}\",\"{\"\"color\"\":\"\"#0B1220\"\",\"\"backgroundColor\"\":\"\"#FF9F5A\"\",\"\"fontWeight\"\":600}\"\n\"P 2\",\"—\",\"—\",\"—\",\"R-05\",\"—\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#0B1220\"\",\"\"backgroundColor\"\":\"\"#F5C451\"\",\"\"fontWeight\"\":600}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\"\n\"P 1\",\"—\",\"—\",\"—\",\"—\",\"—\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\""
         }
       ],
       "datasource": {
@@ -919,9 +887,9 @@
       "type": "table",
       "gridPos": {
         "x": 0,
-        "y": 20,
+        "y": 23,
         "w": 24,
-        "h": 9
+        "h": 16
       },
       "fieldConfig": {
         "defaults": {
@@ -931,17 +899,17 @@
           "mappings": [],
           "color": {
             "mode": "fixed",
-            "fixedColor": "#27D7E7"
+            "fixedColor": "#26D0FF"
           },
           "custom": {
-            "minWidth": 40,
+            "minWidth": 86,
             "align": "auto",
-            "wrapText": true,
+            "wrapText": false,
             "wrapHeaderText": true,
             "cellOptions": {
               "type": "auto"
             },
-            "inspect": false
+            "inspect": true
           }
         },
         "overrides": [
@@ -1055,19 +1023,19 @@
                     "options": {
                       "Crítico": {
                         "text": "Crítico",
-                        "color": "#FF6B8A"
+                        "color": "#FF6B7A"
                       },
                       "Alto": {
                         "text": "Alto",
-                        "color": "#FF6B8A"
+                        "color": "#FF9F5A"
                       },
                       "Moderado": {
                         "text": "Moderado",
-                        "color": "#FFCF5A"
+                        "color": "#F5C451"
                       },
                       "Baixo": {
                         "text": "Baixo",
-                        "color": "#2B7FFF"
+                        "color": "#5B8CFF"
                       }
                     }
                   }
@@ -1080,12 +1048,100 @@
                 }
               }
             ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ID"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 82
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Ativo"
+            },
+            "properties": [
+              {
+                "id": "custom.wrapText",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Responsável"
+            },
+            "properties": [
+              {
+                "id": "custom.wrapText",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Tratamento"
+            },
+            "properties": [
+              {
+                "id": "custom.wrapText",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Impacto"
+            },
+            "properties": [
+              {
+                "id": "custom.wrapText",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Justificativa residual"
+            },
+            "properties": [
+              {
+                "id": "custom.wrapText",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Evidências"
+            },
+            "properties": [
+              {
+                "id": "custom.wrapText",
+                "value": true
+              },
+              {
+                "id": "custom.width",
+                "value": 190
+              }
+            ]
           }
         ]
       },
       "options": {
         "showHeader": true,
-        "cellHeight": "sm",
+        "cellHeight": "md",
         "footer": {
           "show": false
         }
@@ -1121,7 +1177,7 @@
       "collapsed": true,
       "gridPos": {
         "x": 0,
-        "y": 29,
+        "y": 39,
         "w": 24,
         "h": 1
       },
@@ -1136,7 +1192,7 @@
           },
           "gridPos": {
             "x": 0,
-            "y": 30,
+            "y": 40,
             "w": 24,
             "h": 11
           },
@@ -1159,14 +1215,14 @@
               "unit": "short",
               "decimals": 0,
               "custom": {
-                "minWidth": 50,
+                "minWidth": 86,
                 "align": "auto",
-                "wrapText": true,
+                "wrapText": false,
                 "wrapHeaderText": true,
                 "cellOptions": {
                   "type": "auto"
                 },
-                "inspect": false
+                "inspect": true
               }
             },
             "overrides": [
@@ -1217,12 +1273,60 @@
                     "value": 430
                   }
                 ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "ID"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 82
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Ativo"
+                },
+                "properties": [
+                  {
+                    "id": "custom.wrapText",
+                    "value": true
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Achado"
+                },
+                "properties": [
+                  {
+                    "id": "custom.wrapText",
+                    "value": true
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Situação atual"
+                },
+                "properties": [
+                  {
+                    "id": "custom.wrapText",
+                    "value": true
+                  }
+                ]
               }
             ]
           },
           "options": {
             "showHeader": true,
-            "cellHeight": "sm",
+            "cellHeight": "md",
             "footer": {
               "show": false
             }
