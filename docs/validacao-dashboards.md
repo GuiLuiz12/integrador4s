@@ -3,7 +3,22 @@
 Verificação com Grafana 13.2.1, Prometheus, Loki e os CSVs provisionados. As capturas usam o intervalo de 02/12/2026 19:17:19 a 02/12/2026 20:17:19 (America/Sao_Paulo).
 A prévia da branch usou uma instância temporária de Grafana em 127.0.0.1:3301 e as fontes de monitoramento do laboratório em execução.
 
-## Resultados
+## Revisão visual do guia CyPark
+
+A revisão passou nos 40 testes da aplicação e nos 37 testes de evidência. O build, a configuração do Compose e os testes de regras do Prometheus também passaram. A janela de apresentação foi repetida para comparar diretamente os resultados.
+
+| Conferência | Resultado da revisão |
+|---|---|
+| Consultas | 47 consultas CSV, 32 consultas PromQL e 3 consultas LogQL executadas. |
+| Navegação | 113 referências verificadas e 10 navegações preservando o período e os filtros. |
+| Captura | 85 PNGs gerados no ensaio completo, com cinco panoramas entregues para apresentação. |
+| Janela sem coleta | Dados operacionais vazios e 47 consultas históricas com o conteúdo preservado. |
+| CPU e memória | As duas ordenações coincidiram com a seleção independente de oito dos dez ativos. O filtro de API retornou API e host. |
+| Eventos | 245 autenticações e 3.838 acessos, todos HTTP 200. A exportação paginada confirmou os totais do painel nessa janela. |
+
+As [convenções visuais](estilo-dashboards.md#verificação-na-janela-de-apresentação) registram as cores, as regras de leitura e o contraste medido.
+
+## Entrega funcional inicial
 
 | Verificação | Resultado |
 |---|---|

@@ -7,7 +7,7 @@
     "sprint-3"
   ],
   "schemaVersion": 39,
-  "version": 5,
+  "version": 6,
   "editable": false,
   "timezone": "America/Sao_Paulo",
   "refresh": "15s",
@@ -39,14 +39,14 @@
                 "match": "null",
                 "result": {
                   "text": "Sem dados",
-                  "color": "#8E8E8E"
+                  "color": "#CDBFD8"
                 }
               }
             }
           ],
           "color": {
             "mode": "fixed",
-            "fixedColor": "#00E5E5"
+            "fixedColor": "#27D7E7"
           }
         },
         "overrides": []
@@ -59,13 +59,54 @@
       "transparent": true
     },
     {
+      "id": 91,
+      "title": "",
+      "type": "text",
+      "gridPos": {
+        "x": 0,
+        "y": 2,
+        "w": 24,
+        "h": 2
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 2,
+          "noValue": "Sem dados",
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Sem dados",
+                  "color": "#CDBFD8"
+                }
+              }
+            }
+          ],
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#27D7E7"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "mode": "markdown",
+        "content": "### Jornada clínica"
+      },
+      "targets": [],
+      "transparent": true
+    },
+    {
       "id": 436,
       "title": "Estado da jornada clínica",
       "type": "stat",
       "gridPos": {
         "x": 0,
-        "y": 2,
-        "w": 8,
+        "y": 4,
+        "w": 10,
         "h": 6
       },
       "fieldConfig": {
@@ -80,14 +121,14 @@
                 "match": "null",
                 "result": {
                   "text": "Sem dados",
-                  "color": "#8E8E8E"
+                  "color": "#CDBFD8"
                 }
               }
             }
           ],
           "color": {
             "mode": "fixed",
-            "fixedColor": "#00E5E5"
+            "fixedColor": "#27D7E7"
           }
         },
         "overrides": [
@@ -105,11 +146,11 @@
                     "options": {
                       "0": {
                         "text": "Indisponível",
-                        "color": "#F2495C"
+                        "color": "#FF6B8A"
                       },
                       "1": {
                         "text": "Disponível",
-                        "color": "#73BF69"
+                        "color": "#66E28F"
                       }
                     }
                   }
@@ -240,14 +281,369 @@
       ]
     },
     {
+      "id": 101,
+      "title": "Latência p95 · consultas bem-sucedidas",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 10,
+        "y": 4,
+        "w": 14,
+        "h": 6
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms",
+          "decimals": 0,
+          "noValue": "Sem dados",
+          "mappings": [],
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#27D7E7"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "fillOpacity": 7,
+            "gradientMode": "opacity",
+            "showPoints": "never",
+            "spanNulls": false,
+            "insertNulls": false,
+            "axisPlacement": "auto",
+            "axisColorMode": "text",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "thresholdsStyle": {
+              "mode": "dashed"
+            },
+            "axisSoftMin": 0,
+            "axisSoftMax": 550
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "value": null,
+                "color": "transparent"
+              },
+              {
+                "value": 500,
+                "color": "#FFCF5A"
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "tooltip": {
+          "mode": "multi"
+        },
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "calcs": []
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "1000 * histogram_quantile(0.95, sum by(le) (rate(clinical_request_duration_seconds_bucket{route=\"/prontuarios/:id\",traffic=\"clinical\"}[5m]))) and on() (sum(rate(clinical_request_duration_seconds_count{route=\"/prontuarios/:id\",traffic=\"clinical\"}[5m])) > 0)",
+          "legendFormat": "p95",
+          "range": true,
+          "instant": false
+        }
+      ],
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "description": "Operação no período selecionado. Lacunas preservadas; ausência de dados não representa normalidade. Fonte: Prometheus · clinical_request_duration_seconds_bucket e count, rota de prontuários e tráfego clínico HTTP 200. Recorte: período selecionado, coleta a cada 15 s. Meta/limiar: ≤500 ms. Responsável: Operação de TI. Decisão: Avaliar atraso junto com erros.",
+      "links": [
+        {
+          "title": "Consultar fontes e localizadores",
+          "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
+          "targetBlank": false
+        }
+      ]
+    },
+    {
+      "id": 103,
+      "title": "Vazão clínica · janela de 5 min",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 10,
+        "w": 12,
+        "h": 7
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "decimals": 2,
+          "noValue": "Sem dados",
+          "mappings": [],
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#27D7E7"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "fillOpacity": 12,
+            "gradientMode": "opacity",
+            "showPoints": "never",
+            "spanNulls": false,
+            "insertNulls": false,
+            "axisPlacement": "auto",
+            "axisColorMode": "text",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            },
+            "axisSoftMin": 0,
+            "axisSoftMax": 1
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "tooltip": {
+          "mode": "multi"
+        },
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true,
+          "calcs": [
+            "mean",
+            "lastNotNull"
+          ]
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum(rate(clinical_requests_total{route=\"/prontuarios/:id\",traffic=\"clinical\"}[5m]))",
+          "legendFormat": "Consultas/s",
+          "range": true,
+          "instant": false
+        }
+      ],
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "description": "Operação no período selecionado. Lacunas preservadas; ausência de dados não representa normalidade. Fonte: Prometheus · clinical_requests_total · taxa de respostas da rota clínica em 5 min. Recorte: período selecionado, coleta a cada 15 s. Meta/limiar: Sem limiar definido. Responsável: Operação de TI. Decisão: Comparar a média e o valor mais recente da vazão clínica.",
+      "links": [
+        {
+          "title": "Consultar fontes e localizadores",
+          "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
+          "targetBlank": false
+        }
+      ]
+    },
+    {
+      "id": 102,
+      "title": "Erros e indisponibilidade · janela de 5 min",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 10,
+        "w": 12,
+        "h": 7
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "decimals": 2,
+          "noValue": "Sem dados",
+          "mappings": [],
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#27D7E7"
+          },
+          "custom": {
+            "drawStyle": "bars",
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "fillOpacity": 45,
+            "gradientMode": "opacity",
+            "showPoints": "never",
+            "spanNulls": false,
+            "insertNulls": false,
+            "axisPlacement": "auto",
+            "axisColorMode": "text",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            },
+            "stacking": {
+              "mode": "normal",
+              "group": "A"
+            },
+            "axisSoftMin": 0,
+            "axisSoftMax": 1
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Login 503/s"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF8C42"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Consultas 5xx/s"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF6B8A"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "tooltip": {
+          "mode": "multi"
+        },
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true,
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "(sum(rate(clinical_requests_total{route=\"/auth/login\",status=\"503\"}[5m])) or on() (0 * sum(rate(clinical_requests_total{route=\"/auth/login\"}[5m]))))",
+          "legendFormat": "Login 503/s",
+          "range": true,
+          "instant": false
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "expr": "sum(rate(clinical_requests_total{route=\"/prontuarios/:id\",traffic=\"clinical\",status=~\"5..\"}[5m]))",
+          "legendFormat": "Consultas 5xx/s",
+          "range": true,
+          "instant": false
+        }
+      ],
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "description": "Operação no período selecionado. Lacunas preservadas; ausência de dados não representa normalidade. Fonte: Prometheus · clinical_requests_total · taxas de login 503 e de consultas 5xx em respostas/s. Recorte: período selecionado, coleta a cada 15 s. Meta/limiar: Sem limiar definido. Responsável: Operação de TI. Decisão: Localizar a operação afetada e verificar o percentual de erros no detalhe.",
+      "links": [
+        {
+          "title": "Ver percentual de 5xx e meta",
+          "url": "/d/cypark-infra?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-104",
+          "targetBlank": false
+        },
+        {
+          "title": "Consultar fontes e localizadores",
+          "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
+          "targetBlank": false
+        }
+      ]
+    },
+    {
+      "id": 92,
+      "title": "",
+      "type": "text",
+      "gridPos": {
+        "x": 0,
+        "y": 17,
+        "w": 24,
+        "h": 2
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 2,
+          "noValue": "Sem dados",
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Sem dados",
+                  "color": "#CDBFD8"
+                }
+              }
+            }
+          ],
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#27D7E7"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "mode": "markdown",
+        "content": "### Infraestrutura e capacidade"
+      },
+      "targets": [],
+      "transparent": true
+    },
+    {
       "id": 432,
       "title": "Disco e uptime do host",
       "type": "stat",
       "gridPos": {
-        "x": 8,
-        "y": 2,
-        "w": 8,
-        "h": 6
+        "x": 0,
+        "y": 19,
+        "w": 12,
+        "h": 5
       },
       "fieldConfig": {
         "defaults": {
@@ -261,14 +657,14 @@
                 "match": "null",
                 "result": {
                   "text": "Sem dados",
-                  "color": "#8E8E8E"
+                  "color": "#CDBFD8"
                 }
               }
             }
           ],
           "color": {
             "mode": "fixed",
-            "fixedColor": "#00E5E5"
+            "fixedColor": "#27D7E7"
           }
         },
         "overrides": [
@@ -301,7 +697,12 @@
         "colorMode": "value",
         "graphMode": "none",
         "textMode": "value_and_name",
-        "justifyMode": "center"
+        "justifyMode": "center",
+        "wideLayout": false,
+        "text": {
+          "titleSize": 14,
+          "valueSize": 26
+        }
       },
       "targets": [
         {
@@ -345,10 +746,10 @@
       "title": "Cobertura dos alvos",
       "type": "stat",
       "gridPos": {
-        "x": 16,
-        "y": 2,
-        "w": 8,
-        "h": 6
+        "x": 12,
+        "y": 19,
+        "w": 12,
+        "h": 5
       },
       "fieldConfig": {
         "defaults": {
@@ -362,14 +763,14 @@
                 "match": "null",
                 "result": {
                   "text": "Sem dados",
-                  "color": "#8E8E8E"
+                  "color": "#CDBFD8"
                 }
               }
             }
           ],
           "color": {
             "mode": "fixed",
-            "fixedColor": "#00E5E5"
+            "fixedColor": "#27D7E7"
           },
           "links": [
             {
@@ -481,272 +882,55 @@
       ]
     },
     {
-      "id": 101,
-      "title": "Latência p95 · consultas bem-sucedidas",
-      "type": "timeseries",
-      "gridPos": {
-        "x": 0,
-        "y": 8,
-        "w": 12,
-        "h": 7
-      },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "ms",
-          "decimals": 2,
-          "noValue": "Sem dados",
-          "mappings": [],
-          "color": {
-            "mode": "fixed",
-            "fixedColor": "#00E5E5"
-          },
-          "custom": {
-            "drawStyle": "line",
-            "lineInterpolation": "linear",
-            "lineWidth": 2,
-            "fillOpacity": 7,
-            "gradientMode": "opacity",
-            "showPoints": "never",
-            "spanNulls": false,
-            "insertNulls": false,
-            "axisPlacement": "auto",
-            "axisColorMode": "text",
-            "hideFrom": {
-              "legend": false,
-              "tooltip": false,
-              "viz": false
-            },
-            "thresholdsStyle": {
-              "mode": "line"
-            }
-          },
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "value": null,
-                "color": "#73BF69"
-              },
-              {
-                "value": 500,
-                "color": "#FADE2A"
-              }
-            ]
-          }
-        },
-        "overrides": []
-      },
-      "options": {
-        "tooltip": {
-          "mode": "multi"
-        },
-        "legend": {
-          "displayMode": "list",
-          "placement": "bottom",
-          "calcs": []
-        }
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "datasource": {
-            "type": "prometheus",
-            "uid": "prometheus"
-          },
-          "expr": "1000 * histogram_quantile(0.95, sum by(le) (rate(clinical_request_duration_seconds_bucket{route=\"/prontuarios/:id\",traffic=\"clinical\"}[5m]))) and on() (sum(rate(clinical_request_duration_seconds_count{route=\"/prontuarios/:id\",traffic=\"clinical\"}[5m])) > 0)",
-          "legendFormat": "p95",
-          "range": true,
-          "instant": false
-        }
-      ],
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
-      "description": "Operação no período selecionado. Lacunas preservadas; ausência de dados não representa normalidade. Fonte: Prometheus · clinical_request_duration_seconds_bucket e count, rota de prontuários e tráfego clínico HTTP 200. Recorte: período selecionado, coleta a cada 15 s. Meta/limiar: ≤500 ms. Responsável: Operação de TI. Decisão: Avaliar atraso junto com erros.",
-      "links": [
-        {
-          "title": "Consultar fontes e localizadores",
-          "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
-          "targetBlank": false
-        }
-      ]
-    },
-    {
-      "id": 103,
-      "title": "Vazão e erros · janela de 5 min",
-      "type": "timeseries",
-      "gridPos": {
-        "x": 12,
-        "y": 8,
-        "w": 12,
-        "h": 7
-      },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "reqps",
-          "decimals": 2,
-          "noValue": "Sem dados",
-          "mappings": [],
-          "color": {
-            "mode": "fixed",
-            "fixedColor": "#00E5E5"
-          },
-          "custom": {
-            "drawStyle": "line",
-            "lineInterpolation": "linear",
-            "lineWidth": 2,
-            "fillOpacity": 7,
-            "gradientMode": "opacity",
-            "showPoints": "never",
-            "spanNulls": false,
-            "insertNulls": false,
-            "axisPlacement": "auto",
-            "axisColorMode": "text",
-            "hideFrom": {
-              "legend": false,
-              "tooltip": false,
-              "viz": false
-            },
-            "thresholdsStyle": {
-              "mode": "off"
-            }
-          }
-        },
-        "overrides": [
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Erros clínicos 5xx"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "percent"
-              },
-              {
-                "id": "color",
-                "value": {
-                  "mode": "fixed",
-                  "fixedColor": "#F2495C"
-                }
-              },
-              {
-                "id": "custom.axisPlacement",
-                "value": "right"
-              }
-            ]
-          }
-        ]
-      },
-      "options": {
-        "tooltip": {
-          "mode": "multi"
-        },
-        "legend": {
-          "displayMode": "list",
-          "placement": "bottom",
-          "calcs": []
-        }
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "datasource": {
-            "type": "prometheus",
-            "uid": "prometheus"
-          },
-          "expr": "sum(rate(clinical_requests_total{route=\"/prontuarios/:id\",traffic=\"clinical\"}[5m]))",
-          "legendFormat": "Consultas/s",
-          "range": true,
-          "instant": false
-        },
-        {
-          "refId": "B",
-          "datasource": {
-            "type": "prometheus",
-            "uid": "prometheus"
-          },
-          "expr": "(sum(rate(clinical_requests_total{route=\"/auth/login\",status=\"503\"}[5m])) or on() (0 * sum(rate(clinical_requests_total{route=\"/auth/login\"}[5m]))))",
-          "legendFormat": "Login 503/s",
-          "range": true,
-          "instant": false
-        },
-        {
-          "refId": "C",
-          "datasource": {
-            "type": "prometheus",
-            "uid": "prometheus"
-          },
-          "expr": "100 * sum(rate(clinical_requests_total{route=\"/prontuarios/:id\",traffic=\"clinical\",status=~\"5..\"}[5m])) / (sum(rate(clinical_requests_total{route=\"/prontuarios/:id\",traffic=\"clinical\"}[5m])) > 0)",
-          "legendFormat": "Erros clínicos 5xx",
-          "range": true,
-          "instant": false
-        }
-      ],
-      "datasource": {
-        "type": "prometheus",
-        "uid": "prometheus"
-      },
-      "description": "Operação no período selecionado. Lacunas preservadas; ausência de dados não representa normalidade. Fonte: Prometheus · clinical_requests_total · taxas por rota e status. Recorte: período selecionado, coleta a cada 15 s. Meta/limiar: erros clínicos <1%. Responsável: Operação de TI. Decisão: Conferir rota e percentual de 5xx quando houver tráfego.",
-      "links": [
-        {
-          "title": "Consultar fontes e localizadores",
-          "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
-          "targetBlank": false
-        }
-      ]
-    },
-    {
       "id": 430,
-      "title": "CPU por ativo",
-      "type": "timeseries",
+      "title": "CPU por ativo · top 8 atual",
+      "type": "barchart",
       "gridPos": {
         "x": 0,
-        "y": 15,
+        "y": 24,
         "w": 12,
-        "h": 7
+        "h": 8
       },
       "fieldConfig": {
         "defaults": {
           "unit": "percent",
-          "decimals": 2,
+          "decimals": 1,
           "noValue": "Sem dados",
-          "mappings": [],
-          "color": {
-            "mode": "fixed",
-            "fixedColor": "#00E5E5"
-          },
-          "custom": {
-            "drawStyle": "line",
-            "lineInterpolation": "linear",
-            "lineWidth": 2,
-            "fillOpacity": 7,
-            "gradientMode": "opacity",
-            "showPoints": "never",
-            "spanNulls": false,
-            "insertNulls": false,
-            "axisPlacement": "auto",
-            "axisColorMode": "text",
-            "hideFrom": {
-              "legend": false,
-              "tooltip": false,
-              "viz": false
-            },
-            "thresholdsStyle": {
-              "mode": "line"
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Sem dados",
+                  "color": "#CDBFD8"
+                }
+              }
             }
+          ],
+          "color": {
+            "mode": "thresholds"
           },
+          "min": 0,
+          "max": 100,
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
                 "value": null,
-                "color": "#73BF69"
+                "color": "#4FA3FF"
               },
               {
-                "value": 80,
-                "color": "#FADE2A"
+                "value": 25,
+                "color": "#27D7E7"
+              },
+              {
+                "value": 50,
+                "color": "#8B5CF6"
+              },
+              {
+                "value": 80.00000000000001,
+                "color": "#FF6B8A"
               }
             ]
           }
@@ -754,44 +938,60 @@
         "overrides": []
       },
       "options": {
-        "tooltip": {
-          "mode": "multi"
-        },
+        "orientation": "horizontal",
+        "xField": "Ativo",
+        "colorByField": "Uso",
+        "showValue": "always",
         "legend": {
-          "displayMode": "list",
-          "placement": "bottom",
-          "calcs": []
+          "showLegend": false
+        },
+        "tooltip": {
+          "mode": "single"
         }
       },
       "targets": [
         {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
           "refId": "A",
-          "datasource": {
-            "type": "prometheus",
-            "uid": "prometheus"
-          },
-          "expr": "100 * (sum by (container_label_com_docker_compose_service) (rate(container_cpu_usage_seconds_total{container_label_com_docker_compose_project=\"governanca-saude\",container_label_com_docker_compose_service=~\"${servico:regex}\"}[5m]) and on(id,instance) (container_last_seen{container_label_com_docker_compose_project=\"governanca-saude\",container_label_com_docker_compose_service=~\"${servico:regex}\"} > (time() - 60)))) / (sum by (container_label_com_docker_compose_service) ((container_spec_cpu_quota{container_label_com_docker_compose_project=\"governanca-saude\",container_label_com_docker_compose_service=~\"${servico:regex}\"} / container_spec_cpu_period{container_label_com_docker_compose_project=\"governanca-saude\",container_label_com_docker_compose_service=~\"${servico:regex}\"}) and on(id,instance) (container_last_seen{container_label_com_docker_compose_project=\"governanca-saude\",container_label_com_docker_compose_service=~\"${servico:regex}\"} > (time() - 60))) > 0)",
-          "legendFormat": "{{container_label_com_docker_compose_service}}",
-          "range": true,
-          "instant": false
-        },
-        {
-          "refId": "B",
-          "datasource": {
-            "type": "prometheus",
-            "uid": "prometheus"
-          },
-          "expr": "100 * (1 - avg(rate(node_cpu_seconds_total{mode=\"idle\"}[5m])))",
-          "legendFormat": "Host",
-          "range": true,
-          "instant": false
+          "expr": "sort_desc(topk(8, max by (ativo) (label_join((100 * (sum by (container_label_com_docker_compose_service) (rate(container_cpu_usage_seconds_total{container_label_com_docker_compose_project=\"governanca-saude\",container_label_com_docker_compose_service=~\"${servico:regex}\"}[5m]) and on(id,instance) (container_last_seen{container_label_com_docker_compose_project=\"governanca-saude\",container_label_com_docker_compose_service=~\"${servico:regex}\"} > (time() - 60)))) / (sum by (container_label_com_docker_compose_service) ((container_spec_cpu_quota{container_label_com_docker_compose_project=\"governanca-saude\",container_label_com_docker_compose_service=~\"${servico:regex}\"} / container_spec_cpu_period{container_label_com_docker_compose_project=\"governanca-saude\",container_label_com_docker_compose_service=~\"${servico:regex}\"}) and on(id,instance) (container_last_seen{container_label_com_docker_compose_project=\"governanca-saude\",container_label_com_docker_compose_service=~\"${servico:regex}\"} > (time() - 60))) > 0)), \"ativo\", \"\", \"container_label_com_docker_compose_service\") or label_replace((100 * (1 - avg(rate(node_cpu_seconds_total{mode=\"idle\"}[5m])))), \"ativo\", \"Host\", \"\", \"\"))))",
+          "instant": true,
+          "range": false,
+          "format": "table"
         }
       ],
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
       },
-      "description": "Operação no período selecionado. Lacunas preservadas; ausência de dados não representa normalidade. Fonte: Prometheus · cAdvisor · uso / quota dos contêineres ativos e node_cpu_seconds_total. Recorte: período selecionado, coleta a cada 15 s. Meta/limiar: 80%. Responsável: Operação de TI. Decisão: Investigar saturação do ativo.",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "renameByName": {
+              "ativo": "Ativo",
+              "Value": "Uso"
+            }
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "sort": [
+              {
+                "field": "Uso",
+                "desc": true
+              }
+            ]
+          }
+        }
+      ],
+      "description": "Fonte: Prometheus · cAdvisor · uso / quota dos contêineres ativos e node_cpu_seconds_total. Recorte: período selecionado, coleta a cada 15 s. Meta/limiar: 80%. Responsável: Operação de TI. Decisão: Investigar saturação do ativo.",
       "links": [
         {
           "title": "Consultar fontes e localizadores",
@@ -802,54 +1002,54 @@
     },
     {
       "id": 431,
-      "title": "Memória por ativo",
-      "type": "timeseries",
+      "title": "Memória por ativo · top 8 atual",
+      "type": "barchart",
       "gridPos": {
         "x": 12,
-        "y": 15,
+        "y": 24,
         "w": 12,
-        "h": 7
+        "h": 8
       },
       "fieldConfig": {
         "defaults": {
           "unit": "percent",
-          "decimals": 2,
+          "decimals": 1,
           "noValue": "Sem dados",
-          "mappings": [],
-          "color": {
-            "mode": "fixed",
-            "fixedColor": "#00E5E5"
-          },
-          "custom": {
-            "drawStyle": "line",
-            "lineInterpolation": "linear",
-            "lineWidth": 2,
-            "fillOpacity": 7,
-            "gradientMode": "opacity",
-            "showPoints": "never",
-            "spanNulls": false,
-            "insertNulls": false,
-            "axisPlacement": "auto",
-            "axisColorMode": "text",
-            "hideFrom": {
-              "legend": false,
-              "tooltip": false,
-              "viz": false
-            },
-            "thresholdsStyle": {
-              "mode": "line"
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Sem dados",
+                  "color": "#CDBFD8"
+                }
+              }
             }
+          ],
+          "color": {
+            "mode": "thresholds"
           },
+          "min": 0,
+          "max": 100,
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
                 "value": null,
-                "color": "#73BF69"
+                "color": "#4FA3FF"
               },
               {
-                "value": 80,
-                "color": "#FADE2A"
+                "value": 25,
+                "color": "#27D7E7"
+              },
+              {
+                "value": 50,
+                "color": "#8B5CF6"
+              },
+              {
+                "value": 80.00000000000001,
+                "color": "#FF6B8A"
               }
             ]
           }
@@ -857,44 +1057,60 @@
         "overrides": []
       },
       "options": {
-        "tooltip": {
-          "mode": "multi"
-        },
+        "orientation": "horizontal",
+        "xField": "Ativo",
+        "colorByField": "Uso",
+        "showValue": "always",
         "legend": {
-          "displayMode": "list",
-          "placement": "bottom",
-          "calcs": []
+          "showLegend": false
+        },
+        "tooltip": {
+          "mode": "single"
         }
       },
       "targets": [
         {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
           "refId": "A",
-          "datasource": {
-            "type": "prometheus",
-            "uid": "prometheus"
-          },
-          "expr": "100 * (sum by (container_label_com_docker_compose_service) (container_memory_working_set_bytes{container_label_com_docker_compose_project=\"governanca-saude\",container_label_com_docker_compose_service=~\"${servico:regex}\"} and on(id,instance) (container_last_seen{container_label_com_docker_compose_project=\"governanca-saude\",container_label_com_docker_compose_service=~\"${servico:regex}\"} > (time() - 60)))) / (sum by (container_label_com_docker_compose_service) (container_spec_memory_limit_bytes{container_label_com_docker_compose_project=\"governanca-saude\",container_label_com_docker_compose_service=~\"${servico:regex}\"} and on(id,instance) (container_last_seen{container_label_com_docker_compose_project=\"governanca-saude\",container_label_com_docker_compose_service=~\"${servico:regex}\"} > (time() - 60))) > 0)",
-          "legendFormat": "{{container_label_com_docker_compose_service}}",
-          "range": true,
-          "instant": false
-        },
-        {
-          "refId": "B",
-          "datasource": {
-            "type": "prometheus",
-            "uid": "prometheus"
-          },
-          "expr": "100 * (1 - node_memory_MemAvailable_bytes / (node_memory_MemTotal_bytes > 0))",
-          "legendFormat": "Host",
-          "range": true,
-          "instant": false
+          "expr": "sort_desc(topk(8, max by (ativo) (label_join((100 * (sum by (container_label_com_docker_compose_service) (container_memory_working_set_bytes{container_label_com_docker_compose_project=\"governanca-saude\",container_label_com_docker_compose_service=~\"${servico:regex}\"} and on(id,instance) (container_last_seen{container_label_com_docker_compose_project=\"governanca-saude\",container_label_com_docker_compose_service=~\"${servico:regex}\"} > (time() - 60)))) / (sum by (container_label_com_docker_compose_service) (container_spec_memory_limit_bytes{container_label_com_docker_compose_project=\"governanca-saude\",container_label_com_docker_compose_service=~\"${servico:regex}\"} and on(id,instance) (container_last_seen{container_label_com_docker_compose_project=\"governanca-saude\",container_label_com_docker_compose_service=~\"${servico:regex}\"} > (time() - 60))) > 0)), \"ativo\", \"\", \"container_label_com_docker_compose_service\") or label_replace((100 * (1 - node_memory_MemAvailable_bytes / (node_memory_MemTotal_bytes > 0))), \"ativo\", \"Host\", \"\", \"\"))))",
+          "instant": true,
+          "range": false,
+          "format": "table"
         }
       ],
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
       },
-      "description": "Operação no período selecionado. Lacunas preservadas; ausência de dados não representa normalidade. Fonte: Prometheus · cAdvisor · working set / limite dos contêineres ativos e node_memory_MemAvailable_bytes / MemTotal. Recorte: período selecionado, coleta a cada 15 s. Meta/limiar: 80%. Responsável: Operação de TI. Decisão: Conferir limite do contêiner e capacidade do host.",
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "renameByName": {
+              "ativo": "Ativo",
+              "Value": "Uso"
+            }
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "sort": [
+              {
+                "field": "Uso",
+                "desc": true
+              }
+            ]
+          }
+        }
+      ],
+      "description": "Fonte: Prometheus · cAdvisor · working set / limite dos contêineres ativos e node_memory_MemAvailable_bytes / MemTotal. Recorte: período selecionado, coleta a cada 15 s. Meta/limiar: 80%. Responsável: Operação de TI. Decisão: Conferir limite do contêiner e capacidade do host.",
       "links": [
         {
           "title": "Consultar fontes e localizadores",
@@ -909,9 +1125,9 @@
       "type": "table",
       "gridPos": {
         "x": 0,
-        "y": 22,
+        "y": 32,
         "w": 24,
-        "h": 10
+        "h": 9
       },
       "fieldConfig": {
         "defaults": {
@@ -921,7 +1137,7 @@
           "mappings": [],
           "color": {
             "mode": "fixed",
-            "fixedColor": "#00E5E5"
+            "fixedColor": "#27D7E7"
           },
           "custom": {
             "minWidth": 40,
@@ -958,6 +1174,30 @@
                 "value": 185
               }
             ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Estilo do pico"
+            },
+            "properties": [
+              {
+                "id": "custom.hidden",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Exp. · pico"
+            },
+            "properties": [
+              {
+                "id": "custom.styleField",
+                "value": "Estilo do pico"
+              }
+            ]
           }
         ]
       },
@@ -976,7 +1216,7 @@
             "uid": "sprint2-analysis"
           },
           "scenarioId": "csv_content",
-          "csvContent": "\"Métrica\",\"Unidade\",\"Base · média\",\"Base · pico\",\"Base · n\",\"Exp. · média\",\"Exp. · pico\",\"Exp. · n\",\"Fontes\"\n\"CPU APP-01\",\"% do limite de 1 CPU\",\"2.57\",\"2.75\",\"120\",\"2.6\",\"3.58\",\"241\",\"B02, B03, E02, E03\"\n\"Memória APP-01\",\"% de 768 MiB\",\"14.05\",\"14.25\",\"81\",\"22.67\",\"23.91\",\"158\",\"B02, B03, E02, E03\"\n\"CPU DB-01\",\"% do limite de 1 CPU\",\"1.4\",\"1.46\",\"120\",\"1.43\",\"1.8\",\"241\",\"B02, B03, E02, E03\"\n\"Memória DB-01\",\"% de 1.536 MiB\",\"1.93\",\"2.18\",\"80\",\"2.78\",\"4.34\",\"160\",\"B02, B03, E02, E03\"\n\"CPU HOST-01\",\"%\",\"6.58\",\"11.96\",\"120\",\"8.33\",\"10.75\",\"241\",\"B02, B03, E02, E03\"\n\"Memória HOST-01\",\"%\",\"21.52\",\"23.78\",\"120\",\"33.09\",\"33.76\",\"241\",\"B02, B03, E02, E03\"\n\"Tráfego APP-01\",\"KiB/s\",\"2.81\",\"2.9\",\"120\",\"3.71\",\"8.5\",\"241\",\"B02, B03, E02, E03\"\n\"Consultas concluídas\",\"respostas/s\",\"1\",\"1\",\"120\",\"1.64\",\"4.99\",\"241\",\"B02, B03, E02, E03\"\n\"Latência p95\",\"ms\",\"9.51\",\"9.53\",\"120\",\"9.5\",\"9.53\",\"241\",\"B02, B03, E02, E03\"\n\"Erros de consulta\",\"%\",\"0\",\"0\",\"120\",\"0.86\",\"11.87\",\"241\",\"B02, B03, E02, E03\"\n\"Disponibilidade assistencial\",\"%\",\"100\",\"100\",\"120\",\"96.58\",\"100\",\"234\",\"B02, B03, E02, E03\""
+          "csvContent": "\"Métrica\",\"Unidade\",\"Base · média\",\"Base · pico\",\"Base · n\",\"Exp. · média\",\"Exp. · pico\",\"Exp. · n\",\"Fontes\",\"Estilo do pico\"\n\"CPU APP-01\",\"% do limite de 1 CPU\",\"2.57\",\"2.75\",\"120\",\"2.6\",\"3.58\",\"241\",\"B02, B03, E02, E03\",\"{\"\"color\"\":\"\"#F2EAF7\"\",\"\"fontWeight\"\":600}\"\n\"Memória APP-01\",\"% de 768 MiB\",\"14.05\",\"14.25\",\"81\",\"22.67\",\"23.91\",\"158\",\"B02, B03, E02, E03\",\"{\"\"color\"\":\"\"#F2EAF7\"\",\"\"fontWeight\"\":600}\"\n\"CPU DB-01\",\"% do limite de 1 CPU\",\"1.4\",\"1.46\",\"120\",\"1.43\",\"1.8\",\"241\",\"B02, B03, E02, E03\",\"{\"\"color\"\":\"\"#F2EAF7\"\",\"\"fontWeight\"\":600}\"\n\"Memória DB-01\",\"% de 1.536 MiB\",\"1.93\",\"2.18\",\"80\",\"2.78\",\"4.34\",\"160\",\"B02, B03, E02, E03\",\"{\"\"color\"\":\"\"#F2EAF7\"\",\"\"fontWeight\"\":600}\"\n\"CPU HOST-01\",\"%\",\"6.58\",\"11.96\",\"120\",\"8.33\",\"10.75\",\"241\",\"B02, B03, E02, E03\",\"{\"\"color\"\":\"\"#F2EAF7\"\",\"\"fontWeight\"\":600}\"\n\"Memória HOST-01\",\"%\",\"21.52\",\"23.78\",\"120\",\"33.09\",\"33.76\",\"241\",\"B02, B03, E02, E03\",\"{\"\"color\"\":\"\"#F2EAF7\"\",\"\"fontWeight\"\":600}\"\n\"Tráfego APP-01\",\"KiB/s\",\"2.81\",\"2.9\",\"120\",\"3.71\",\"8.5\",\"241\",\"B02, B03, E02, E03\",\"{\"\"color\"\":\"\"#F2EAF7\"\",\"\"fontWeight\"\":600}\"\n\"Consultas concluídas\",\"respostas/s\",\"1\",\"1\",\"120\",\"1.64\",\"4.99\",\"241\",\"B02, B03, E02, E03\",\"{\"\"color\"\":\"\"#F2EAF7\"\",\"\"fontWeight\"\":600}\"\n\"Latência p95\",\"ms\",\"9.51\",\"9.53\",\"120\",\"9.5\",\"9.53\",\"241\",\"B02, B03, E02, E03\",\"{\"\"color\"\":\"\"#F2EAF7\"\",\"\"fontWeight\"\":600}\"\n\"Erros de consulta\",\"%\",\"0\",\"0\",\"120\",\"0.86\",\"11.87\",\"241\",\"B02, B03, E02, E03\",\"{\"\"color\"\":\"\"#FF6B8A\"\",\"\"fontWeight\"\":600}\"\n\"Disponibilidade assistencial\",\"%\",\"100\",\"100\",\"120\",\"96.58\",\"100\",\"234\",\"B02, B03, E02, E03\",\"{\"\"color\"\":\"\"#F2EAF7\"\",\"\"fontWeight\"\":600}\""
         }
       ],
       "datasource": {
@@ -999,18 +1239,97 @@
       "collapsed": true,
       "gridPos": {
         "x": 0,
-        "y": 32,
+        "y": 41,
         "w": 24,
         "h": 1
       },
       "panels": [
+        {
+          "id": 104,
+          "title": "Erros clínicos 5xx · percentual",
+          "type": "timeseries",
+          "gridPos": {
+            "x": 0,
+            "y": 42,
+            "w": 24,
+            "h": 6
+          },
+          "fieldConfig": {
+            "defaults": {
+              "unit": "percent",
+              "decimals": 2,
+              "noValue": "Sem dados",
+              "mappings": [],
+              "color": {
+                "mode": "fixed",
+                "fixedColor": "#27D7E7"
+              },
+              "custom": {
+                "drawStyle": "line",
+                "lineInterpolation": "linear",
+                "lineWidth": 2,
+                "fillOpacity": 7,
+                "gradientMode": "opacity",
+                "showPoints": "never",
+                "spanNulls": false,
+                "insertNulls": false,
+                "axisPlacement": "auto",
+                "axisColorMode": "text",
+                "hideFrom": {
+                  "legend": false,
+                  "tooltip": false,
+                  "viz": false
+                },
+                "thresholdsStyle": {
+                  "mode": "off"
+                }
+              }
+            },
+            "overrides": []
+          },
+          "options": {
+            "tooltip": {
+              "mode": "multi"
+            },
+            "legend": {
+              "displayMode": "list",
+              "placement": "bottom",
+              "calcs": []
+            }
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+              },
+              "expr": "100 * sum(rate(clinical_requests_total{route=\"/prontuarios/:id\",traffic=\"clinical\",status=~\"5..\"}[5m])) / (sum(rate(clinical_requests_total{route=\"/prontuarios/:id\",traffic=\"clinical\"}[5m])) > 0)",
+              "legendFormat": "Consultas 5xx",
+              "range": true,
+              "instant": false
+            }
+          ],
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "description": "Operação no período selecionado. Lacunas preservadas; ausência de dados não representa normalidade. Fonte: Prometheus · clinical_requests_total · 5xx / total clínico em 5 min. Recorte: período selecionado, coleta a cada 15 s. Meta/limiar: <1%. Responsável: Operação de TI. Decisão: Comparar erros com a meta quando houver tráfego.",
+          "links": [
+            {
+              "title": "Consultar fontes e localizadores",
+              "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
+              "targetBlank": false
+            }
+          ]
+        },
         {
           "id": 434,
           "title": "Coleta por alvo",
           "type": "timeseries",
           "gridPos": {
             "x": 0,
-            "y": 33,
+            "y": 48,
             "w": 24,
             "h": 6
           },
@@ -1022,7 +1341,7 @@
               "mappings": [],
               "color": {
                 "mode": "fixed",
-                "fixedColor": "#00E5E5"
+                "fixedColor": "#27D7E7"
               },
               "custom": {
                 "drawStyle": "line",
@@ -1089,7 +1408,7 @@
           "type": "timeseries",
           "gridPos": {
             "x": 0,
-            "y": 39,
+            "y": 54,
             "w": 24,
             "h": 6
           },
@@ -1101,7 +1420,7 @@
               "mappings": [],
               "color": {
                 "mode": "fixed",
-                "fixedColor": "#00E5E5"
+                "fixedColor": "#27D7E7"
               },
               "custom": {
                 "drawStyle": "line",
@@ -1190,7 +1509,7 @@
           "type": "timeseries",
           "gridPos": {
             "x": 0,
-            "y": 45,
+            "y": 60,
             "w": 24,
             "h": 6
           },
@@ -1202,7 +1521,7 @@
               "mappings": [],
               "color": {
                 "mode": "fixed",
-                "fixedColor": "#00E5E5"
+                "fixedColor": "#27D7E7"
               },
               "custom": {
                 "drawStyle": "line",
@@ -1269,7 +1588,7 @@
           "type": "stat",
           "gridPos": {
             "x": 0,
-            "y": 51,
+            "y": 66,
             "w": 24,
             "h": 6
           },
@@ -1285,14 +1604,14 @@
                     "match": "null",
                     "result": {
                       "text": "Sem dados",
-                      "color": "#8E8E8E"
+                      "color": "#CDBFD8"
                     }
                   }
                 }
               ],
               "color": {
                 "mode": "fixed",
-                "fixedColor": "#00E5E5"
+                "fixedColor": "#27D7E7"
               }
             },
             "overrides": []
@@ -1340,7 +1659,7 @@
           "type": "stat",
           "gridPos": {
             "x": 0,
-            "y": 57,
+            "y": 72,
             "w": 24,
             "h": 6
           },
@@ -1356,14 +1675,14 @@
                     "match": "null",
                     "result": {
                       "text": "Sem dados",
-                      "color": "#8E8E8E"
+                      "color": "#CDBFD8"
                     }
                   }
                 }
               ],
               "color": {
                 "mode": "fixed",
-                "fixedColor": "#00E5E5"
+                "fixedColor": "#27D7E7"
               }
             },
             "overrides": []

@@ -113,6 +113,6 @@ A continuidade clínica separa consultas 2xx, consultas 5xx e respostas 503 de `
 
 Exposição por ativo combina quantidade/severidade dos achados, acesso e dependência operacional; a barra conta achados e não cria score. A matriz usa P × I qualitativo; risco inerente e residual mantêm seus significados. O plano mostra a cobertura de tratamentos definidos separada das ações concluídas. Conformidade refere-se à diretriz interna, não a uma avaliação de LGPD.
 
-A rotação Docker de 10 MB × 3 arquivos e a retenção Loki de sete dias são configurações. Não há indicador de volume dos logs locais nem comprovação de sete dias contínuos nessas leituras. Ausência de dados aparece em cinza, sem ser convertida em zero incidentes ou disponibilidade de 100%; lacunas não são interpoladas. Verde, amarelo e vermelho codificam estados com rótulos; ciano/lavanda são acentos e séries sem classificação de risco.
+A rotação Docker de 10 MB × 3 arquivos e a retenção Loki de sete dias são configurações. Não há indicador de volume dos logs locais nem comprovação de sete dias contínuos nessas leituras. Ausência de dados aparece em cinza, sem ser convertida em zero incidentes ou disponibilidade de 100%; lacunas não são interpoladas. Os painéis aplicam as [convenções de cor e leitura](estilo-dashboards.md).
 
 As figuras de entrega devem preservar títulos, período, fonte e legenda, conforme o [guia estático](entrega-sprint3.md). Capturas novas recebem diretório próprio; as figuras e os pacotes históricos permanecem preservados.

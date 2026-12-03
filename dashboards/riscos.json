@@ -7,7 +7,7 @@
     "sprint-3"
   ],
   "schemaVersion": 39,
-  "version": 5,
+  "version": 6,
   "editable": false,
   "timezone": "America/Sao_Paulo",
   "refresh": "15s",
@@ -39,14 +39,14 @@
                 "match": "null",
                 "result": {
                   "text": "Sem dados",
-                  "color": "#8E8E8E"
+                  "color": "#CDBFD8"
                 }
               }
             }
           ],
           "color": {
             "mode": "fixed",
-            "fixedColor": "#00E5E5"
+            "fixedColor": "#27D7E7"
           }
         },
         "overrides": []
@@ -83,11 +83,11 @@
             "steps": [
               {
                 "value": null,
-                "color": "#8E8E8E"
+                "color": "#CDBFD8"
               },
               {
                 "value": 1,
-                "color": "#C4162A"
+                "color": "#FF6B8A"
               }
             ]
           }
@@ -157,11 +157,11 @@
             "steps": [
               {
                 "value": null,
-                "color": "#8E8E8E"
+                "color": "#CDBFD8"
               },
               {
                 "value": 1,
-                "color": "#F2495C"
+                "color": "#FF6B8A"
               }
             ]
           }
@@ -223,11 +223,27 @@
           "noValue": "Sem dados",
           "mappings": [],
           "color": {
-            "mode": "fixed",
-            "fixedColor": "#00E5E5"
+            "mode": "thresholds"
           },
           "min": 0,
-          "max": 100
+          "max": 100,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "value": null,
+                "color": "#4FA3FF"
+              },
+              {
+                "value": 50,
+                "color": "#FFCF5A"
+              },
+              {
+                "value": 80,
+                "color": "#FF6B8A"
+              }
+            ]
+          }
         },
         "overrides": []
       },
@@ -243,7 +259,8 @@
         "textMode": "value_and_name",
         "colorMode": "value",
         "orientation": "auto",
-        "showThresholdMarkers": false
+        "showThresholdMarkers": true,
+        "shape": "gauge"
       },
       "targets": [
         {
@@ -287,11 +304,38 @@
           "mappings": [],
           "color": {
             "mode": "fixed",
-            "fixedColor": "#00E5E5"
+            "fixedColor": "#27D7E7"
           },
           "min": 0
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Severidade"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "Alta": {
+                        "text": "Alta",
+                        "color": "#FF6B8A"
+                      },
+                      "Média": {
+                        "text": "Média",
+                        "color": "#FFCF5A"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       },
       "options": {
         "xField": "Severidade",
@@ -305,7 +349,8 @@
         },
         "tooltip": {
           "mode": "multi"
-        }
+        },
+        "colorByField": "Severidade"
       },
       "targets": [
         {
@@ -354,7 +399,7 @@
           "mappings": [],
           "color": {
             "mode": "fixed",
-            "fixedColor": "#00E5E5"
+            "fixedColor": "#27D7E7"
           },
           "min": 0
         },
@@ -369,7 +414,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "#F2495C"
+                  "fixedColor": "#FF6B8A"
                 }
               }
             ]
@@ -384,7 +429,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "#FADE2A"
+                  "fixedColor": "#FFCF5A"
                 }
               }
             ]
@@ -452,7 +497,7 @@
           "mappings": [],
           "color": {
             "mode": "fixed",
-            "fixedColor": "#00E5E5"
+            "fixedColor": "#27D7E7"
           },
           "custom": {
             "minWidth": 40,
@@ -485,29 +530,24 @@
             },
             "properties": [
               {
-                "id": "mappings",
-                "value": [
-                  {
-                    "type": "value",
-                    "options": {
-                      "—": {
-                        "text": "—",
-                        "color": "transparent"
-                      }
-                    }
-                  }
-                ]
-              },
-              {
-                "id": "custom.cellOptions",
-                "value": {
-                  "type": "color-background",
-                  "mode": "basic"
-                }
+                "id": "custom.styleField",
+                "value": "Estilo I=1"
               },
               {
                 "id": "custom.align",
                 "value": "center"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Estilo I=1"
+            },
+            "properties": [
+              {
+                "id": "custom.hidden",
+                "value": true
               }
             ]
           },
@@ -518,29 +558,24 @@
             },
             "properties": [
               {
-                "id": "mappings",
-                "value": [
-                  {
-                    "type": "value",
-                    "options": {
-                      "—": {
-                        "text": "—",
-                        "color": "transparent"
-                      }
-                    }
-                  }
-                ]
-              },
-              {
-                "id": "custom.cellOptions",
-                "value": {
-                  "type": "color-background",
-                  "mode": "basic"
-                }
+                "id": "custom.styleField",
+                "value": "Estilo I=2"
               },
               {
                 "id": "custom.align",
                 "value": "center"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Estilo I=2"
+            },
+            "properties": [
+              {
+                "id": "custom.hidden",
+                "value": true
               }
             ]
           },
@@ -551,29 +586,24 @@
             },
             "properties": [
               {
-                "id": "mappings",
-                "value": [
-                  {
-                    "type": "value",
-                    "options": {
-                      "—": {
-                        "text": "—",
-                        "color": "transparent"
-                      }
-                    }
-                  }
-                ]
-              },
-              {
-                "id": "custom.cellOptions",
-                "value": {
-                  "type": "color-background",
-                  "mode": "basic"
-                }
+                "id": "custom.styleField",
+                "value": "Estilo I=3"
               },
               {
                 "id": "custom.align",
                 "value": "center"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Estilo I=3"
+            },
+            "properties": [
+              {
+                "id": "custom.hidden",
+                "value": true
               }
             ]
           },
@@ -584,33 +614,8 @@
             },
             "properties": [
               {
-                "id": "mappings",
-                "value": [
-                  {
-                    "type": "value",
-                    "options": {
-                      "—": {
-                        "text": "—",
-                        "color": "transparent"
-                      },
-                      "R-03 / R-04": {
-                        "text": "R-03 / R-04",
-                        "color": "#F2495C"
-                      },
-                      "R-05": {
-                        "text": "R-05",
-                        "color": "#FADE2A"
-                      }
-                    }
-                  }
-                ]
-              },
-              {
-                "id": "custom.cellOptions",
-                "value": {
-                  "type": "color-background",
-                  "mode": "basic"
-                }
+                "id": "custom.styleField",
+                "value": "Estilo I=4"
               },
               {
                 "id": "custom.align",
@@ -621,41 +626,40 @@
           {
             "matcher": {
               "id": "byName",
+              "options": "Estilo I=4"
+            },
+            "properties": [
+              {
+                "id": "custom.hidden",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
               "options": "5"
             },
             "properties": [
               {
-                "id": "mappings",
-                "value": [
-                  {
-                    "type": "value",
-                    "options": {
-                      "—": {
-                        "text": "—",
-                        "color": "transparent"
-                      },
-                      "R-01": {
-                        "text": "R-01",
-                        "color": "#C4162A"
-                      },
-                      "R-02": {
-                        "text": "R-02",
-                        "color": "#F2495C"
-                      }
-                    }
-                  }
-                ]
-              },
-              {
-                "id": "custom.cellOptions",
-                "value": {
-                  "type": "color-background",
-                  "mode": "basic"
-                }
+                "id": "custom.styleField",
+                "value": "Estilo I=5"
               },
               {
                 "id": "custom.align",
                 "value": "center"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Estilo I=5"
+            },
+            "properties": [
+              {
+                "id": "custom.hidden",
+                "value": true
               }
             ]
           }
@@ -676,7 +680,7 @@
             "uid": "sprint2-analysis"
           },
           "scenarioId": "csv_content",
-          "csvContent": "\"P ↓ / I →\",\"1\",\"2\",\"3\",\"4\",\"5\"\n\"P 5\",\"—\",\"—\",\"—\",\"—\",\"—\"\n\"P 4\",\"—\",\"—\",\"—\",\"—\",\"R-01\"\n\"P 3\",\"—\",\"—\",\"—\",\"R-03 / R-04\",\"R-02\"\n\"P 2\",\"—\",\"—\",\"—\",\"R-05\",\"—\"\n\"P 1\",\"—\",\"—\",\"—\",\"—\",\"—\""
+          "csvContent": "\"P ↓ / I →\",\"1\",\"2\",\"3\",\"4\",\"5\",\"Estilo I=1\",\"Estilo I=2\",\"Estilo I=3\",\"Estilo I=4\",\"Estilo I=5\"\n\"P 5\",\"—\",\"—\",\"—\",\"—\",\"—\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\"\n\"P 4\",\"—\",\"—\",\"—\",\"—\",\"R-01\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#1C1027\"\",\"\"backgroundColor\"\":\"\"#FF6B8A\"\",\"\"fontWeight\"\":600}\"\n\"P 3\",\"—\",\"—\",\"—\",\"R-03 / R-04\",\"R-02\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#1C1027\"\",\"\"backgroundColor\"\":\"\"#FF6B8A\"\",\"\"fontWeight\"\":600}\",\"{\"\"color\"\":\"\"#1C1027\"\",\"\"backgroundColor\"\":\"\"#FF6B8A\"\",\"\"fontWeight\"\":600}\"\n\"P 2\",\"—\",\"—\",\"—\",\"R-05\",\"—\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#1C1027\"\",\"\"backgroundColor\"\":\"\"#FFCF5A\"\",\"\"fontWeight\"\":600}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\"\n\"P 1\",\"—\",\"—\",\"—\",\"—\",\"—\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\""
         }
       ],
       "datasource": {
@@ -710,7 +714,7 @@
           "mappings": [],
           "color": {
             "mode": "fixed",
-            "fixedColor": "#00E5E5"
+            "fixedColor": "#27D7E7"
           },
           "custom": {
             "minWidth": 40,
@@ -743,29 +747,24 @@
             },
             "properties": [
               {
-                "id": "mappings",
-                "value": [
-                  {
-                    "type": "value",
-                    "options": {
-                      "—": {
-                        "text": "—",
-                        "color": "transparent"
-                      }
-                    }
-                  }
-                ]
-              },
-              {
-                "id": "custom.cellOptions",
-                "value": {
-                  "type": "color-background",
-                  "mode": "basic"
-                }
+                "id": "custom.styleField",
+                "value": "Estilo I=1"
               },
               {
                 "id": "custom.align",
                 "value": "center"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Estilo I=1"
+            },
+            "properties": [
+              {
+                "id": "custom.hidden",
+                "value": true
               }
             ]
           },
@@ -776,29 +775,24 @@
             },
             "properties": [
               {
-                "id": "mappings",
-                "value": [
-                  {
-                    "type": "value",
-                    "options": {
-                      "—": {
-                        "text": "—",
-                        "color": "transparent"
-                      }
-                    }
-                  }
-                ]
-              },
-              {
-                "id": "custom.cellOptions",
-                "value": {
-                  "type": "color-background",
-                  "mode": "basic"
-                }
+                "id": "custom.styleField",
+                "value": "Estilo I=2"
               },
               {
                 "id": "custom.align",
                 "value": "center"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Estilo I=2"
+            },
+            "properties": [
+              {
+                "id": "custom.hidden",
+                "value": true
               }
             ]
           },
@@ -809,29 +803,24 @@
             },
             "properties": [
               {
-                "id": "mappings",
-                "value": [
-                  {
-                    "type": "value",
-                    "options": {
-                      "—": {
-                        "text": "—",
-                        "color": "transparent"
-                      }
-                    }
-                  }
-                ]
-              },
-              {
-                "id": "custom.cellOptions",
-                "value": {
-                  "type": "color-background",
-                  "mode": "basic"
-                }
+                "id": "custom.styleField",
+                "value": "Estilo I=3"
               },
               {
                 "id": "custom.align",
                 "value": "center"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Estilo I=3"
+            },
+            "properties": [
+              {
+                "id": "custom.hidden",
+                "value": true
               }
             ]
           },
@@ -842,33 +831,8 @@
             },
             "properties": [
               {
-                "id": "mappings",
-                "value": [
-                  {
-                    "type": "value",
-                    "options": {
-                      "—": {
-                        "text": "—",
-                        "color": "transparent"
-                      },
-                      "R-03 / R-04": {
-                        "text": "R-03 / R-04",
-                        "color": "#F2495C"
-                      },
-                      "R-05": {
-                        "text": "R-05",
-                        "color": "#FADE2A"
-                      }
-                    }
-                  }
-                ]
-              },
-              {
-                "id": "custom.cellOptions",
-                "value": {
-                  "type": "color-background",
-                  "mode": "basic"
-                }
+                "id": "custom.styleField",
+                "value": "Estilo I=4"
               },
               {
                 "id": "custom.align",
@@ -879,41 +843,40 @@
           {
             "matcher": {
               "id": "byName",
+              "options": "Estilo I=4"
+            },
+            "properties": [
+              {
+                "id": "custom.hidden",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
               "options": "5"
             },
             "properties": [
               {
-                "id": "mappings",
-                "value": [
-                  {
-                    "type": "value",
-                    "options": {
-                      "—": {
-                        "text": "—",
-                        "color": "transparent"
-                      },
-                      "R-01": {
-                        "text": "R-01",
-                        "color": "#C4162A"
-                      },
-                      "R-02": {
-                        "text": "R-02",
-                        "color": "#F2495C"
-                      }
-                    }
-                  }
-                ]
-              },
-              {
-                "id": "custom.cellOptions",
-                "value": {
-                  "type": "color-background",
-                  "mode": "basic"
-                }
+                "id": "custom.styleField",
+                "value": "Estilo I=5"
               },
               {
                 "id": "custom.align",
                 "value": "center"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Estilo I=5"
+            },
+            "properties": [
+              {
+                "id": "custom.hidden",
+                "value": true
               }
             ]
           }
@@ -934,7 +897,7 @@
             "uid": "sprint2-analysis"
           },
           "scenarioId": "csv_content",
-          "csvContent": "\"P ↓ / I →\",\"1\",\"2\",\"3\",\"4\",\"5\"\n\"P 5\",\"—\",\"—\",\"—\",\"—\",\"—\"\n\"P 4\",\"—\",\"—\",\"—\",\"—\",\"R-01\"\n\"P 3\",\"—\",\"—\",\"—\",\"R-03 / R-04\",\"R-02\"\n\"P 2\",\"—\",\"—\",\"—\",\"R-05\",\"—\"\n\"P 1\",\"—\",\"—\",\"—\",\"—\",\"—\""
+          "csvContent": "\"P ↓ / I →\",\"1\",\"2\",\"3\",\"4\",\"5\",\"Estilo I=1\",\"Estilo I=2\",\"Estilo I=3\",\"Estilo I=4\",\"Estilo I=5\"\n\"P 5\",\"—\",\"—\",\"—\",\"—\",\"—\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\"\n\"P 4\",\"—\",\"—\",\"—\",\"—\",\"R-01\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#1C1027\"\",\"\"backgroundColor\"\":\"\"#FF6B8A\"\",\"\"fontWeight\"\":600}\"\n\"P 3\",\"—\",\"—\",\"—\",\"R-03 / R-04\",\"R-02\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#1C1027\"\",\"\"backgroundColor\"\":\"\"#FF6B8A\"\",\"\"fontWeight\"\":600}\",\"{\"\"color\"\":\"\"#1C1027\"\",\"\"backgroundColor\"\":\"\"#FF6B8A\"\",\"\"fontWeight\"\":600}\"\n\"P 2\",\"—\",\"—\",\"—\",\"R-05\",\"—\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#1C1027\"\",\"\"backgroundColor\"\":\"\"#FFCF5A\"\",\"\"fontWeight\"\":600}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\"\n\"P 1\",\"—\",\"—\",\"—\",\"—\",\"—\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\",\"{\"\"color\"\":\"\"#CDBFD8\"\"}\""
         }
       ],
       "datasource": {
@@ -968,7 +931,7 @@
           "mappings": [],
           "color": {
             "mode": "fixed",
-            "fixedColor": "#00E5E5"
+            "fixedColor": "#27D7E7"
           },
           "custom": {
             "minWidth": 40,
@@ -1092,19 +1055,19 @@
                     "options": {
                       "Crítico": {
                         "text": "Crítico",
-                        "color": "#C4162A"
+                        "color": "#FF6B8A"
                       },
                       "Alto": {
                         "text": "Alto",
-                        "color": "#F2495C"
+                        "color": "#FF6B8A"
                       },
                       "Moderado": {
                         "text": "Moderado",
-                        "color": "#FADE2A"
+                        "color": "#FFCF5A"
                       },
                       "Baixo": {
                         "text": "Baixo",
-                        "color": "#73BF69"
+                        "color": "#2B7FFF"
                       }
                     }
                   }

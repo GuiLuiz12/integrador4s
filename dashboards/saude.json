@@ -7,7 +7,7 @@
     "sprint-3"
   ],
   "schemaVersion": 39,
-  "version": 5,
+  "version": 6,
   "editable": false,
   "timezone": "America/Sao_Paulo",
   "refresh": "15s",
@@ -39,14 +39,14 @@
                 "match": "null",
                 "result": {
                   "text": "Sem dados",
-                  "color": "#8E8E8E"
+                  "color": "#CDBFD8"
                 }
               }
             }
           ],
           "color": {
             "mode": "fixed",
-            "fixedColor": "#00E5E5"
+            "fixedColor": "#27D7E7"
           }
         },
         "overrides": []
@@ -80,7 +80,7 @@
                 "match": "null",
                 "result": {
                   "text": "Sem dados",
-                  "color": "#8E8E8E"
+                  "color": "#CDBFD8"
                 }
               }
             }
@@ -94,11 +94,11 @@
             "steps": [
               {
                 "value": null,
-                "color": "#F2495C"
+                "color": "#FF6B8A"
               },
               {
                 "value": 99,
-                "color": "#73BF69"
+                "color": "#66E28F"
               }
             ]
           },
@@ -171,10 +171,22 @@
           "noValue": "Sem dados",
           "mappings": [],
           "color": {
-            "mode": "fixed",
-            "fixedColor": "#00E5E5"
+            "mode": "thresholds"
           },
           "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "value": null,
+                "color": "#CDBFD8"
+              },
+              {
+                "value": 1,
+                "color": "#FF6B8A"
+              }
+            ]
+          },
           "links": [
             {
               "title": "Consultar registro de riscos",
@@ -245,11 +257,27 @@
           "noValue": "Sem dados",
           "mappings": [],
           "color": {
-            "mode": "fixed",
-            "fixedColor": "#00E5E5"
+            "mode": "thresholds"
           },
           "min": 0,
           "max": 100,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "value": null,
+                "color": "#FF6B8A"
+              },
+              {
+                "value": 50,
+                "color": "#FFCF5A"
+              },
+              {
+                "value": 80,
+                "color": "#66E28F"
+              }
+            ]
+          },
           "links": [
             {
               "title": "Consultar controles",
@@ -272,7 +300,8 @@
         "textMode": "value_and_name",
         "colorMode": "value",
         "orientation": "auto",
-        "showThresholdMarkers": false
+        "showThresholdMarkers": true,
+        "shape": "gauge"
       },
       "targets": [
         {
@@ -320,11 +349,27 @@
           "noValue": "Sem dados",
           "mappings": [],
           "color": {
-            "mode": "fixed",
-            "fixedColor": "#00E5E5"
+            "mode": "thresholds"
           },
           "min": 0,
           "max": 100,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "value": null,
+                "color": "#FF6B8A"
+              },
+              {
+                "value": 50,
+                "color": "#FFCF5A"
+              },
+              {
+                "value": 80,
+                "color": "#66E28F"
+              }
+            ]
+          },
           "links": [
             {
               "title": "Consultar plano de ação",
@@ -347,7 +392,8 @@
         "textMode": "value_and_name",
         "colorMode": "value",
         "orientation": "auto",
-        "showThresholdMarkers": false
+        "showThresholdMarkers": true,
+        "shape": "gauge"
       },
       "targets": [
         {
@@ -400,14 +446,14 @@
                 "match": "null",
                 "result": {
                   "text": "Sem dados",
-                  "color": "#8E8E8E"
+                  "color": "#CDBFD8"
                 }
               }
             }
           ],
           "color": {
             "mode": "fixed",
-            "fixedColor": "#00E5E5"
+            "fixedColor": "#27D7E7"
           },
           "links": [
             {
@@ -447,6 +493,36 @@
               {
                 "id": "decimals",
                 "value": 0
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Coleta"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#4FA3FF"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Amostras"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#CDBFD8"
+                }
               }
             ]
           }
@@ -536,11 +612,38 @@
           "mappings": [],
           "color": {
             "mode": "fixed",
-            "fixedColor": "#00E5E5"
+            "fixedColor": "#27D7E7"
           },
           "min": 0
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Operação"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "Login": {
+                        "text": "Login",
+                        "color": "#27D7E7"
+                      },
+                      "Consulta de prontuário": {
+                        "text": "Consulta de prontuário",
+                        "color": "#8B5CF6"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       },
       "options": {
         "xField": "Operação",
@@ -554,7 +657,8 @@
         },
         "tooltip": {
           "mode": "multi"
-        }
+        },
+        "colorByField": "Operação"
       },
       "targets": [
         {
@@ -603,7 +707,7 @@
           "mappings": [],
           "color": {
             "mode": "fixed",
-            "fixedColor": "#00E5E5"
+            "fixedColor": "#27D7E7"
           },
           "custom": {
             "minWidth": 40,
@@ -613,7 +717,8 @@
             "cellOptions": {
               "type": "auto"
             },
-            "inspect": false
+            "inspect": false,
+            "styleField": "Estilo da linha"
           }
         },
         "overrides": [
@@ -640,6 +745,18 @@
                 "value": 210
               }
             ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Estilo da linha"
+            },
+            "properties": [
+              {
+                "id": "custom.hidden",
+                "value": true
+              }
+            ]
           }
         ]
       },
@@ -658,7 +775,7 @@
             "uid": "sprint2-analysis"
           },
           "scenarioId": "csv_content",
-          "csvContent": "\"ID\",\"Critério\",\"Riscos prioritários\",\"Responsável\"\n\"CT-03\",\"O vínculo profissional–prontuário é aplicado e testado.\",\"R-02\",\"Desenvolvimento\"\n\"CT-04\",\"Tentativas repetidas são bloqueadas ou limitadas.\",\"R-03\",\"Segurança de TI\"\n\"CT-09\",\"Backup restaurado e conteúdo recuperado conferido.\",\"R-01\",\"Operação de TI\"\n\"CT-10\",\"Disponibilidade observada por fonte externa ao host.\",\"R-04\",\"Operação de TI\""
+          "csvContent": "\"ID\",\"Critério\",\"Riscos prioritários\",\"Responsável\",\"Estilo da linha\"\n\"CT-03\",\"O vínculo profissional–prontuário é aplicado e testado.\",\"R-02\",\"Desenvolvimento\",\"{\"\"backgroundColor\"\":\"\"#241431\"\",\"\"color\"\":\"\"#F2EAF7\"\"}\"\n\"CT-04\",\"Tentativas repetidas são bloqueadas ou limitadas.\",\"R-03\",\"Segurança de TI\",\"{\"\"backgroundColor\"\":\"\"#291739\"\",\"\"color\"\":\"\"#F2EAF7\"\"}\"\n\"CT-09\",\"Backup restaurado e conteúdo recuperado conferido.\",\"R-01\",\"Operação de TI\",\"{\"\"backgroundColor\"\":\"\"#241431\"\",\"\"color\"\":\"\"#F2EAF7\"\"}\"\n\"CT-10\",\"Disponibilidade observada por fonte externa ao host.\",\"R-04\",\"Operação de TI\",\"{\"\"backgroundColor\"\":\"\"#291739\"\",\"\"color\"\":\"\"#F2EAF7\"\"}\""
         }
       ],
       "datasource": {
@@ -697,7 +814,7 @@
           "mappings": [],
           "color": {
             "mode": "fixed",
-            "fixedColor": "#00E5E5"
+            "fixedColor": "#27D7E7"
           },
           "custom": {
             "minWidth": 40,
@@ -707,7 +824,8 @@
             "cellOptions": {
               "type": "auto"
             },
-            "inspect": false
+            "inspect": false,
+            "styleField": "Estilo da linha"
           }
         },
         "overrides": [
@@ -758,6 +876,18 @@
                 "value": 65
               }
             ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Estilo da linha"
+            },
+            "properties": [
+              {
+                "id": "custom.hidden",
+                "value": true
+              }
+            ]
           }
         ]
       },
@@ -776,7 +906,7 @@
             "uid": "sprint2-analysis"
           },
           "scenarioId": "csv_content",
-          "csvContent": "\"ID\",\"Decisão\",\"Risco\",\"Responsável\",\"Prazo\",\"Situação\"\n\"AC-01\",\"Ensaiar restauração de backup\",\"R-01\",\"Operação de TI\",\"D+7\",\"Planejada\"\n\"AC-02\",\"Implementar autorização por vínculo\",\"R-02\",\"Desenvolvimento\",\"D+14\",\"Planejada\"\n\"AC-03\",\"Limitar tentativas de autenticação\",\"R-03\",\"Segurança de TI\",\"D+7\",\"Planejada\""
+          "csvContent": "\"ID\",\"Decisão\",\"Risco\",\"Responsável\",\"Prazo\",\"Situação\",\"Estilo da linha\"\n\"AC-01\",\"Ensaiar restauração de backup\",\"R-01\",\"Operação de TI\",\"D+7\",\"Planejada\",\"{\"\"backgroundColor\"\":\"\"#241431\"\",\"\"color\"\":\"\"#F2EAF7\"\"}\"\n\"AC-02\",\"Implementar autorização por vínculo\",\"R-02\",\"Desenvolvimento\",\"D+14\",\"Planejada\",\"{\"\"backgroundColor\"\":\"\"#291739\"\",\"\"color\"\":\"\"#F2EAF7\"\"}\"\n\"AC-03\",\"Limitar tentativas de autenticação\",\"R-03\",\"Segurança de TI\",\"D+7\",\"Planejada\",\"{\"\"backgroundColor\"\":\"\"#241431\"\",\"\"color\"\":\"\"#F2EAF7\"\"}\""
         }
       ],
       "datasource": {

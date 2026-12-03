@@ -84,3 +84,31 @@ test('as cinco visões são determinísticas e preservam os dados dos cenários'
   const empty = buildDashboards(sprint2, { ...sprint3, actions: sprint3.actions.filter((a: any) => a.priority !== 'P1') });
   assert.equal(value(empty.governance, 605), '', 'Ausência de ações P1 não deve produzir zero por cento');
 });
+
+test('a apresentação mantém unidades comparáveis, ordenação e semântica de alerta', () => {
+  const readDashboard = (name: string) => JSON.parse(readFileSync(new URL('../dashboards/' + name + '.json', import.meta.url), 'utf8'));
+  const infra = readDashboard('infraestrutura');
+  const panel = (dashboard: any, id: number) => dashboard.panels.find((p: any) => p.id === id);
+  const volume = panel(infra, 103), errors = panel(infra, 102);
+  assert.equal(volume.targets.length, 1);
+  assert.equal(errors.fieldConfig.defaults.unit, 'reqps');
+  assert.equal(errors.targets.length, 2);
+  for (const t of errors.targets) assert.doesNotMatch(t.expr, /100 \*/);
+  assert.deepEqual(volume.options.legend.calcs, ['mean', 'lastNotNull']);
+  for (const id of [430, 431]) {
+    const ranking = panel(infra, id);
+    assert.equal(ranking.options.orientation, 'horizontal');
+    assert.match(ranking.targets[0].expr, /sort_desc\(topk\(8,/);
+    assert.equal(ranking.targets[0].instant, true);
+    assert.equal(ranking.targets[0].range, false);
+    assert.match(ranking.targets[0].expr, /\$\{servico:regex\}/);
+  }
+  const executive = readDashboard('saude');
+  for (const id of [11, 12]) {
+    const gauge = panel(executive, id);
+    assert.deepEqual(gauge.fieldConfig.defaults.thresholds.steps.map((s: any) => s.value), [null, 50, 80]);
+    assert.equal(gauge.options.showThresholdMarkers, true);
+  }
+  const failures = panel(readDashboard('secops'), 3);
+  assert.match(failures.targets[0].expr, /ALERTS\{alertname="FalhasDeLoginRepetidas",alertstate="firing"\}/);
+});

@@ -7,7 +7,7 @@
     "sprint-3"
   ],
   "schemaVersion": 39,
-  "version": 5,
+  "version": 6,
   "editable": false,
   "timezone": "America/Sao_Paulo",
   "refresh": "15s",
@@ -39,14 +39,14 @@
                 "match": "null",
                 "result": {
                   "text": "Sem dados",
-                  "color": "#8E8E8E"
+                  "color": "#CDBFD8"
                 }
               }
             }
           ],
           "color": {
             "mode": "fixed",
-            "fixedColor": "#00E5E5"
+            "fixedColor": "#27D7E7"
           }
         },
         "overrides": []
@@ -80,26 +80,14 @@
                 "match": "null",
                 "result": {
                   "text": "Sem dados",
-                  "color": "#8E8E8E"
+                  "color": "#CDBFD8"
                 }
               }
             }
           ],
           "color": {
-            "mode": "thresholds"
-          },
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "value": null,
-                "color": "#73BF69"
-              },
-              {
-                "value": 5,
-                "color": "#FADE2A"
-              }
-            ]
+            "mode": "fixed",
+            "fixedColor": "#27D7E7"
           },
           "links": [
             {
@@ -109,7 +97,53 @@
             }
           ]
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Alerta disparado"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF6B8A"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Em observação"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FFCF5A"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Sem falhas"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#66E28F"
+                }
+              }
+            ]
+          }
+        ]
       },
       "options": {
         "reduceOptions": {
@@ -121,7 +155,7 @@
         },
         "colorMode": "value",
         "graphMode": "none",
-        "textMode": "auto",
+        "textMode": "value_and_name",
         "justifyMode": "center"
       },
       "targets": [
@@ -131,8 +165,10 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "sum(increase(clinical_auth_failures_total{stage=\"login\"}[1m])) and on() (up{job=\"api\"} == 1)",
-          "instant": true
+          "expr": "label_replace(((sum(increase(clinical_auth_failures_total{stage=\"login\"}[1m])) and on() (up{job=\"api\"} == 1)) and on() ALERTS{alertname=\"FalhasDeLoginRepetidas\",alertstate=\"firing\"}), \"estado\", \"Alerta disparado\", \"\", \"\") or label_replace((((sum(increase(clinical_auth_failures_total{stage=\"login\"}[1m])) and on() (up{job=\"api\"} == 1)) unless on() ALERTS{alertname=\"FalhasDeLoginRepetidas\",alertstate=\"firing\"}) > 0), \"estado\", \"Em observação\", \"\", \"\") or label_replace((((sum(increase(clinical_auth_failures_total{stage=\"login\"}[1m])) and on() (up{job=\"api\"} == 1)) unless on() ALERTS{alertname=\"FalhasDeLoginRepetidas\",alertstate=\"firing\"}) == 0), \"estado\", \"Sem falhas\", \"\", \"\")",
+          "instant": true,
+          "range": false,
+          "legendFormat": "{{estado}}"
         }
       ],
       "datasource": {
@@ -171,7 +207,7 @@
           "mappings": [],
           "color": {
             "mode": "fixed",
-            "fixedColor": "#00E5E5"
+            "fixedColor": "#27D7E7"
           },
           "custom": {
             "minWidth": 40,
@@ -260,7 +296,7 @@
           "mappings": [],
           "color": {
             "mode": "fixed",
-            "fixedColor": "#00E5E5"
+            "fixedColor": "#27D7E7"
           },
           "custom": {
             "minWidth": 40,
@@ -378,7 +414,7 @@
           "mappings": [],
           "color": {
             "mode": "fixed",
-            "fixedColor": "#00E5E5"
+            "fixedColor": "#27D7E7"
           },
           "custom": {
             "drawStyle": "line",
@@ -401,7 +437,23 @@
             }
           }
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Login 401"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF8C42"
+                }
+              }
+            ]
+          }
+        ]
       },
       "options": {
         "tooltip": {
@@ -457,7 +509,7 @@
           "mappings": [],
           "color": {
             "mode": "fixed",
-            "fixedColor": "#00E5E5"
+            "fixedColor": "#27D7E7"
           },
           "custom": {
             "lineWidth": 0,
@@ -476,7 +528,7 @@
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "#FADE2A"
+                  "fixedColor": "#FFCF5A"
                 }
               }
             ]
@@ -484,14 +536,29 @@
           {
             "matcher": {
               "id": "byRegexp",
-              "options": ".*firing$"
+              "options": ".*warning · firing$"
             },
             "properties": [
               {
                 "id": "color",
                 "value": {
                   "mode": "fixed",
-                  "fixedColor": "#F2495C"
+                  "fixedColor": "#FF8C42"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": ".*critical · firing$"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF6B8A"
                 }
               }
             ]
@@ -510,11 +577,11 @@
                     "options": {
                       "0": {
                         "text": "Indisponível",
-                        "color": "#8E8E8E"
+                        "color": "#CDBFD8"
                       },
                       "1": {
                         "text": "Coleta ativa",
-                        "color": "#00E5E5"
+                        "color": "#4FA3FF"
                       }
                     }
                   }
@@ -594,18 +661,59 @@
                 "match": "null",
                 "result": {
                   "text": "Sem dados",
-                  "color": "#8E8E8E"
+                  "color": "#CDBFD8"
                 }
               }
             }
           ],
           "color": {
             "mode": "fixed",
-            "fixedColor": "#00E5E5"
+            "fixedColor": "#27D7E7"
           },
           "min": 0
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "categoria"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "regex",
+                    "options": {
+                      "pattern": "HTTP 200$",
+                      "result": {
+                        "color": "#27D7E7"
+                      }
+                    }
+                  },
+                  {
+                    "type": "regex",
+                    "options": {
+                      "pattern": "HTTP 401$",
+                      "result": {
+                        "color": "#FFCF5A"
+                      }
+                    }
+                  },
+                  {
+                    "type": "regex",
+                    "options": {
+                      "pattern": "HTTP 503$",
+                      "result": {
+                        "color": "#FF6B8A"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       },
       "options": {
         "xField": "categoria",
@@ -616,7 +724,8 @@
         },
         "tooltip": {
           "mode": "single"
-        }
+        },
+        "colorByField": "categoria"
       },
       "targets": [
         {
@@ -680,7 +789,7 @@
           "mappings": [],
           "color": {
             "mode": "fixed",
-            "fixedColor": "#00E5E5"
+            "fixedColor": "#27D7E7"
           },
           "custom": {
             "minWidth": 40,
@@ -773,14 +882,14 @@
                 "match": "null",
                 "result": {
                   "text": "Sem dados",
-                  "color": "#8E8E8E"
+                  "color": "#CDBFD8"
                 }
               }
             }
           ],
           "color": {
             "mode": "fixed",
-            "fixedColor": "#00E5E5"
+            "fixedColor": "#27D7E7"
           }
         },
         "overrides": []
@@ -846,18 +955,18 @@
               "options": {
                 "0": {
                   "text": "Sem coleta",
-                  "color": "#8E8E8E"
+                  "color": "#CDBFD8"
                 },
                 "1": {
                   "text": "Ativa",
-                  "color": "#73BF69"
+                  "color": "#66E28F"
                 }
               }
             }
           ],
           "color": {
             "mode": "fixed",
-            "fixedColor": "#00E5E5"
+            "fixedColor": "#27D7E7"
           }
         },
         "overrides": []
@@ -934,14 +1043,14 @@
                     "match": "null",
                     "result": {
                       "text": "Sem dados",
-                      "color": "#8E8E8E"
+                      "color": "#CDBFD8"
                     }
                   }
                 }
               ],
               "color": {
                 "mode": "fixed",
-                "fixedColor": "#00E5E5"
+                "fixedColor": "#27D7E7"
               }
             },
             "overrides": []

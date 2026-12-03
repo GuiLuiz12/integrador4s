@@ -7,7 +7,7 @@
     "sprint-3"
   ],
   "schemaVersion": 39,
-  "version": 5,
+  "version": 6,
   "editable": false,
   "timezone": "America/Sao_Paulo",
   "refresh": "15s",
@@ -39,14 +39,14 @@
                 "match": "null",
                 "result": {
                   "text": "Sem dados",
-                  "color": "#8E8E8E"
+                  "color": "#CDBFD8"
                 }
               }
             }
           ],
           "color": {
             "mode": "fixed",
-            "fixedColor": "#00E5E5"
+            "fixedColor": "#27D7E7"
           }
         },
         "overrides": []
@@ -75,11 +75,27 @@
           "noValue": "Sem dados",
           "mappings": [],
           "color": {
-            "mode": "fixed",
-            "fixedColor": "#00E5E5"
+            "mode": "thresholds"
           },
           "min": 0,
-          "max": 100
+          "max": 100,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "value": null,
+                "color": "#FF6B8A"
+              },
+              {
+                "value": 50,
+                "color": "#FFCF5A"
+              },
+              {
+                "value": 80,
+                "color": "#66E28F"
+              }
+            ]
+          }
         },
         "overrides": []
       },
@@ -95,7 +111,8 @@
         "textMode": "value_and_name",
         "colorMode": "value",
         "orientation": "auto",
-        "showThresholdMarkers": false
+        "showThresholdMarkers": true,
+        "shape": "gauge"
       },
       "targets": [
         {
@@ -124,7 +141,7 @@
     {
       "id": 602,
       "title": "Gaps críticos",
-      "type": "stat",
+      "type": "gauge",
       "gridPos": {
         "x": 6,
         "y": 2,
@@ -138,10 +155,23 @@
           "noValue": "Sem dados",
           "mappings": [],
           "color": {
-            "mode": "fixed",
-            "fixedColor": "#00E5E5"
+            "mode": "thresholds"
           },
           "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "value": null,
+                "color": "#66E28F"
+              },
+              {
+                "value": 1,
+                "color": "#FF6B8A"
+              }
+            ]
+          },
+          "max": 10,
           "links": [
             {
               "title": "Consultar gaps prioritários",
@@ -164,7 +194,8 @@
         "textMode": "value_and_name",
         "colorMode": "value",
         "orientation": "auto",
-        "showThresholdMarkers": false
+        "showThresholdMarkers": true,
+        "shape": "gauge"
       },
       "targets": [
         {
@@ -212,11 +243,27 @@
           "noValue": "Sem dados",
           "mappings": [],
           "color": {
-            "mode": "fixed",
-            "fixedColor": "#00E5E5"
+            "mode": "thresholds"
           },
           "min": 0,
-          "max": 100
+          "max": 100,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "value": null,
+                "color": "#FF6B8A"
+              },
+              {
+                "value": 50,
+                "color": "#FFCF5A"
+              },
+              {
+                "value": 80,
+                "color": "#66E28F"
+              }
+            ]
+          }
         },
         "overrides": []
       },
@@ -232,7 +279,8 @@
         "textMode": "value_and_name",
         "colorMode": "value",
         "orientation": "auto",
-        "showThresholdMarkers": false
+        "showThresholdMarkers": true,
+        "shape": "gauge"
       },
       "targets": [
         {
@@ -261,7 +309,7 @@
     {
       "id": 605,
       "title": "Ações P1 concluídas",
-      "type": "bargauge",
+      "type": "gauge",
       "gridPos": {
         "x": 18,
         "y": 2,
@@ -275,11 +323,27 @@
           "noValue": "Sem dados",
           "mappings": [],
           "color": {
-            "mode": "fixed",
-            "fixedColor": "#00E5E5"
+            "mode": "thresholds"
           },
           "min": 0,
-          "max": 100
+          "max": 100,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "value": null,
+                "color": "#FF6B8A"
+              },
+              {
+                "value": 50,
+                "color": "#FFCF5A"
+              },
+              {
+                "value": 80,
+                "color": "#66E28F"
+              }
+            ]
+          }
         },
         "overrides": []
       },
@@ -294,10 +358,9 @@
         "graphMode": "none",
         "textMode": "value_and_name",
         "colorMode": "value",
-        "orientation": "horizontal",
-        "showThresholdMarkers": false,
-        "displayMode": "basic",
-        "namePlacement": "top"
+        "orientation": "auto",
+        "showThresholdMarkers": true,
+        "shape": "gauge"
       },
       "targets": [
         {
@@ -341,12 +404,39 @@
           "mappings": [],
           "color": {
             "mode": "fixed",
-            "fixedColor": "#00E5E5"
+            "fixedColor": "#27D7E7"
           },
           "min": 0,
           "max": 100
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Checkpoint"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "S3-INI · 16/11/2026": {
+                        "text": "S3-INI · 16/11/2026",
+                        "color": "#8B5CF6"
+                      },
+                      "S3-VAL · 16/11/2026": {
+                        "text": "S3-VAL · 16/11/2026",
+                        "color": "#27D7E7"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       },
       "options": {
         "xField": "Checkpoint",
@@ -360,7 +450,8 @@
         },
         "tooltip": {
           "mode": "multi"
-        }
+        },
+        "colorByField": "Checkpoint"
       },
       "targets": [
         {
@@ -404,7 +495,7 @@
           "mappings": [],
           "color": {
             "mode": "fixed",
-            "fixedColor": "#00E5E5"
+            "fixedColor": "#27D7E7"
           },
           "custom": {
             "minWidth": 40,
@@ -451,6 +542,50 @@
               {
                 "id": "custom.width",
                 "value": 110
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Situação"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "Implementado": {
+                        "text": "Implementado",
+                        "color": "#66E28F"
+                      },
+                      "Pendente": {
+                        "text": "Pendente",
+                        "color": "#FFCF5A"
+                      },
+                      "Parcial": {
+                        "text": "Parcial",
+                        "color": "#FF8C42"
+                      },
+                      "Crítico": {
+                        "text": "Crítico",
+                        "color": "#FF6B8A"
+                      },
+                      "Ausente": {
+                        "text": "Ausente",
+                        "color": "#FF6B8A"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
               }
             ]
           }
@@ -505,7 +640,7 @@
           "mappings": [],
           "color": {
             "mode": "fixed",
-            "fixedColor": "#00E5E5"
+            "fixedColor": "#27D7E7"
           },
           "custom": {
             "minWidth": 40,
@@ -594,36 +729,24 @@
           {
             "matcher": {
               "id": "byName",
+              "options": "Estilo do status"
+            },
+            "properties": [
+              {
+                "id": "custom.hidden",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
               "options": "Status"
             },
             "properties": [
               {
-                "id": "mappings",
-                "value": [
-                  {
-                    "type": "value",
-                    "options": {
-                      "Implementado": {
-                        "text": "Implementado",
-                        "color": "#73BF69"
-                      },
-                      "Parcial": {
-                        "text": "Parcial",
-                        "color": "#FADE2A"
-                      },
-                      "Pendente": {
-                        "text": "Pendente",
-                        "color": "#F2495C"
-                      }
-                    }
-                  }
-                ]
-              },
-              {
-                "id": "custom.cellOptions",
-                "value": {
-                  "type": "color-text"
-                }
+                "id": "custom.styleField",
+                "value": "Estilo do status"
               }
             ]
           }
@@ -644,7 +767,7 @@
             "uid": "sprint2-analysis"
           },
           "scenarioId": "csv_content",
-          "csvContent": "\"ID\",\"Objetivo técnico\",\"Controle\",\"Status\",\"Responsável\",\"Critério\",\"Evidências\"\n\"CT-01\",\"Segurança e prevenção\",\"Autenticação obrigatória\",\"Implementado\",\"Desenvolvimento\",\"A consulta exige JWT válido.\",\"S3-VAL\"\n\"CT-02\",\"Segurança e prevenção\",\"Privilégio de leitura no banco\",\"Implementado\",\"Operação de TI\",\"Conta da aplicação possui SELECT, sem escrita clínica.\",\"S3-VAL\"\n\"CT-03\",\"Segurança e prevenção\",\"Autorização por prontuário\",\"Pendente\",\"Desenvolvimento\",\"O vínculo profissional–prontuário é aplicado e testado.\",\"S3-VAL\"\n\"CT-04\",\"Segurança e prevenção\",\"Limitação de tentativas\",\"Pendente\",\"Segurança de TI\",\"Tentativas repetidas são bloqueadas ou limitadas.\",\"S3-VAL\"\n\"CT-05\",\"Monitoramento e evidência\",\"Detecção de falhas de login\",\"Implementado\",\"Segurança de TI\",\"Alerta funcional, disparo e resolução preservados.\",\"S3-VAL\"\n\"CT-06\",\"Minimização\",\"Logs estruturados e minimizados\",\"Implementado\",\"Operação de TI\",\"Eventos exportados têm somente campos permitidos.\",\"S3-VAL\"\n\"CT-07\",\"Monitoramento e evidência\",\"Centralização e retenção\",\"Implementado\",\"Operação de TI\",\"Eventos consultáveis, persistentes após reinício; retenção de sete dias configurada.\",\"S3-VAL\"\n\"CT-08\",\"Monitoramento e evidência\",\"Exportação íntegra\",\"Implementado\",\"Operação de TI\",\"Fontes, consultas e eventos exportados com hashes válidos.\",\"S3-VAL\"\n\"CT-09\",\"Recuperação e prevenção\",\"Restauração de backup ensaiada\",\"Pendente\",\"Operação de TI\",\"Backup restaurado e conteúdo recuperado conferido.\",\"S3-VAL\"\n\"CT-10\",\"Recuperação e prevenção\",\"Observação independente do host\",\"Pendente\",\"Operação de TI\",\"Disponibilidade observada por fonte externa ao host.\",\"S3-VAL\""
+          "csvContent": "\"ID\",\"Objetivo técnico\",\"Controle\",\"Status\",\"Responsável\",\"Critério\",\"Evidências\",\"Estilo do status\"\n\"CT-01\",\"Segurança e prevenção\",\"Autenticação obrigatória\",\"Implementado\",\"Desenvolvimento\",\"A consulta exige JWT válido.\",\"S3-VAL\",\"{\"\"color\"\":\"\"#66E28F\"\",\"\"backgroundColor\"\":\"\"#1C1027\"\",\"\"border\"\":\"\"1px solid #66E28F\"\",\"\"borderRadius\"\":\"\"12px\"\",\"\"alignSelf\"\":\"\"center\"\",\"\"width\"\":\"\"fit-content\"\",\"\"maxWidth\"\":\"\"100%\"\",\"\"height\"\":\"\"24px\"\",\"\"padding\"\":\"\"2px 8px\"\",\"\"marginLeft\"\":\"\"4px\"\",\"\"fontWeight\"\":600}\"\n\"CT-02\",\"Segurança e prevenção\",\"Privilégio de leitura no banco\",\"Implementado\",\"Operação de TI\",\"Conta da aplicação possui SELECT, sem escrita clínica.\",\"S3-VAL\",\"{\"\"color\"\":\"\"#66E28F\"\",\"\"backgroundColor\"\":\"\"#1C1027\"\",\"\"border\"\":\"\"1px solid #66E28F\"\",\"\"borderRadius\"\":\"\"12px\"\",\"\"alignSelf\"\":\"\"center\"\",\"\"width\"\":\"\"fit-content\"\",\"\"maxWidth\"\":\"\"100%\"\",\"\"height\"\":\"\"24px\"\",\"\"padding\"\":\"\"2px 8px\"\",\"\"marginLeft\"\":\"\"4px\"\",\"\"fontWeight\"\":600}\"\n\"CT-03\",\"Segurança e prevenção\",\"Autorização por prontuário\",\"Pendente\",\"Desenvolvimento\",\"O vínculo profissional–prontuário é aplicado e testado.\",\"S3-VAL\",\"{\"\"color\"\":\"\"#FFCF5A\"\",\"\"backgroundColor\"\":\"\"#1C1027\"\",\"\"border\"\":\"\"1px solid #FFCF5A\"\",\"\"borderRadius\"\":\"\"12px\"\",\"\"alignSelf\"\":\"\"center\"\",\"\"width\"\":\"\"fit-content\"\",\"\"maxWidth\"\":\"\"100%\"\",\"\"height\"\":\"\"24px\"\",\"\"padding\"\":\"\"2px 8px\"\",\"\"marginLeft\"\":\"\"4px\"\",\"\"fontWeight\"\":600}\"\n\"CT-04\",\"Segurança e prevenção\",\"Limitação de tentativas\",\"Pendente\",\"Segurança de TI\",\"Tentativas repetidas são bloqueadas ou limitadas.\",\"S3-VAL\",\"{\"\"color\"\":\"\"#FFCF5A\"\",\"\"backgroundColor\"\":\"\"#1C1027\"\",\"\"border\"\":\"\"1px solid #FFCF5A\"\",\"\"borderRadius\"\":\"\"12px\"\",\"\"alignSelf\"\":\"\"center\"\",\"\"width\"\":\"\"fit-content\"\",\"\"maxWidth\"\":\"\"100%\"\",\"\"height\"\":\"\"24px\"\",\"\"padding\"\":\"\"2px 8px\"\",\"\"marginLeft\"\":\"\"4px\"\",\"\"fontWeight\"\":600}\"\n\"CT-05\",\"Monitoramento e evidência\",\"Detecção de falhas de login\",\"Implementado\",\"Segurança de TI\",\"Alerta funcional, disparo e resolução preservados.\",\"S3-VAL\",\"{\"\"color\"\":\"\"#66E28F\"\",\"\"backgroundColor\"\":\"\"#1C1027\"\",\"\"border\"\":\"\"1px solid #66E28F\"\",\"\"borderRadius\"\":\"\"12px\"\",\"\"alignSelf\"\":\"\"center\"\",\"\"width\"\":\"\"fit-content\"\",\"\"maxWidth\"\":\"\"100%\"\",\"\"height\"\":\"\"24px\"\",\"\"padding\"\":\"\"2px 8px\"\",\"\"marginLeft\"\":\"\"4px\"\",\"\"fontWeight\"\":600}\"\n\"CT-06\",\"Minimização\",\"Logs estruturados e minimizados\",\"Implementado\",\"Operação de TI\",\"Eventos exportados têm somente campos permitidos.\",\"S3-VAL\",\"{\"\"color\"\":\"\"#66E28F\"\",\"\"backgroundColor\"\":\"\"#1C1027\"\",\"\"border\"\":\"\"1px solid #66E28F\"\",\"\"borderRadius\"\":\"\"12px\"\",\"\"alignSelf\"\":\"\"center\"\",\"\"width\"\":\"\"fit-content\"\",\"\"maxWidth\"\":\"\"100%\"\",\"\"height\"\":\"\"24px\"\",\"\"padding\"\":\"\"2px 8px\"\",\"\"marginLeft\"\":\"\"4px\"\",\"\"fontWeight\"\":600}\"\n\"CT-07\",\"Monitoramento e evidência\",\"Centralização e retenção\",\"Implementado\",\"Operação de TI\",\"Eventos consultáveis, persistentes após reinício; retenção de sete dias configurada.\",\"S3-VAL\",\"{\"\"color\"\":\"\"#66E28F\"\",\"\"backgroundColor\"\":\"\"#1C1027\"\",\"\"border\"\":\"\"1px solid #66E28F\"\",\"\"borderRadius\"\":\"\"12px\"\",\"\"alignSelf\"\":\"\"center\"\",\"\"width\"\":\"\"fit-content\"\",\"\"maxWidth\"\":\"\"100%\"\",\"\"height\"\":\"\"24px\"\",\"\"padding\"\":\"\"2px 8px\"\",\"\"marginLeft\"\":\"\"4px\"\",\"\"fontWeight\"\":600}\"\n\"CT-08\",\"Monitoramento e evidência\",\"Exportação íntegra\",\"Implementado\",\"Operação de TI\",\"Fontes, consultas e eventos exportados com hashes válidos.\",\"S3-VAL\",\"{\"\"color\"\":\"\"#66E28F\"\",\"\"backgroundColor\"\":\"\"#1C1027\"\",\"\"border\"\":\"\"1px solid #66E28F\"\",\"\"borderRadius\"\":\"\"12px\"\",\"\"alignSelf\"\":\"\"center\"\",\"\"width\"\":\"\"fit-content\"\",\"\"maxWidth\"\":\"\"100%\"\",\"\"height\"\":\"\"24px\"\",\"\"padding\"\":\"\"2px 8px\"\",\"\"marginLeft\"\":\"\"4px\"\",\"\"fontWeight\"\":600}\"\n\"CT-09\",\"Recuperação e prevenção\",\"Restauração de backup ensaiada\",\"Pendente\",\"Operação de TI\",\"Backup restaurado e conteúdo recuperado conferido.\",\"S3-VAL\",\"{\"\"color\"\":\"\"#FFCF5A\"\",\"\"backgroundColor\"\":\"\"#1C1027\"\",\"\"border\"\":\"\"1px solid #FFCF5A\"\",\"\"borderRadius\"\":\"\"12px\"\",\"\"alignSelf\"\":\"\"center\"\",\"\"width\"\":\"\"fit-content\"\",\"\"maxWidth\"\":\"\"100%\"\",\"\"height\"\":\"\"24px\"\",\"\"padding\"\":\"\"2px 8px\"\",\"\"marginLeft\"\":\"\"4px\"\",\"\"fontWeight\"\":600}\"\n\"CT-10\",\"Recuperação e prevenção\",\"Observação independente do host\",\"Pendente\",\"Operação de TI\",\"Disponibilidade observada por fonte externa ao host.\",\"S3-VAL\",\"{\"\"color\"\":\"\"#FFCF5A\"\",\"\"backgroundColor\"\":\"\"#1C1027\"\",\"\"border\"\":\"\"1px solid #FFCF5A\"\",\"\"borderRadius\"\":\"\"12px\"\",\"\"alignSelf\"\":\"\"center\"\",\"\"width\"\":\"\"fit-content\"\",\"\"maxWidth\"\":\"\"100%\"\",\"\"height\"\":\"\"24px\"\",\"\"padding\"\":\"\"2px 8px\"\",\"\"marginLeft\"\":\"\"4px\"\",\"\"fontWeight\"\":600}\""
         }
       ],
       "datasource": {
@@ -835,7 +958,7 @@
               "mappings": [],
               "color": {
                 "mode": "fixed",
-                "fixedColor": "#00E5E5"
+                "fixedColor": "#27D7E7"
               },
               "custom": {
                 "minWidth": 40,
