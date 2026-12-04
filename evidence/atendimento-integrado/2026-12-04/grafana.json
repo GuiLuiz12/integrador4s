@@ -1,0 +1,273 @@
+{
+  "schema_version": 2,
+  "result": "passed",
+  "captured_at": "2026-12-04T22:55:05.058Z",
+  "range_start": "2026-12-02T22:17:19.000Z",
+  "range_end": "2026-12-02T23:17:19.000Z",
+  "range_seconds": 3600,
+  "dashboards": {
+    "executive": {
+      "uid": "saude-v01",
+      "title": "CyPark · Executiva",
+      "blocks": 8,
+      "panels": 9,
+      "analytical_queries": 6,
+      "metric_queries": 5,
+      "log_queries": 0,
+      "details": []
+    },
+    "infrastructure": {
+      "uid": "cypark-infra",
+      "title": "CyPark · Infraestrutura e continuidade",
+      "blocks": 8,
+      "panels": 21,
+      "analytical_queries": 1,
+      "metric_queries": 27,
+      "log_queries": 0,
+      "details": []
+    },
+    "technical": {
+      "uid": "cypark-secops",
+      "title": "CyPark · Segurança e incidentes",
+      "blocks": 8,
+      "panels": 17,
+      "analytical_queries": 6,
+      "metric_queries": 8,
+      "log_queries": 3,
+      "details": [
+        "cronologia-integral",
+        "logs",
+        "incidentes",
+        "comparacao"
+      ]
+    },
+    "risks": {
+      "uid": "cypark-riscos",
+      "title": "CyPark · Riscos e vulnerabilidades",
+      "blocks": 9,
+      "panels": 13,
+      "analytical_queries": 11,
+      "metric_queries": 0,
+      "log_queries": 0,
+      "details": [
+        "achados"
+      ]
+    },
+    "governance": {
+      "uid": "cypark-governanca",
+      "title": "CyPark · Governança e privacidade",
+      "blocks": 8,
+      "panels": 33,
+      "analytical_queries": 30,
+      "metric_queries": 0,
+      "log_queries": 0,
+      "details": [
+        "evidencias",
+        "indicadores-s3",
+        "indicadores-s2"
+      ]
+    }
+  },
+  "screenshots": [
+    "executive-1366-normal.png",
+    "infrastructure-1366-normal.png",
+    "technical-1366-normal.png",
+    "risks-1366-normal.png",
+    "governance-1366-normal.png",
+    "executive-1366-kiosk.png",
+    "infrastructure-1366-kiosk.png",
+    "technical-1366-kiosk.png",
+    "risks-1366-kiosk.png",
+    "governance-1366-kiosk.png",
+    "executive-1920-normal.png",
+    "infrastructure-1920-normal.png",
+    "technical-1920-normal.png",
+    "risks-1920-normal.png",
+    "governance-1920-normal.png",
+    "executive-1920-kiosk.png",
+    "infrastructure-1920-kiosk.png",
+    "technical-1920-kiosk.png",
+    "risks-1920-kiosk.png",
+    "governance-1920-kiosk.png",
+    "executive-overview.png",
+    "infrastructure-overview.png",
+    "technical-overview.png",
+    "risks-overview.png",
+    "governance-overview.png",
+    "executive-relative.png",
+    "executive-no-data.png",
+    "infrastructure-relative.png",
+    "infrastructure-no-data.png",
+    "technical-relative.png",
+    "technical-no-data.png",
+    "risks-relative.png",
+    "risks-no-data.png",
+    "governance-relative.png",
+    "governance-no-data.png",
+    "technical-filtered.png",
+    "executive-block-E1-1.png",
+    "executive-block-E2-4.png",
+    "executive-block-E3-11.png",
+    "executive-block-E4-12.png",
+    "executive-block-E5-13.png",
+    "executive-block-E6-14.png",
+    "executive-block-E7-15.png",
+    "executive-block-E8-8.png",
+    "infrastructure-block-I1-436.png",
+    "infrastructure-block-I2-101.png",
+    "infrastructure-block-I3-103.png",
+    "infrastructure-block-I3-102.png",
+    "infrastructure-block-I4-430.png",
+    "infrastructure-block-I5-431.png",
+    "infrastructure-block-I6-432.png",
+    "infrastructure-block-I7-105.png",
+    "infrastructure-block-I8-1108.png",
+    "technical-block-S1-3.png",
+    "technical-block-S2-116.png",
+    "technical-block-S3-120.png",
+    "technical-block-S4-111.png",
+    "technical-block-S5-2.png",
+    "technical-block-S6-117.png",
+    "technical-block-S7-425.png",
+    "technical-block-S8-118.png",
+    "technical-detail-cronologia-integral.png",
+    "technical-detail-logs.png",
+    "technical-detail-incidentes.png",
+    "technical-detail-comparacao.png",
+    "risks-block-R1-501.png",
+    "risks-block-R2-502.png",
+    "risks-block-R3-503.png",
+    "risks-block-R4-504.png",
+    "risks-block-R5-6.png",
+    "risks-block-R6-7.png",
+    "risks-block-R7-406.png",
+    "risks-block-R8-405.png",
+    "risks-block-R9-505.png",
+    "risks-detail-achados.png",
+    "governance-block-G1-601.png",
+    "governance-block-G2-602.png",
+    "governance-block-G3-603.png",
+    "governance-block-G4-402.png",
+    "governance-block-G5-605.png",
+    "governance-block-G6-606.png",
+    "governance-block-G7-401.png",
+    "governance-block-G8-403.png",
+    "governance-detail-evidencias.png",
+    "governance-detail-indicadores-s3.png",
+    "governance-detail-indicadores-s2.png"
+  ],
+  "expression_errors": [],
+  "javascript_errors": [],
+  "filters": [
+    {
+      "variable": "servico",
+      "queries": 5,
+      "result": "passed"
+    },
+    {
+      "variable": "evento",
+      "queries": 3,
+      "result": "passed"
+    },
+    {
+      "variable": "correlacao",
+      "queries": 3,
+      "result": "passed"
+    },
+    {
+      "variable": "instancia",
+      "queries": 3,
+      "result": "passed"
+    },
+    {
+      "variable": "service + instance_id + correlation_id",
+      "matched_events": 1,
+      "result": "passed"
+    }
+  ],
+  "navigation": [
+    {
+      "from": "executive",
+      "to": "infrastructure",
+      "kiosk": false,
+      "variables_preserved": true,
+      "result": "passed"
+    },
+    {
+      "from": "infrastructure",
+      "to": "technical",
+      "kiosk": false,
+      "variables_preserved": true,
+      "result": "passed"
+    },
+    {
+      "from": "technical",
+      "to": "risks",
+      "kiosk": false,
+      "variables_preserved": true,
+      "result": "passed"
+    },
+    {
+      "from": "risks",
+      "to": "governance",
+      "kiosk": false,
+      "variables_preserved": true,
+      "result": "passed"
+    },
+    {
+      "from": "governance",
+      "to": "executive",
+      "kiosk": false,
+      "variables_preserved": true,
+      "result": "passed"
+    },
+    {
+      "from": "executive",
+      "to": "infrastructure",
+      "kiosk": true,
+      "variables_preserved": true,
+      "result": "passed"
+    },
+    {
+      "from": "infrastructure",
+      "to": "technical",
+      "kiosk": true,
+      "variables_preserved": true,
+      "result": "passed"
+    },
+    {
+      "from": "technical",
+      "to": "risks",
+      "kiosk": true,
+      "variables_preserved": true,
+      "result": "passed"
+    },
+    {
+      "from": "risks",
+      "to": "governance",
+      "kiosk": true,
+      "variables_preserved": true,
+      "result": "passed"
+    },
+    {
+      "from": "governance",
+      "to": "executive",
+      "kiosk": true,
+      "variables_preserved": true,
+      "result": "passed"
+    }
+  ],
+  "theme": "sapphiredusk",
+  "links_checked": 158,
+  "empty_range": {
+    "from": "2026-12-05T22:55:10.387Z",
+    "to": "2026-12-05T23:55:10.387Z",
+    "fixed_queries_preserved": 54,
+    "result": "passed"
+  },
+  "analytical_queries": 54,
+  "metric_queries": 40,
+  "log_queries": 3,
+  "indicators": 18,
+  "sprint3_indicators": 12
+}

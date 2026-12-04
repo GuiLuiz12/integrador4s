@@ -1914,7 +1914,7 @@
                 "type": "loki",
                 "uid": "loki"
               },
-              "expr": "{service=\"api\",event=~\"${evento:regex}\"} | json | label_format cypark_correlation=`{{ or (eq \"${correlacao:percentencode}\" \".%2A\") (eq (urlquery .correlation_id) \"${correlacao:percentencode}\") }}`, cypark_instance=`{{ or (eq \"${instancia:percentencode}\" \".%2A\") (eq (urlquery .instance_id) \"${instancia:percentencode}\") }}` | cypark_correlation=\"true\" and cypark_instance=\"true\" | drop cypark_correlation,cypark_instance | line_format \"{{.event}} · HTTP {{.status}} · {{.service}}\"",
+              "expr": "{service=\"api\",event=~\"${evento:regex}\"} | json | label_format cypark_correlation=`{{ or (eq \"${correlacao:percentencode}\" \".%2A\") (eq (urlquery .correlation_id) \"${correlacao:percentencode}\") }}`, cypark_instance=`{{ or (eq \"${instancia:percentencode}\" \".%2A\") (eq (urlquery .instance_id) \"${instancia:percentencode}\") }}` | cypark_correlation=\"true\" and cypark_instance=\"true\" | drop cypark_correlation,cypark_instance | label_format cypark_round=`{{ or (eq \"${rodada:percentencode}\" \".%2A\") (and (ne .event \"request_error\") (hasPrefix (printf \"%s.\" \"${rodada:percentencode}\") .correlation_id)) }}` | cypark_round=\"true\" | drop cypark_round | line_format \"{{.event}} · HTTP {{.status}} · {{.correlation_id}}\"",
               "queryType": "range",
               "maxLines": 30
             }
@@ -2060,6 +2060,19 @@
         },
         "options": [],
         "hide": 0,
+        "skipUrlSync": false
+      },
+      {
+        "name": "rodada",
+        "label": "Rodada clínica",
+        "type": "textbox",
+        "query": ".*",
+        "current": {
+          "text": ".*",
+          "value": ".*"
+        },
+        "options": [],
+        "hide": 2,
         "skipUrlSync": false
       },
       {

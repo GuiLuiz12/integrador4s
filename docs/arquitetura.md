@@ -6,6 +6,12 @@ Os diagramas descrevem a configuração da Sprint 3. A topologia histórica da S
 
 Instalação, operação e testes estão no [manual principal](../README.md). O relatório da Sprint 2 é um documento estático; a API não serve seus dados ou fontes.
 
+## Atendimento clínico integrado
+
+Na porta 3000, o Fastify serve as três telas da clínica e atende as chamadas de login e consulta do navegador e do simulador. O conteúdo exibido vem do PostgreSQL existente. O token permanece na memória da janela. O navegador envia um UUID de rodada, e a API acrescenta um UUID próprio a cada requisição. No Grafana da porta 3001, o painel **Investigação · eventos da API** usa essa correlação para selecionar os eventos de resposta que o Alloy encaminhou ao Loki. O Prometheus coleta os contadores da API e a disponibilidade observada pelo probe. Os registros históricos dos dashboards mantêm seus períodos originais.
+
+O operador interrompe o PostgreSQL pelo terminal do laboratório. A parada atinge os dois clientes. O [roteiro de ensaio](../README.md#ensaio-com-manutenção-do-postgresql) explica como observar a falha e confirmar a retomada.
+
 ## Componentes e chamadas
 
 ```mermaid

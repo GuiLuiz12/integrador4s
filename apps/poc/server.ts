@@ -35,10 +35,10 @@ const app = await buildApp({
   extensions: async routes => {
     routes.get('/', async (_, reply) => reply.type('text/html').header('Cache-Control', 'no-store')
       .send(await readFile('apps/poc/index.html', 'utf8')));
-    const assets = { 'clinica.css': 'text/css', 'clinica.js': 'text/javascript', 'recepcao.webp': 'image/webp' };
+    const assets = { 'clinica.css': 'text/css', 'clinica.js': 'text/javascript', 'recepcao.webp': 'image/webp', 'atendimento.js': 'text/javascript' };
     for (const [name, type] of Object.entries(assets)) {
       routes.get('/assets/' + name, async (_, reply) => reply.type(type)
-        .send(await readFile('apps/poc/public/' + name)));
+        .send(await readFile((name === 'clinica.js' ? 'apps/poc/public/' : 'apps/clinic/public/') + name)));
     }
     routes.post('/simulacao', async (request, reply) => {
       // Browser sessions control only this isolated, synthetic repository.

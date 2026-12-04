@@ -1,8 +1,9 @@
+import { clinicRoutes, clinicalRequestId } from './clinic.js';
 import { buildApp } from './app.js';
 import { postgresRepository } from './repository.js';
 import { required } from '../shared/config.js';
 
-const app = await buildApp({ repository: postgresRepository(), jwtSecret: required('JWT_SECRET'),
+const app = await buildApp({ extensions: clinicRoutes, genReqId: clinicalRequestId, repository: postgresRepository(), jwtSecret: required('JWT_SECRET'),
   logger: { level: 'info', redact: ['req.headers.authorization', 'req.body', 'password', 'access_token'],
     serializers: { req: req => ({ method: req.method }), err: () => ({ type: 'Error', message: 'Erro interno omitido', stack: '' }) } } });
 for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => { void app.close(); });

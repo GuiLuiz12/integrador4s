@@ -8,7 +8,22 @@ O refinamento prepara a análise com baseline separado, falha isolada do probe e
 
 As cinco visões combinam operação ao vivo, eventos da API no Loki, análise histórica da Sprint 2 e registros de controles, riscos e ações da Sprint 3. O período operacional, o checkpoint de governança e os ensaios preservados aparecem identificados; os registros históricos não mudam com o seletor de tempo. `npm run analysis:sprint2` preserva a reprodução da análise histórica; `npm run analysis:sprint3` consolida as novas evidências. Ambos atualizam as cinco definições de dashboard. O relatório permanece como documento estático: a aplicação não gera nem serve relatórios. A limitação do verificador anterior está documentada no relatório; o resultado original foi mantido.
 
-## PoC de atendimento em dois minutos
+## Atendimento clínico na stack principal
+
+Com o laboratório configurado, execute `npm start` e abra a [clínica](http://localhost:3000/). Entre como `profissional2` com a senha local `PROF_2_PASSWORD`. Após entrar, abra o prontuário de demonstração. A mesma API que atende o simulador autentica o profissional e consulta o registro 1 do PostgreSQL existente com o usuário de leitura.
+
+No menu **Apresentação**, abra a segunda janela de login e o Grafana. Autentique-se no Grafana principal com a conta local indicada por `npm run access`. O painel **Investigação · eventos da API** filtra as respostas da rodada por um UUID compartilhado entre as janelas. A clínica mantém o token em memória. O painel mostra hora, operação, status e correlação. Os gráficos operacionais continuam incluindo a atividade normal do simulador e os registros históricos conservam o checkpoint.
+
+### Ensaio com manutenção do PostgreSQL
+
+1. Antes da manutenção, entre na primeira janela e abra o prontuário. Prepare a mesma conta na segunda janela.
+2. No terminal do laboratório, execute `npm run simulate:db-outage -- 45`. Isso interrompe o serviço PostgreSQL de toda a stack durante 45 segundos e o inicia novamente. O volume é preservado. A interface clínica não tem acesso ao Docker.
+3. Na sessão aberta, clique em **Atualizar prontuário**. Na segunda janela, tente entrar. Confira os quatro eventos da rodada no Grafana, em ordem temporal: login 200, consulta 200, consulta 503 e login 503.
+4. Depois da recuperação, repita o login e a consulta. Os dois 200 de recuperação aparecem na mesma rodada. O prazo de dois minutos vale para a apresentação dos primeiros quatro cliques. Para verificar a prontidão, use `npm run health`.
+
+Para repetir o aceite narrado com Chromium, prepare o navegador com `npm run browser:setup` e instale a biblioteca e a voz pt-BR do eSpeak NG conforme o roteiro da PoC. Em um terminal execute `npm run atendimento:verificar`. No segundo, aguarde a mensagem **PRONTO PARA MANUTENÇÃO** antes de iniciar a interrupção do passo 2. O verificador compara a resposta com o PostgreSQL, registra os cliques e os tempos e confere a recuperação no navegador, no Grafana e no Prometheus. As evidências ficam em uma nova pasta em `evidence/runs/`. Consulte o [resultado dos ensaios de 4 de dezembro](evidence/atendimento-integrado/2026-12-04/README.md).
+
+## PoC isolada de atendimento (versão anterior)
 
 Com as dependências do projeto instaladas e o Docker disponível, execute `npm run poc:start`. Abra [Atendimento](http://127.0.0.1:3320/) e use o menu **Apresentação** para preparar a segunda janela de login e o Grafana. Cada visita à URL inicial abre uma rodada. Os links compartilham o identificador dessa rodada.
 

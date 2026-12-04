@@ -142,6 +142,7 @@ function variables(hidden = false) {
     choice('servico', 'Serviço · infraestrutura', ['api', 'postgres', 'lab', 'prometheus', 'grafana', 'node-exporter', 'cadvisor', 'loki', 'alloy'], 'Filtra as séries de contêineres na infraestrutura. O host mantém sua própria série.'),
     choice('evento', 'Evento · logs API', ['authentication', 'record_access', 'request_error'], 'Filtra logs da API; não altera métricas nem registros históricos.'),
     { name: 'correlacao', label: 'Correlação · logs', description: 'ID literal ou .* para todos. O detalhe preserva service, instance_id e correlation_id.', type: 'textbox', query: '.*', current: { text: '.*', value: '.*' }, options: [], hide: hidden ? 2 : 0, skipUrlSync: false },
+    { name: 'rodada', label: 'Rodada clínica', type: 'textbox', query: '.*', current: { text: '.*', value: '.*' }, options: [], hide: 2, skipUrlSync: false },
     { name: 'instancia', label: 'Instância · logs', type: 'textbox', query: '.*', current: { text: '.*', value: '.*' }, options: [], hide: 2, skipUrlSync: false },
   ];
 }
@@ -258,7 +259,7 @@ function assemble(key, panels, sections, date) {
     for (const p of children) { p.gridPos = { x: 0, y: offset, w: 24, h: p.gridPos.h }; offset += p.gridPos.h; }
     visible.push(collapse(id, title, children, y++));
   }
-  const vars = variables().map(v => ({
+  const vars = variables().filter(v => v.name !== 'rodada' || key === 'technical').map(v => ({
     ...v, hide: (key === 'infrastructure' && v.name === 'servico') ||
       (key === 'technical' && ['evento', 'correlacao'].includes(v.name)) ? 0 : 2
   }));
@@ -580,7 +581,9 @@ function securityPanels(s2, s3, detail) {
   const originalTimes = snapshot(426, 'Cronologia integral · timestamps de origem', ['ID', 'Categoria', 'Início UTC', 'Detecção UTC', 'Ação UTC', 'Encerramento UTC', 'Evidências'],
     incidents.map(i => [i.id, i.category, i.onset, i.detected, i.response, i.recovered, sourceIds(i.technical_evidence)]), { ID: 82, Categoria: 225 });
   const recent = logs(114, 'Investigação · eventos da API', ...point, 30);
-  recent.targets[0].expr += ' | line_format "{{.event}} · HTTP {{.status}} · {{.service}}"';
+  // The browser shares a UUID across its two windows. Never use it as a stream label.
+  recent.targets[0].expr += ' | label_format cypark_round=`{{ or (eq "${rodada:percentencode}" ".%2A") (and (ne .event "request_error") (hasPrefix (printf "%s." "${rodada:percentencode}") .correlation_id)) }}` | cypark_round="true" | drop cypark_round';
+  recent.targets[0].expr += ' | line_format "{{.event}} · HTTP {{.status}} · {{.correlation_id}}"';
   const sources = current(118, 'Saúde da observação', 'lab:target_up{job=~"loki|alloy"}');
   sources.targets.push({ ...collection.targets[0], refId: 'B', legendFormat: 'Prometheus' }); sources.targets[0].legendFormat = '{{job}}';
   sources.options.textMode = 'value_and_name'; sources.fieldConfig.defaults.mappings = [{ type: 'value', options: { 0: { text: 'Sem coleta', color: COLORS.secondary }, 1: { text: 'Ativa', color: COLORS.green } } }];
