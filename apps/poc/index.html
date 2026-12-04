@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#184f43">
+  <title>Acesso profissional · CyPark Clínica</title>
+  <link rel="stylesheet" href="/assets/clinica.css">
+  <script type="module" src="/assets/clinica.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="identity">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand">CyPark <span>Clínica</span></span>
+    </div>
+    <div class="header-actions">
+      <output id="simulation" aria-live="polite"></output>
+      <details id="presentation">
+        <summary>Apresentação</summary>
+        <div class="presenter-menu">
+          <a id="second" target="_blank" rel="noopener">Segunda janela de login <span aria-hidden="true">↗</span></a>
+          <a id="grafana" target="_blank" rel="noopener">Abrir Grafana <span aria-hidden="true">↗</span></a>
+          <button id="simulate" type="button">Iniciar simulação de 45 s</button>
+        </div>
+      </details>
+    </div>
+  </header>
+  <main>
+    <section id="login" class="login-layout" aria-labelledby="login-title">
+      <div class="login-pane">
+        <div class="login-form">
+          <h1 id="login-title" tabindex="-1">Acesso profissional</h1>
+          <p class="intro">Entre para consultar os prontuários da clínica.</p>
+          <form id="access">
+            <label for="user">Usuário</label>
+            <input id="user" name="username" value="demo" required autocomplete="username" autocapitalize="none" spellcheck="false">
+            <label for="password">Senha</label>
+            <input id="password" name="password" type="password" value="demonstracao" required autocomplete="current-password">
+            <output id="loginResult" class="notice" aria-live="polite"></output>
+            <button class="primary login-submit" type="submit">Entrar <span aria-hidden="true">→</span></button>
+          </form>
+        </div>
+      </div>
+      <div class="reception" aria-hidden="true"><img src="/assets/recepcao.webp" alt="" fetchpriority="high"></div>
+    </section>
+
+    <div id="workspace" class="workspace" hidden>
+      <nav aria-label="Localização" class="breadcrumbs">
+        <span>Atendimento</span><span aria-hidden="true">/</span>
+        <span id="listCrumb" aria-current="page">Prontuários</span>
+        <button id="backToList" type="button" hidden>Prontuários</button>
+        <span id="recordCrumb" hidden><span aria-hidden="true">/</span> <span aria-current="page">Prontuário 01</span></span>
+      </nav>
+      <section id="listing" aria-labelledby="list-title" hidden>
+        <h1 id="list-title" tabindex="-1">Prontuários</h1>
+        <div class="sheet">
+          <header class="sheet-header"><h2>Pacientes</h2><span class="count">1 registro</span></header>
+          <table aria-label="Pacientes com prontuário disponível">
+            <thead><tr><th scope="col">Paciente</th><th class="id-column" scope="col">Prontuário</th><th scope="col"><span class="sr-only">Ação</span></th></tr></thead>
+            <tbody><tr>
+              <th scope="row"><span class="patient-cell"><span class="avatar" aria-hidden="true">PF</span>Paciente fictício 01</span></th>
+              <td class="id-column record-id">01</td>
+              <td class="action-cell"><button id="openRecord" class="link-button" type="button">Abrir prontuário <span aria-hidden="true">→</span></button></td>
+            </tr></tbody>
+          </table>
+        </div>
+      </section>
+      <section id="record" aria-labelledby="record-title" hidden>
+        <div class="record-heading">
+          <h1 id="record-title" tabindex="-1">Prontuário 01</h1>
+          <button id="refreshRecord" class="secondary" type="button">Atualizar prontuário</button>
+        </div>
+        <div id="recordContent" class="record-sheet" hidden>
+          <header class="patient-header">
+            <span class="avatar large" aria-hidden="true">PF</span>
+            <div><p class="field-label">Paciente</p><h2 id="patientName"></h2></div>
+          </header>
+          <div class="clinical-summary"><h3>Resumo clínico</h3><p id="clinicalSummary"></p></div>
+        </div>
+        <output id="recordResult" class="notice" aria-live="polite"></output>
+      </section>
+    </div>
+  </main>
+  <footer><span>Portal clínico</span><span>Ambiente de demonstração</span></footer>
+</body>
+</html>

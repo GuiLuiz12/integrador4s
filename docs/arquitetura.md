@@ -6,6 +6,12 @@ Os diagramas descrevem a configuração da Sprint 3. A topologia histórica da S
 
 Instalação, operação e testes estão no [manual principal](../README.md). O relatório da Sprint 2 é um documento estático; a API não serve seus dados ou fontes.
 
+## Atendimento clínico integrado
+
+Na porta 3000, o Fastify serve as três telas da clínica e atende as chamadas de login e consulta do navegador e do simulador. O conteúdo exibido vem do PostgreSQL existente. O token permanece na memória da janela. O navegador envia um UUID de rodada, e a API acrescenta um UUID próprio a cada requisição. No Grafana da porta 3001, o painel **Investigação · eventos da API** usa essa correlação para selecionar os eventos de resposta que o Alloy encaminhou ao Loki. O Prometheus coleta os contadores da API e a disponibilidade observada pelo probe. Os registros históricos dos dashboards mantêm seus períodos originais.
+
+O operador interrompe o PostgreSQL pelo terminal do laboratório. A parada atinge os dois clientes. O [roteiro de ensaio](../README.md#ensaio-com-manutenção-do-postgresql) explica como observar a falha e confirmar a retomada.
+
 ## Componentes e chamadas
 
 ```mermaid
@@ -115,7 +121,7 @@ Neste diagrama, linhas sem seta significam participação na rede, não chamadas
 | Acesso no host | Destino no contêiner | Finalidade |
 |---|---|---|
 | `127.0.0.1:3000` | `api:3000` | API, OpenAPI, saúde e procedimento de recuperação |
-| `127.0.0.1:3001` | `grafana:3000` | Executiva `/d/saude-v01` e técnica `/d/cypark-secops` |
+| `127.0.0.1:3001` | `grafana:3000` | Cinco visões com entrada em `/d/saude-v01` |
 
 As demais portas aparecem apenas nas redes do Compose. O repositório não define IPs fixos ou sub-redes com CIDR próprio; os serviços usam nomes DNS do Docker. Os contêineres de API e Grafana participam de múltiplas redes, conforme a tabela.
 
@@ -157,10 +163,10 @@ O túnel `ssh -L 3001:127.0.0.1:3001 -L 3000:127.0.0.1:3000 usuario@vm` permite 
 
 ## Análise e governança
 
-O Grafana provisiona duas definições: `dashboards/saude.json`, com UID `saude-v01`, mantém a entrada e a página inicial executiva; `dashboards/secops.json`, com UID `cypark-secops`, reúne operação e SecOps. Os oito blocos executivos levam aos nove blocos técnicos e às seções expansíveis de controles, ações, riscos residuais, infraestrutura completa e histórico. Links preservam período e contexto, inclusive em kiosk. O diretório `dashboards/` é montado como somente leitura, e o provider consulta as definições a cada 30 s (`updateIntervalSeconds`), sem depender de notificações de arquivos do bind mount. Regenerar os JSONs dispensa recriar o Grafana; mudanças no Compose/provider ainda exigem recarregar o serviço, conforme o manual.
+O Grafana provisiona cinco definições em `dashboards/`. A página inicial executiva mantém o UID `saude-v01`. As visões de infraestrutura, segurança, riscos e governança usam `cypark-infra`, `cypark-secops`, `cypark-riscos` e `cypark-governanca`. Links preservam período e contexto, inclusive em kiosk. O diretório `dashboards/` é montado como somente leitura, e o provider consulta as definições a cada 30 s (`updateIntervalSeconds`), sem depender de notificações de arquivos do bind mount. Regenerar os JSONs dispensa recriar o Grafana; mudanças no Compose/provider ainda exigem recarregar o serviço, conforme o manual.
 
 Prometheus alimenta a operação; Loki fornece eventos da API; a fonte TestData renderiza tabelas determinísticas dos registros analíticos. O seletor de tempo controla somente a operação e os logs. Checkpoints e ensaios mantêm datas e amostras explícitas. O filtro de serviço atua na infraestrutura; evento e correlação atuam nos logs, preservando a identificação da instância. Correlação aceita um ID literal ou `.*` para todos, sem interpretar regex arbitrária. As análises e fontes históricas são reutilizadas sem reescrita.
 
-O tema nativo Aubergine é persistido pelas preferências do Grafana durante a inicialização. Ciano/lavanda distinguem séries sem estado; verde, amarelo e vermelho comunicam estados junto dos rótulos, e cinza identifica ausência de dados. A personalização usa componentes nativos e mantém a sanitização HTML. Essa apresentação não acrescenta serviço, porta, frontend ou API de relatório.
+O tema nativo Sapphire Dusk é persistido pelas preferências do Grafana durante a inicialização. Ciano/lavanda distinguem séries sem estado; verde, amarelo e vermelho comunicam estados junto dos rótulos, e cinza identifica ausência de dados. A personalização usa componentes nativos e mantém a sanitização HTML. Essa apresentação não acrescenta serviço, porta, frontend ou API de relatório.
 
 Esses registros não são um sistema de chamados nem um renderizador de documentos. O cálculo offline produz dados e as duas definições de dashboard; PDF e apresentação são montados a partir do pacote estático. A [entrega](entrega-sprint3.md) identifica os artefatos necessários e as etapas acadêmicas externas.

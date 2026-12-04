@@ -1,4 +1,4 @@
-import Fastify, { LogController, type FastifyServerOptions } from 'fastify';
+import Fastify, { LogController, type FastifyPluginAsync, type FastifyServerOptions } from 'fastify';
 import jwt from '@fastify/jwt';
 import swagger from '@fastify/swagger';
 import { Registry, Counter, Histogram, collectDefaultMetrics } from '@prometheus-io/client';
@@ -18,9 +18,15 @@ declare module 'fastify' {
   interface FastifyRequest { startedAt: number; trafficKind: string }
 }
 
-export async function buildApp(options: { repository: Repository; jwtSecret: string; logger?: FastifyServerOptions['logger'] }) {
+export async function buildApp(options: {
+  repository: Repository;
+  jwtSecret: string;
+  logger?: FastifyServerOptions['logger'];
+  extensions?: FastifyPluginAsync;
+  genReqId?: FastifyServerOptions['genReqId'];
+}) {
   if (options.jwtSecret.length < 32) throw new Error('JWT_SECRET deve ter pelo menos 32 caracteres');
-  const app = Fastify({ logger: options.logger ?? false, logController: new LogController({ disableRequestLogging: true }), bodyLimit: 4096 });
+  const app = Fastify({ genReqId: options.genReqId, logger: options.logger ?? false, logController: new LogController({ disableRequestLogging: true }), bodyLimit: 4096 });
   const repository = options.repository;
   const identity = { service: 'api', instance_id: randomUUID() };
   const dummyHash = await hashPassword('unused-dummy-password');
@@ -103,6 +109,7 @@ export async function buildApp(options: { repository: Repository; jwtSecret: str
   app.get('/openapi.json', { schema: { hide: true } }, async () => app.swagger());
   app.get('/runbook', { schema: { hide: true } }, async (_, reply) => reply.type('text/plain; charset=utf-8').send(await readFile('docs/recuperacao.md', 'utf8')));
   app.addHook('onClose', async () => { registry.clear(); await repository.close(); });
+  if (options.extensions) app.register(options.extensions);
   await app.ready();
   return app;
 }

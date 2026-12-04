@@ -1,0 +1,178 @@
+{
+  "uid": "poc-atendimento",
+  "title": "Atendimento · PoC CyPark",
+  "schemaVersion": 40,
+  "editable": false,
+  "timezone": "America/Sao_Paulo",
+  "refresh": "2s",
+  "time": {
+    "from": "now-10m",
+    "to": "now"
+  },
+  "timepicker": {
+    "refresh_intervals": [
+      "2s",
+      "5s",
+      "10s"
+    ]
+  },
+  "templating": {
+    "list": [
+      {
+        "type": "textbox",
+        "name": "rodada",
+        "label": "Rodada",
+        "hide": 2,
+        "query": "nenhuma",
+        "current": {
+          "text": "nenhuma",
+          "value": "nenhuma"
+        }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "table",
+      "title": "Login e consulta ao prontuário",
+      "datasource": {
+        "type": "loki",
+        "uid": "poc-loki"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 11
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "md"
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Ação"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "authentication": {
+                        "text": "Login"
+                      },
+                      "record_access": {
+                        "text": "Consulta ao prontuário"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "HTTP"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "200": {
+                        "text": "200 · Sucesso",
+                        "color": "green"
+                      },
+                      "503": {
+                        "text": "503 · Indisponível",
+                        "color": "red"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "queryType": "range",
+          "direction": "forward",
+          "expr": "{job=\"poc-clinica\"} | json | correlation_id=~\"${rodada:regex}[.].+\"",
+          "datasource": {
+            "type": "loki",
+            "uid": "poc-loki"
+          }
+        }
+      ],
+      "transformations": [
+        {
+          "id": "extractFields",
+          "options": {
+            "source": "Line",
+            "format": "json"
+          }
+        },
+        {
+          "id": "filterFieldsByName",
+          "options": {
+            "include": {
+              "names": [
+                "Time",
+                "event",
+                "status",
+                "correlation_id"
+              ]
+            }
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "indexByName": {
+              "Time": 0,
+              "event": 1,
+              "status": 2,
+              "correlation_id": 3
+            },
+            "renameByName": {
+              "Time": "Horário",
+              "event": "Ação",
+              "status": "HTTP",
+              "correlation_id": "Requisição"
+            }
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "sort": [
+              {
+                "field": "Horário",
+                "desc": false
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

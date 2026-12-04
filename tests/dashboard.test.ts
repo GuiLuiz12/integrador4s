@@ -37,7 +37,7 @@ test('drill-down conserva período, kiosk e correlação codificada na URL', () 
   assert.equal(link.searchParams.get('var-correlacao'), 'req?&=1');
 });
 
-test('as duas visões são determinísticas e preservam os dados dos cenários', async () => {
+test('as cinco visões são determinísticas e preservam os dados dos cenários', async () => {
   const modelModule = new URL('../scripts/dashboard-model.mjs', import.meta.url).href;
   const { buildDashboards, DASHBOARDS } = await import(modelModule);
   const sprint2 = JSON.parse(readFileSync(new URL('../analysis/sprint2/analysis.json', import.meta.url), 'utf8'));
@@ -46,16 +46,102 @@ test('as duas visões são determinísticas e preservam os dados dos cenários',
   const dashboards = buildDashboards(sprint2, sprint3);
   assert.deepEqual(dashboards, buildDashboards(sprint2, sprint3));
   assert.equal(JSON.stringify([sprint2, sprint3]), originals, 'A apresentação não altera análises preservadas');
-  assert.equal(DASHBOARDS.executive.blocks.length, 8);
-  assert.equal(DASHBOARDS.technical.blocks.length, 9);
-  const response = dashboards.executive.panels.find((panel: { id: number }) => panel.id === 2);
-  assert.match(response.targets[0].csvContent, /Clínico.*1/);
-  assert.match(response.targets[0].csvContent, /Coleta.*1/);
-  assert.match(response.targets[0].csvContent, /Login.*2/);
-  const continuity = dashboards.executive.panels.find((panel: { id: number }) => panel.id === 5);
-  const loginFailure = continuity.targets.find((target: { legendFormat: string }) => target.legendFormat === 'Login 503');
+  assert.equal(Object.keys(dashboards).length, 5);
+  for (const [key, definition] of Object.entries(dashboards) as [string, any][]) {
+    const contract = DASHBOARDS[key];
+    assert.equal(contract.blocks.length, key === 'risks' ? 9 : 8);
+    assert.deepEqual(definition, JSON.parse(readFileSync(new URL('../dashboards/' + contract.file, import.meta.url), 'utf8')));
+    assert.equal(definition.links.length, 4);
+    const ids = definition.panels.flatMap((p: any) => [p.id, ...(p.panels ?? []).map((child: any) => child.id)]);
+    assert.equal(new Set(ids).size, ids.length);
+    assert.equal(definition.panels.filter((p: any) => !['text', 'row'].includes(p.type)).length, ['risks', 'infrastructure'].includes(key) ? 9 : 8);
+    const occupied = new Set<string>();
+    for (const p of definition.panels) {
+      const { x, y, h, w } = p.gridPos;
+      assert.ok(x >= 0 && x + w <= 24 && w > 0 && h > 0);
+      for (let row = y; row < y + h; row++) for (let col = x; col < x + w; col++) {
+        const cell = row + ':' + col;
+        assert.ok(!occupied.has(cell), 'Sobreposição em ' + definition.uid + ' ' + cell);
+        occupied.add(cell);
+      }
+    }
+    const visible = definition.panels.filter((p: any) => !['row', 'text'].includes(p.type));
+    assert.deepEqual(visible.map((p: any) => p.id).sort(), contract.blocks.flatMap((b: any) => b.panelIds).sort());
+    for (const p of visible) {
+      for (const term of ['Fonte:', 'Recorte:', 'Responsável:', 'Decisão:', 'Meta/limiar:']) assert.ok(p.description.includes(term), p.title);
+    }
+  }
+  const response = dashboards.technical.panels.find((p: any) => p.id === 2);
+  assert.match(response.targets[0].csvContent, /Continuidade \(1\)/);
+  assert.match(response.targets[0].csvContent, /Login \(2\)/);
+  const panels = dashboards.infrastructure.panels.flatMap((p: any) => p.panels ?? [p]);
+  const continuity = panels.find((p: any) => p.id === 5);
+  const loginFailure = continuity.targets.find((target: any) => target.legendFormat === 'Login 503');
   assert.match(loginFailure.expr, /route="\/auth\/login"/);
-  assert.doesNotMatch(loginFailure.expr, /traffic=/, 'Login indisponível antes de autenticar não possui tráfego clínico');
-  const latency = dashboards.technical.panels.find((panel: { id: number }) => panel.id === 101);
-  assert.match(latency.title, /bem-sucedidas/);
+  assert.doesNotMatch(loginFailure.expr, /traffic=/);
+  assert.match(panels.find((p: any) => p.id === 101).title, /bem-sucedidas/);
+  const value = (view: any, id: number) => view.panels.find((p: any) => p.id === id).targets[0].csvContent.split('\n').at(-1);
+  assert.equal(value(dashboards.governance, 605), '"25"');
+  assert.equal(value(dashboards.governance, 603), '"50"');
+  assert.equal(value(dashboards.risks, 503), '"80"');
+  const groups = (data: any) => data.executive.panels.find((p: any) => p.id === 15).targets[0].csvContent;
+  assert.match(groups(dashboards), /"50","100","100","0"$/);
+  const noRecovery = buildDashboards(sprint2, { ...sprint3, controls: sprint3.controls.map((c: any) =>
+    ['CT-09', 'CT-10'].includes(c.id) ? { ...c, applicable: false } : c) });
+  assert.match(groups(noRecovery), /"50","100","100",$/, 'Dimensão sem controles aplicáveis não equivale a zero por cento');
+  const treatment = dashboards.risks.panels.find((p: any) => p.id === 505);
+  assert.match(treatment.targets[0].csvContent, /"5","0"$/);
+  const empty = buildDashboards(sprint2, { ...sprint3, actions: sprint3.actions.filter((a: any) => a.priority !== 'P1') });
+  assert.equal(value(empty.governance, 605), '', 'Ausência de ações P1 não deve produzir zero por cento');
+});
+
+test('a apresentação mantém unidades comparáveis, ordenação e semântica de alerta', () => {
+  const readDashboard = (name: string) => JSON.parse(readFileSync(new URL('../dashboards/' + name + '.json', import.meta.url), 'utf8'));
+  const infra = readDashboard('infraestrutura');
+  const panel = (dashboard: any, id: number) => dashboard.panels.find((p: any) => p.id === id);
+  const volume = panel(infra, 103), errors = panel(infra, 102);
+  assert.equal(volume.targets.length, 1);
+  assert.equal(errors.fieldConfig.defaults.unit, 'reqps');
+  assert.equal(errors.targets.length, 2);
+  for (const t of errors.targets) assert.doesNotMatch(t.expr, /100 \*/);
+  assert.deepEqual(volume.options.legend.calcs, ['mean', 'lastNotNull']);
+  for (const id of [430, 431]) {
+    const ranking = panel(infra, id);
+    assert.equal(ranking.options.orientation, 'horizontal');
+    assert.match(ranking.targets[0].expr, /sort_desc\(topk\(8,/);
+    assert.equal(ranking.targets[0].instant, true);
+    assert.equal(ranking.targets[0].range, false);
+    assert.match(ranking.targets[0].expr, /\$\{servico:regex\}/);
+  }
+  const executive = readDashboard('saude');
+  for (const id of [11, 12]) {
+    const gauge = panel(executive, id);
+    assert.equal(gauge.type, 'bargauge');
+    assert.equal(gauge.fieldConfig.defaults.color.fixedColor, id === 12 ? '#A59AFF' : '#5B8CFF');
+    assert.equal(gauge.options.showThresholdMarkers, false);
+  }
+  const failures = panel(readDashboard('secops'), 3);
+  assert.match(failures.targets[0].expr, /ALERTS\{alertname="FalhasDeLoginRepetidas",alertstate="firing"\}/);
+});
+
+test('Navy mantém os números de risco, a cronologia e o estado de coleta independentes', () => {
+  const read = (name: string) => JSON.parse(readFileSync(new URL('../dashboards/' + name + '.json', import.meta.url), 'utf8'));
+  const panels = (name: string) => read(name).panels.flatMap((p: any) => p.panels ?? [p]);
+  const risks = panels('riscos'), executive = panels('saude'), sec = panels('secops');
+  const n = JSON.parse(readFileSync(new URL('../analysis/sprint3/analysis.json', import.meta.url), 'utf8')).risks.length;
+  for (const panel of [...risks, ...executive].filter(p => [4, 501, 502].includes(p.id))) {
+    assert.equal(panel.fieldConfig.defaults.unit, 'suffix: de ' + n);
+    assert.equal(panel.options.textMode, 'value');
+  }
+  const timeline = sec.find((p: any) => p.id === 110);
+  assert.equal(timeline.targets.filter((t: any) => t.range).length, 1);
+  assert.match(timeline.targets[1].expr, /^absent_over_time\(ALERTS.*\) \* NaN$/);
+  assert.match(timeline.targets[0].expr, /^ALERTS/);
+  assert.match(sec.find((p: any) => p.id === 119).targets[0].expr, /up\{job="prometheus"/);
+  assert.equal(sec.find((p: any) => p.id === 425).gridPos.w, 24);
+  for (const p of ['saude', 'secops', 'governanca', 'infraestrutura', 'riscos'].flatMap(panels).filter(p => p.type === 'table')) {
+    assert.equal(p.options.cellHeight, 'md');
+    assert.equal(p.options.showHeader, true);
+    assert.equal(p.fieldConfig.defaults.custom.wrapText, false);
+  }
 });

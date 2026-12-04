@@ -29,8 +29,8 @@ class GrafanaThemeTests(unittest.TestCase):
 
         self.assertEqual(theme.configure_theme(request), 2)
         for path, values in original.items():
-            self.assertEqual(preferences[path], {**values, "theme": "aubergine"})
-        self.assertEqual([payload for _, payload in patches], [{"theme": "aubergine"}] * 2)
+            self.assertEqual(preferences[path], {**values, "theme": "sapphiredusk"})
+        self.assertEqual([payload for _, payload in patches], [{"theme": "sapphiredusk"}] * 2)
         self.assertEqual(theme.configure_theme(request), 0)
         self.assertEqual(len(patches), 2)
 

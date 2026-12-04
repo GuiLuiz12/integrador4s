@@ -7,7 +7,7 @@ import sys
 import urllib.request
 
 ROOT = Path(__file__).resolve().parent.parent
-THEME = "aubergine"
+THEME = "sapphiredusk"
 GRAFANA = "http://127.0.0.1:3001"
 
 
@@ -59,7 +59,7 @@ def main():
         if not password:
             raise ValueError("Senha do Grafana ausente.")
         changed = configure_theme(grafana_request(password))
-        print(f"[start] Tema Aubergine confirmado na organização e no administrador ({changed} alterações).")
+        print(f"[start] Tema Sapphire Dusk confirmado na organização e no administrador ({changed} alterações).")
         return 0
     except Exception:
         # HTTP errors and server responses must never expose authentication data.

@@ -94,15 +94,22 @@ As notas de risco residual conservam P/I quando a evidência demonstra melhoria 
 
 ## Leitura dos dashboards CyPark
 
-A entrada executiva conserva o UID `saude-v01`; o UID `cypark-secops` abre a investigação técnica. A navegação entre blocos conserva o intervalo e o contexto, inclusive em kiosk. Instalação, operação e capturas estão no [manual principal](../README.md#dashboards-cypark).
+A Executiva abre as quatro visões de investigação. Cada painel informa a fonte, o recorte, a meta disponível, o responsável e a decisão esperada. A [tabela de rastreabilidade](rastreabilidade-dashboards.md) acompanha o gerador e inclui os 42 painéis principais das cinco visões.
 
-| Visão | Blocos principais | Recorte |
-|---|---|---|
-| Executiva | Disponibilidade; resposta dos ensaios; falhas de login; distribuição de riscos; continuidade clínica; achados por ativo; matriz inerente; tratamentos prioritários | Métricas ao vivo no período selecionado; registros com data do checkpoint; ensaios com categoria, data e n |
-| Operação & SecOps | p95/erros; vazão/rede; capacidade APP-01, DB-01 e HOST-01; coleta; alertas/incidentes; vulnerabilidades; autenticação/logs | Séries e logs no período selecionado; classificação e situação dos incidentes conforme os registros preservados |
-| Detalhes expansíveis | Controles, evolução, ações completas, riscos residuais, infraestrutura dos nove serviços e histórico das sprints | Cada tabela histórica mantém seu período; a infraestrutura operacional respeita os filtros indicados |
+| Indicador derivado | Cálculo e interpretação |
+|---|---|
+| Orçamento de falhas | 100 × (100 − disponibilidade observada) / (100 − 99). A mesma janela da disponibilidade informa amostras e completude. Acima de 100% indica consumo superior ao orçamento do período. |
+| Taxa de falhas de login | 100 × taxa de 401 / taxa de todas as respostas da rota de login nos últimos 5 min. Inclui 503 no denominador. Sem respostas, o painel fica sem valor. |
+| Exposição prioritária | 100 × riscos residuais altos ou críticos / riscos avaliados. Apetite formal não avaliado. |
+| Aderência interna e acesso | Implementados / aplicáveis × 100. O recorte de acesso abrange CT-01 a CT-04. Cada controle parcial recebe zero crédito no numerador. |
+| Proteção e recuperação por dimensão (15, 606) | Controles implementados divididos pelos aplicáveis em cada dimensão. CT-01 a CT-04 compõem acesso, CT-05 detecção, CT-06 a CT-08 minimização e evidências, CT-09 e CT-10 recuperação e observação. O total usa os dez controles únicos. |
+| Tratamento e redução comprovada (505) | Contagem de riscos com tratamento e ações associadas, ao lado dos que tiveram queda entre as notas inerente e residual no registro. |
+| Incidentes por categoria (111) | IDs distintos dos registros históricos e da avaliação de segurança, agrupados pela categoria registrada. |
+| Amostra de logs validada (609) | S3-VAL registra os campos permitidos e a comparação das entradas originais antes e após o reinício dos coletores. Cada razão usa o tamanho da respectiva amostra. |
+| Ações P1 concluídas | Ações P1 concluídas com fonte e localizador de conclusão / total de ações P1 × 100. Os prazos D+ dependem da aprovação. |
+| Eventos por tipo e status | Loki conta linhas de resposta `authentication` e `record_access` no intervalo. O verificador de logs e a exportação paginada permitem conferir requisições por `service + instance_id + correlation_id`. Um `request_error` permanece disponível na investigação. |
 
-Os oito e nove blocos são grupos de leitura, podendo usar subpainéis alinhados para unidades diferentes. O filtro de serviço atua na infraestrutura; os filtros de evento/correlação atuam nos logs da API. O campo Correlação aceita o ID literal ou `.*` para todos, não uma regex arbitrária. A correlação deve ser interpretada junto de `service` e `instance_id`, pois um diagnóstico `request_error` não é uma nova resposta da requisição.
+Os recortes históricos distinguem baseline de 21/10, experimento de 26/10 e avaliação de 16/11/2026. Em Governança, as seções recolhidas disponibilizam os catálogos completos das sprints e os localizadores B/E/C/S3. Controles técnicos de proteção de dados são um agrupamento de critérios internos. A avaliação jurídica de LGPD e a definição formal de apetite de risco dependem de decisões externas ao painel. A data de aprovação do plano segue sem registro. Pacientes distintos, RTO/RPO comprovados, perda financeira e SLA mensal ficam sem avaliação.
 
 Na síntese de incidentes, indisponibilidade clínica (`INC-01`, n=1), perda de coleta (`INC-02`, n=1) e autenticação (`INC-03`/`INC-04`, n=2) são apresentados separadamente. Os valores históricos consolidados da Sprint 2 continuam preservados em sua seção, sem serem usados como média de uma única categoria nem agregados aos novos ensaios. MTTD mede início até detecção; MTTR mede detecção até a recuperação/encerramento definido em cada cenário. O tempo até a ação tem bases distintas: início→solicitação na Sprint 2, detecção→interrupção do gerador na Sprint 3.
 
@@ -110,6 +117,6 @@ A continuidade clínica separa consultas 2xx, consultas 5xx e respostas 503 de `
 
 Exposição por ativo combina quantidade/severidade dos achados, acesso e dependência operacional; a barra conta achados e não cria score. A matriz usa P × I qualitativo; risco inerente e residual mantêm seus significados. O plano mostra a cobertura de tratamentos definidos separada das ações concluídas. Conformidade refere-se à diretriz interna, não a uma avaliação de LGPD.
 
-A rotação Docker de 10 MB × 3 arquivos e a retenção Loki de sete dias são configurações. Não há indicador de volume dos logs locais nem comprovação de sete dias contínuos nessas leituras. Ausência de dados aparece em cinza, sem ser convertida em zero incidentes ou disponibilidade de 100%; lacunas não são interpoladas. Verde, amarelo e vermelho codificam estados com rótulos; ciano/lavanda são acentos e séries sem classificação de risco.
+A rotação Docker de 10 MB × 3 arquivos e a retenção Loki de sete dias são configurações. Não há indicador de volume dos logs locais nem comprovação de sete dias contínuos nessas leituras. Ausência de dados aparece em cinza, sem ser convertida em zero incidentes ou disponibilidade de 100%; lacunas não são interpoladas. Os painéis aplicam as [convenções de cor e leitura](estilo-dashboards.md).
 
 As figuras de entrega devem preservar títulos, período, fonte e legenda, conforme o [guia estático](entrega-sprint3.md). Capturas novas recebem diretório próprio; as figuras e os pacotes históricos permanecem preservados.

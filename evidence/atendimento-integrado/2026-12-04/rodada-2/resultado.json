@@ -1,0 +1,45 @@
+{
+  "result": "passed",
+  "started_at": "2026-12-04T22:57:59.641Z",
+  "steps": [
+    {
+      "event": "authentication",
+      "status": 200,
+      "at": "2026-12-04T22:58:11.426Z"
+    },
+    {
+      "event": "record_access",
+      "status": 200,
+      "at": "2026-12-04T22:58:11.632Z"
+    },
+    {
+      "event": "record_access",
+      "status": 503,
+      "at": "2026-12-04T22:58:33.109Z"
+    },
+    {
+      "event": "authentication",
+      "status": 503,
+      "at": "2026-12-04T22:58:33.286Z"
+    },
+    {
+      "event": "authentication",
+      "status": 200,
+      "at": "2026-12-04T22:59:10.320Z"
+    },
+    {
+      "event": "record_access",
+      "status": 200,
+      "at": "2026-12-04T22:59:10.373Z"
+    }
+  ],
+  "out": "evidence/runs/atendimento-2026-12-04T22-57-58.623Z",
+  "round": "fa55cc24-1a3a-44d3-80cb-0a30a862c15f",
+  "four_visible_seconds": 34.556,
+  "presentation_seconds": 47.192,
+  "maintenance_observed_seconds": 46.208,
+  "probe_indisponivel": true,
+  "probe_recuperado": true,
+  "respostas_503": true,
+  "database_match": true
+}

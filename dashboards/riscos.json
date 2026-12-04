@@ -1,0 +1,1795 @@
+{
+  "uid": "cypark-riscos",
+  "title": "CyPark · Riscos e vulnerabilidades",
+  "tags": [
+    "cypark",
+    "saude",
+    "sprint-3"
+  ],
+  "schemaVersion": 39,
+  "version": 8,
+  "editable": false,
+  "timezone": "America/Sao_Paulo",
+  "refresh": "15s",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "graphTooltip": 1,
+  "panels": [
+    {
+      "id": 90,
+      "title": "",
+      "type": "text",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 2
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 2,
+          "noValue": "Sem dados",
+          "mappings": [
+            {
+              "type": "special",
+              "options": {
+                "match": "null",
+                "result": {
+                  "text": "Sem dados",
+                  "color": "#A9B7D6"
+                }
+              }
+            }
+          ],
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#26D0FF"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "mode": "markdown",
+        "content": "**CyPark · Riscos e vulnerabilidades**　·　Operação no período selecionado　·　Checkpoint de governança em 16/11/2026"
+      },
+      "targets": [],
+      "transparent": true
+    },
+    {
+      "id": 501,
+      "title": "Críticos residuais",
+      "type": "stat",
+      "gridPos": {
+        "x": 0,
+        "y": 2,
+        "w": 5,
+        "h": 5
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: de 5",
+          "decimals": 0,
+          "noValue": "Sem dados",
+          "mappings": [],
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#FF6B7A"
+          },
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "graphMode": "none",
+        "textMode": "value",
+        "colorMode": "value",
+        "orientation": "auto",
+        "showThresholdMarkers": false,
+        "justifyMode": "center",
+        "text": {
+          "valueSize": 40
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "sprint2-analysis"
+          },
+          "scenarioId": "csv_content",
+          "csvContent": "\"Riscos\"\n\"1\""
+        }
+      ],
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "sprint2-analysis"
+      },
+      "description": "Fonte: analysis/sprint3/analysis.json · risks[].residual.level. Recorte: checkpoint de 16/11/2026 · n=5. Meta/limiar: P × I de 17 a 25. Responsável: Operação / Segurança de TI. Decisão: Priorizar os registros deste nível.",
+      "links": [
+        {
+          "title": "Consultar fontes e localizadores",
+          "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
+          "targetBlank": false
+        }
+      ]
+    },
+    {
+      "id": 502,
+      "title": "Altos residuais",
+      "type": "stat",
+      "gridPos": {
+        "x": 5,
+        "y": 2,
+        "w": 5,
+        "h": 5
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: de 5",
+          "decimals": 0,
+          "noValue": "Sem dados",
+          "mappings": [],
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#FF9F5A"
+          },
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "graphMode": "none",
+        "textMode": "value",
+        "colorMode": "value",
+        "orientation": "auto",
+        "showThresholdMarkers": false,
+        "justifyMode": "center",
+        "text": {
+          "valueSize": 40
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "sprint2-analysis"
+          },
+          "scenarioId": "csv_content",
+          "csvContent": "\"Riscos\"\n\"3\""
+        }
+      ],
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "sprint2-analysis"
+      },
+      "description": "Fonte: analysis/sprint3/analysis.json · risks[].residual.level. Recorte: checkpoint de 16/11/2026 · n=5. Meta/limiar: P × I de 10 a 16. Responsável: Operação / Segurança de TI. Decisão: Priorizar os registros deste nível.",
+      "links": [
+        {
+          "title": "Consultar fontes e localizadores",
+          "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
+          "targetBlank": false
+        }
+      ]
+    },
+    {
+      "id": 503,
+      "title": "Exposição prioritária",
+      "type": "bargauge",
+      "gridPos": {
+        "x": 10,
+        "y": 2,
+        "w": 6,
+        "h": 5
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 0,
+          "noValue": "Sem dados",
+          "mappings": [],
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#FF6B7A"
+          },
+          "min": 0,
+          "max": 100
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "colorMode": "value",
+        "orientation": "horizontal",
+        "showThresholdMarkers": false,
+        "displayMode": "basic",
+        "namePlacement": "top",
+        "text": {
+          "valueSize": 36
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "sprint2-analysis"
+          },
+          "scenarioId": "csv_content",
+          "csvContent": "\"Altos e críticos · 4/5\"\n\"80\""
+        }
+      ],
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "sprint2-analysis"
+      },
+      "description": "Fonte: analysis/sprint3/analysis.json · counts.residual_risks_high_critical / risks.length × 100. Recorte: checkpoint de 16/11/2026 · n=5. Meta/limiar: Sem limiar definido. Responsável: Operação / Segurança de TI. Decisão: Priorizar o tratamento dos riscos altos e críticos. O destaque rosa identifica a presença de risco residual crítico no registro.",
+      "links": [
+        {
+          "title": "Consultar fontes e localizadores",
+          "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
+          "targetBlank": false
+        }
+      ]
+    },
+    {
+      "id": 505,
+      "title": "Tratamento e redução comprovada",
+      "type": "stat",
+      "gridPos": {
+        "x": 16,
+        "y": 2,
+        "w": 8,
+        "h": 5
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix: de 5",
+          "decimals": 0,
+          "noValue": "Sem dados",
+          "mappings": [],
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#26D0FF"
+          },
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "colorMode": "value",
+        "orientation": "auto",
+        "showThresholdMarkers": false
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "sprint2-analysis"
+          },
+          "scenarioId": "csv_content",
+          "csvContent": "\"Tratamento definido\",\"Redução comprovada\"\n\"5\",\"0\""
+        }
+      ],
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "sprint2-analysis"
+      },
+      "description": "Fonte: analysis/sprint3/analysis.json · risks[].treatment, actions, inherent.score e residual.score. Recorte: checkpoint de 16/11/2026 · n=5. Meta/limiar: Sem limiar definido. Responsável: Operação / Segurança de TI. Decisão: Distinguir tratamento planejado e redução documentada.",
+      "links": [
+        {
+          "title": "Consultar fontes e localizadores",
+          "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
+          "targetBlank": false
+        }
+      ]
+    },
+    {
+      "id": 504,
+      "title": "Achados por severidade",
+      "type": "barchart",
+      "gridPos": {
+        "x": 0,
+        "y": 7,
+        "w": 12,
+        "h": 6
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "noValue": "Sem dados",
+          "mappings": [],
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#26D0FF"
+          },
+          "min": 0,
+          "links": [
+            {
+              "title": "Consultar situação dos achados",
+              "url": "/d/cypark-riscos?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-407",
+              "targetBlank": false
+            }
+          ]
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Severidade"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "Alta": {
+                        "text": "Alta",
+                        "color": "#FF9F5A"
+                      },
+                      "Média": {
+                        "text": "Média",
+                        "color": "#F5C451"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "xField": "Severidade",
+        "orientation": "horizontal",
+        "showValue": "always",
+        "stacking": "none",
+        "legend": {
+          "showLegend": false,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        },
+        "colorByField": "Severidade"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "sprint2-analysis"
+          },
+          "scenarioId": "csv_content",
+          "csvContent": "\"Severidade\",\"Achados\"\n\"Alta\",\"2\"\n\"Média\",\"3\""
+        }
+      ],
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "sprint2-analysis"
+      },
+      "description": "Fonte: analysis/sprint2/analysis.json · counts.vulnerabilities_by_severity. Recorte: revisão da Sprint 2 · 26/10/2026 · n=5 achados. Meta/limiar: Sem limiar definido. Responsável: Segurança de TI. Decisão: Verificar a situação do achado no checkpoint e consultar suas fontes.",
+      "links": [
+        {
+          "title": "Consultar situação dos achados",
+          "url": "/d/cypark-riscos?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-407",
+          "targetBlank": false
+        },
+        {
+          "title": "Consultar fontes e localizadores",
+          "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
+          "targetBlank": false
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Ativos com achados",
+      "type": "barchart",
+      "gridPos": {
+        "x": 12,
+        "y": 7,
+        "w": 12,
+        "h": 6
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "noValue": "Sem dados",
+          "mappings": [],
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#26D0FF"
+          },
+          "min": 0,
+          "links": [
+            {
+              "title": "Consultar situação dos achados",
+              "url": "/d/cypark-riscos?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-407",
+              "targetBlank": false
+            }
+          ]
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Alta"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF9F5A"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Média"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#F5C451"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "xField": "Ativo",
+        "orientation": "horizontal",
+        "showValue": "always",
+        "stacking": "normal",
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "sprint2-analysis"
+          },
+          "scenarioId": "csv_content",
+          "csvContent": "\"Ativo\",\"Alta\",\"Média\"\n\"APP-01\",\"1\",\"1\"\n\"DB-01\",\"1\",\"0\"\n\"MON-01\",\"0\",\"1\"\n\"LOG-01\",\"0\",\"1\""
+        }
+      ],
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "sprint2-analysis"
+      },
+      "description": "Fonte: analysis/sprint2/analysis.json · vulnerabilities[].asset e severity. Recorte: revisão da Sprint 2 · 26/10/2026 · n=5 achados. Meta/limiar: Sem limiar definido. Responsável: Segurança de TI. Decisão: Verificar a situação do achado no checkpoint e consultar suas fontes.",
+      "links": [
+        {
+          "title": "Consultar situação dos achados",
+          "url": "/d/cypark-riscos?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-407",
+          "targetBlank": false
+        },
+        {
+          "title": "Consultar fontes e localizadores",
+          "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
+          "targetBlank": false
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Matriz inerente · P × I",
+      "type": "table",
+      "gridPos": {
+        "x": 0,
+        "y": 13,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "noValue": "Sem dados",
+          "mappings": [],
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#26D0FF"
+          },
+          "custom": {
+            "minWidth": 86,
+            "align": "auto",
+            "wrapText": false,
+            "wrapHeaderText": true,
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": true
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "P ↓ / I →"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 76
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "1"
+            },
+            "properties": [
+              {
+                "id": "custom.styleField",
+                "value": "Estilo I=1"
+              },
+              {
+                "id": "custom.align",
+                "value": "center"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Estilo I=1"
+            },
+            "properties": [
+              {
+                "id": "custom.hidden",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "2"
+            },
+            "properties": [
+              {
+                "id": "custom.styleField",
+                "value": "Estilo I=2"
+              },
+              {
+                "id": "custom.align",
+                "value": "center"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Estilo I=2"
+            },
+            "properties": [
+              {
+                "id": "custom.hidden",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "3"
+            },
+            "properties": [
+              {
+                "id": "custom.styleField",
+                "value": "Estilo I=3"
+              },
+              {
+                "id": "custom.align",
+                "value": "center"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Estilo I=3"
+            },
+            "properties": [
+              {
+                "id": "custom.hidden",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "4"
+            },
+            "properties": [
+              {
+                "id": "custom.styleField",
+                "value": "Estilo I=4"
+              },
+              {
+                "id": "custom.align",
+                "value": "center"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Estilo I=4"
+            },
+            "properties": [
+              {
+                "id": "custom.hidden",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "5"
+            },
+            "properties": [
+              {
+                "id": "custom.styleField",
+                "value": "Estilo I=5"
+              },
+              {
+                "id": "custom.align",
+                "value": "center"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Estilo I=5"
+            },
+            "properties": [
+              {
+                "id": "custom.hidden",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "md",
+        "footer": {
+          "show": false
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "sprint2-analysis"
+          },
+          "scenarioId": "csv_content",
+          "csvContent": "\"P ↓ / I →\",\"1\",\"2\",\"3\",\"4\",\"5\",\"Estilo I=1\",\"Estilo I=2\",\"Estilo I=3\",\"Estilo I=4\",\"Estilo I=5\"\n\"P 5\",\"—\",\"—\",\"—\",\"—\",\"—\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\"\n\"P 4\",\"—\",\"—\",\"—\",\"—\",\"R-01\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#0B1220\"\",\"\"backgroundColor\"\":\"\"#FF6B7A\"\",\"\"fontWeight\"\":600}\"\n\"P 3\",\"—\",\"—\",\"—\",\"R-03 / R-04\",\"R-02\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#0B1220\"\",\"\"backgroundColor\"\":\"\"#FF9F5A\"\",\"\"fontWeight\"\":600}\",\"{\"\"color\"\":\"\"#0B1220\"\",\"\"backgroundColor\"\":\"\"#FF9F5A\"\",\"\"fontWeight\"\":600}\"\n\"P 2\",\"—\",\"—\",\"—\",\"R-05\",\"—\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#0B1220\"\",\"\"backgroundColor\"\":\"\"#F5C451\"\",\"\"fontWeight\"\":600}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\"\n\"P 1\",\"—\",\"—\",\"—\",\"—\",\"—\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\""
+        }
+      ],
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "sprint2-analysis"
+      },
+      "description": "Avaliação qualitativa P × I (1–5). Baixo 1–4; moderado 5–9; alto 10–16; crítico 17–25. Células vazias não possuem riscos. Melhorar detecção não reduz automaticamente o risco residual. Fonte: analysis/sprint3/analysis.json · risks[].inherent.probability × impact. Recorte: checkpoint de 16/11/2026 · n=5. Meta/limiar: baixo 1–4, moderado 5–9, alto 10–16, crítico 17–25. Responsável: Operação / Segurança de TI. Decisão: Revisar as avaliações e justificativas.",
+      "links": [
+        {
+          "title": "Consultar fontes e localizadores",
+          "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
+          "targetBlank": false
+        }
+      ]
+    },
+    {
+      "id": 406,
+      "title": "Matriz residual · P × I",
+      "type": "table",
+      "gridPos": {
+        "x": 12,
+        "y": 13,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "noValue": "Sem dados",
+          "mappings": [],
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#26D0FF"
+          },
+          "custom": {
+            "minWidth": 86,
+            "align": "auto",
+            "wrapText": false,
+            "wrapHeaderText": true,
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": true
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "P ↓ / I →"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 76
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "1"
+            },
+            "properties": [
+              {
+                "id": "custom.styleField",
+                "value": "Estilo I=1"
+              },
+              {
+                "id": "custom.align",
+                "value": "center"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Estilo I=1"
+            },
+            "properties": [
+              {
+                "id": "custom.hidden",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "2"
+            },
+            "properties": [
+              {
+                "id": "custom.styleField",
+                "value": "Estilo I=2"
+              },
+              {
+                "id": "custom.align",
+                "value": "center"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Estilo I=2"
+            },
+            "properties": [
+              {
+                "id": "custom.hidden",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "3"
+            },
+            "properties": [
+              {
+                "id": "custom.styleField",
+                "value": "Estilo I=3"
+              },
+              {
+                "id": "custom.align",
+                "value": "center"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Estilo I=3"
+            },
+            "properties": [
+              {
+                "id": "custom.hidden",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "4"
+            },
+            "properties": [
+              {
+                "id": "custom.styleField",
+                "value": "Estilo I=4"
+              },
+              {
+                "id": "custom.align",
+                "value": "center"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Estilo I=4"
+            },
+            "properties": [
+              {
+                "id": "custom.hidden",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "5"
+            },
+            "properties": [
+              {
+                "id": "custom.styleField",
+                "value": "Estilo I=5"
+              },
+              {
+                "id": "custom.align",
+                "value": "center"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Estilo I=5"
+            },
+            "properties": [
+              {
+                "id": "custom.hidden",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "md",
+        "footer": {
+          "show": false
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "sprint2-analysis"
+          },
+          "scenarioId": "csv_content",
+          "csvContent": "\"P ↓ / I →\",\"1\",\"2\",\"3\",\"4\",\"5\",\"Estilo I=1\",\"Estilo I=2\",\"Estilo I=3\",\"Estilo I=4\",\"Estilo I=5\"\n\"P 5\",\"—\",\"—\",\"—\",\"—\",\"—\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\"\n\"P 4\",\"—\",\"—\",\"—\",\"—\",\"R-01\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#0B1220\"\",\"\"backgroundColor\"\":\"\"#FF6B7A\"\",\"\"fontWeight\"\":600}\"\n\"P 3\",\"—\",\"—\",\"—\",\"R-03 / R-04\",\"R-02\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#0B1220\"\",\"\"backgroundColor\"\":\"\"#FF9F5A\"\",\"\"fontWeight\"\":600}\",\"{\"\"color\"\":\"\"#0B1220\"\",\"\"backgroundColor\"\":\"\"#FF9F5A\"\",\"\"fontWeight\"\":600}\"\n\"P 2\",\"—\",\"—\",\"—\",\"R-05\",\"—\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#0B1220\"\",\"\"backgroundColor\"\":\"\"#F5C451\"\",\"\"fontWeight\"\":600}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\"\n\"P 1\",\"—\",\"—\",\"—\",\"—\",\"—\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\",\"{\"\"color\"\":\"\"#A9B7D6\"\"}\""
+        }
+      ],
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "sprint2-analysis"
+      },
+      "description": "Avaliação qualitativa P × I (1–5). Baixo 1–4; moderado 5–9; alto 10–16; crítico 17–25. Células vazias não possuem riscos. Melhorar detecção não reduz automaticamente o risco residual. Fonte: analysis/sprint3/analysis.json · risks[].residual.probability × impact. Recorte: checkpoint de 16/11/2026 · n=5. Meta/limiar: baixo 1–4, moderado 5–9, alto 10–16, crítico 17–25. Responsável: Operação / Segurança de TI. Decisão: Revisar as avaliações e justificativas.",
+      "links": [
+        {
+          "title": "Consultar fontes e localizadores",
+          "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
+          "targetBlank": false
+        }
+      ]
+    },
+    {
+      "id": 405,
+      "title": "Registro de riscos e tratamento",
+      "type": "table",
+      "gridPos": {
+        "x": 0,
+        "y": 21,
+        "w": 24,
+        "h": 11
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 2,
+          "noValue": "Sem dados",
+          "mappings": [],
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#26D0FF"
+          },
+          "custom": {
+            "minWidth": 86,
+            "align": "auto",
+            "wrapText": false,
+            "wrapHeaderText": true,
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": true,
+            "styleField": "Estilo de apresentação"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ID"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 68
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Ativo"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 180
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Residual"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 95
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Responsável"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 140
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Tratamento"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 110
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Ações"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 160
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Residual"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "Crítico": {
+                        "text": "Crítico",
+                        "color": "#FF6B7A"
+                      },
+                      "Alto": {
+                        "text": "Alto",
+                        "color": "#FF9F5A"
+                      },
+                      "Moderado": {
+                        "text": "Moderado",
+                        "color": "#F5C451"
+                      },
+                      "Baixo": {
+                        "text": "Baixo",
+                        "color": "#5B8CFF"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Residual"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Nível residual"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ID"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Consultar notas e justificativa",
+                    "url": "/d/cypark-riscos?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-506",
+                    "targetBlank": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Incidentes"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Consultar incidente na cronologia",
+                    "url": "/d/cypark-secops?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-425",
+                    "targetBlank": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Ações"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Abrir plano de ação",
+                    "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-403",
+                    "targetBlank": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Evidências"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Conferir fontes",
+                    "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
+                    "targetBlank": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Estilo de apresentação"
+            },
+            "properties": [
+              {
+                "id": "custom.hidden",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ID"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 82
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Ativo"
+            },
+            "properties": [
+              {
+                "id": "custom.wrapText",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Responsável"
+            },
+            "properties": [
+              {
+                "id": "custom.wrapText",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Tratamento"
+            },
+            "properties": [
+              {
+                "id": "custom.wrapText",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Impacto"
+            },
+            "properties": [
+              {
+                "id": "custom.wrapText",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Evidências"
+            },
+            "properties": [
+              {
+                "id": "custom.wrapText",
+                "value": true
+              },
+              {
+                "id": "custom.width",
+                "value": 190
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "md",
+        "footer": {
+          "show": false
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "sprint2-analysis"
+          },
+          "scenarioId": "csv_content",
+          "csvContent": "\"ID\",\"Ativo\",\"Residual\",\"Nota\",\"Responsável\",\"Tratamento\",\"Ações\",\"Incidentes\",\"Impacto\",\"Evidências\",\"Estilo de apresentação\"\n\"R-01\",\"DB-01 / atendimento\",\"Crítico\",\"20\",\"Operação de TI\",\"Reduzir\",\"AC-01\",\"INC-01\",\"Interrupção do atendimento e atraso na consulta de registros\",\"C01, E05, E04, S3-VAL\",\"{\"\"backgroundColor\"\":\"\"#111A2E\"\"}\"\n\"R-02\",\"APP-01 / acesso clínico\",\"Alto\",\"15\",\"Desenvolvimento\",\"Reduzir\",\"AC-02\",\"\",\"Exposição indevida de informações clínicas\",\"C02, C03, S3-VAL\",\"{\"\"backgroundColor\"\":\"\"#16213A\"\"}\"\n\"R-03\",\"APP-01 / autenticação\",\"Alto\",\"12\",\"Segurança de TI\",\"Reduzir\",\"AC-03, AC-04\",\"INC-03, INC-04\",\"Acesso indevido ou degradação do serviço\",\"C02, E04, E05, S3-VAL\",\"{\"\"backgroundColor\"\":\"\"#111A2E\"\"}\"\n\"R-04\",\"MON-01 / detecção\",\"Alto\",\"12\",\"Operação de TI\",\"Reduzir\",\"AC-05, AC-06\",\"INC-02\",\"Maior duração do impacto por ausência de diagnóstico\",\"C01, E03, E05, S3-VAL\",\"{\"\"backgroundColor\"\":\"\"#16213A\"\"}\"\n\"R-05\",\"LOG-01 / investigação\",\"Moderado\",\"8\",\"Operação de TI\",\"Reduzir\",\"AC-07, AC-08, AC-09, AC-10\",\"\",\"Atraso na investigação e tratamento inadequado\",\"C01, C05, S3-VAL\",\"{\"\"backgroundColor\"\":\"\"#111A2E\"\"}\""
+        }
+      ],
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "sprint2-analysis"
+      },
+      "description": "Fonte: analysis/sprint3/analysis.json · risks[].impact_description, residual, owner, treatment, actions, technical_evidence. Recorte: checkpoint de 16/11/2026 · n=5. Meta/limiar: Sem limiar definido. Responsável: Operação / Segurança de TI. Decisão: Conferir o tratamento e a sustentação do risco residual.",
+      "links": [
+        {
+          "title": "Consultar fontes e localizadores",
+          "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
+          "targetBlank": false
+        }
+      ]
+    },
+    {
+      "id": 400,
+      "title": "Achados históricos e situação atual",
+      "type": "row",
+      "collapsed": true,
+      "gridPos": {
+        "x": 0,
+        "y": 32,
+        "w": 24,
+        "h": 1
+      },
+      "panels": [
+        {
+          "id": 506,
+          "title": "Justificativas e notas de risco",
+          "type": "table",
+          "gridPos": {
+            "x": 0,
+            "y": 33,
+            "w": 24,
+            "h": 6
+          },
+          "fieldConfig": {
+            "defaults": {
+              "unit": "short",
+              "decimals": 2,
+              "noValue": "Sem dados",
+              "mappings": [],
+              "color": {
+                "mode": "fixed",
+                "fixedColor": "#26D0FF"
+              },
+              "custom": {
+                "minWidth": 86,
+                "align": "auto",
+                "wrapText": false,
+                "wrapHeaderText": true,
+                "cellOptions": {
+                  "type": "auto"
+                },
+                "inspect": true,
+                "styleField": "Estilo de apresentação"
+              }
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Estilo de apresentação"
+                },
+                "properties": [
+                  {
+                    "id": "custom.hidden",
+                    "value": true
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "ID"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 82
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Justificativa residual"
+                },
+                "properties": [
+                  {
+                    "id": "custom.wrapText",
+                    "value": true
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Evidências"
+                },
+                "properties": [
+                  {
+                    "id": "custom.wrapText",
+                    "value": true
+                  },
+                  {
+                    "id": "custom.width",
+                    "value": 190
+                  }
+                ]
+              }
+            ]
+          },
+          "options": {
+            "showHeader": true,
+            "cellHeight": "md",
+            "footer": {
+              "show": false
+            }
+          },
+          "targets": [
+            {
+              "refId": "A",
+              "datasource": {
+                "type": "grafana-testdata-datasource",
+                "uid": "sprint2-analysis"
+              },
+              "scenarioId": "csv_content",
+              "csvContent": "\"ID\",\"Inerente\",\"Residual\",\"Justificativa residual\",\"Evidências\",\"Estilo de apresentação\"\n\"R-01\",\"20\",\"20\",\"Avaliação conservadora: as melhorias de detecção e investigação não demonstram redução de probabilidade ou impacto. P/I preservados.\",\"C01, E05, E04, S3-VAL\",\"{\"\"backgroundColor\"\":\"\"#111A2E\"\"}\"\n\"R-02\",\"15\",\"15\",\"Avaliação conservadora: as melhorias de detecção e investigação não demonstram redução de probabilidade ou impacto. P/I preservados.\",\"C02, C03, S3-VAL\",\"{\"\"backgroundColor\"\":\"\"#16213A\"\"}\"\n\"R-03\",\"12\",\"12\",\"Avaliação conservadora: as melhorias de detecção e investigação não demonstram redução de probabilidade ou impacto. P/I preservados.\",\"C02, E04, E05, S3-VAL\",\"{\"\"backgroundColor\"\":\"\"#111A2E\"\"}\"\n\"R-04\",\"12\",\"12\",\"Avaliação conservadora: as melhorias de detecção e investigação não demonstram redução de probabilidade ou impacto. P/I preservados.\",\"C01, E03, E05, S3-VAL\",\"{\"\"backgroundColor\"\":\"\"#16213A\"\"}\"\n\"R-05\",\"8\",\"8\",\"Avaliação conservadora: as melhorias de detecção e investigação não demonstram redução de probabilidade ou impacto. P/I preservados.\",\"C01, C05, S3-VAL\",\"{\"\"backgroundColor\"\":\"\"#111A2E\"\"}\""
+            }
+          ],
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "sprint2-analysis"
+          },
+          "description": "Fonte: analysis/sprint3/analysis.json · risks[].inherent e residual. Recorte: checkpoint de 16/11/2026 · n=5. Meta/limiar: Sem limiar definido. Responsável: Operação / Segurança de TI. Decisão: Conferir a evidência antes de reconhecer redução.",
+          "links": [
+            {
+              "title": "Consultar fontes e localizadores",
+              "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
+              "targetBlank": false
+            }
+          ]
+        },
+        {
+          "id": 407,
+          "title": "Achados históricos · situação atual",
+          "type": "table",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "sprint2-analysis"
+          },
+          "gridPos": {
+            "x": 0,
+            "y": 39,
+            "w": 24,
+            "h": 11
+          },
+          "description": "Avaliação em 2026-11-16T22:24:19.831708+00:00. Diretriz interna do projeto; não representa certificação ou conformidade legal. Recortes fixos: INC-03: 2026-11-16T22:17:05.165095+00:00 a 2026-11-16T22:19:39.700898+00:00; INC-04: 2026-11-16T22:20:26.861220+00:00 a 2026-11-16T22:23:08.017920+00:00. O seletor de tempo afeta somente painéis de operação e logs. Os cinco achados preservam sua origem na Sprint 2. Centralização no mesmo host reduz a limitação de consulta, mas não comprova preservação externa nem elimina o risco. Fonte: analysis/sprint3/analysis.json · vulnerabilities[].current_status. Recorte: checkpoint de 16/11/2026 · n=5. Meta/limiar: Sem limiar definido. Responsável: Operação / Segurança de TI. Decisão: Conferir a situação atual e a fonte do achado.",
+          "targets": [
+            {
+              "refId": "A",
+              "datasource": {
+                "type": "grafana-testdata-datasource",
+                "uid": "sprint2-analysis"
+              },
+              "scenarioId": "csv_content",
+              "csvContent": "\"ID\",\"Ativo\",\"Achado\",\"Severidade\",\"Situação atual\",\"Estilo de apresentação\"\n\"VUL-01\",\"APP-01\",\"Leitura sem vínculo entre profissional e prontuário\",\"Alta\",\"Achado permanece; tratamentos não concluídos\",\"{\"\"backgroundColor\"\":\"\"#111A2E\"\"}\"\n\"VUL-02\",\"APP-01\",\"Autenticação sem limitação de tentativas\",\"Média\",\"Detecção verificada; limitação de tentativas pendente\",\"{\"\"backgroundColor\"\":\"\"#16213A\"\"}\"\n\"VUL-03\",\"DB-01\",\"Persistência em instância única\",\"Alta\",\"Achado permanece; tratamentos não concluídos\",\"{\"\"backgroundColor\"\":\"\"#111A2E\"\"}\"\n\"VUL-04\",\"MON-01\",\"Monitoramento concentrado no mesmo host\",\"Média\",\"Achado permanece; tratamentos não concluídos\",\"{\"\"backgroundColor\"\":\"\"#16213A\"\"}\"\n\"VUL-05\",\"LOG-01\",\"Logs locais sujeitos a rotação sem arquivo central\",\"Média\",\"Tratamento parcial; armazenamento central no mesmo host\",\"{\"\"backgroundColor\"\":\"\"#111A2E\"\"}\"",
+              "dropPercent": 0
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "noValue": "—",
+              "unit": "short",
+              "decimals": 0,
+              "custom": {
+                "minWidth": 86,
+                "align": "auto",
+                "wrapText": false,
+                "wrapHeaderText": true,
+                "cellOptions": {
+                  "type": "auto"
+                },
+                "inspect": true,
+                "styleField": "Estilo de apresentação"
+              }
+            },
+            "overrides": [
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "ID"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 75
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Ativo"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 80
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Severidade"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 95
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Situação atual"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 430
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Estilo de apresentação"
+                },
+                "properties": [
+                  {
+                    "id": "custom.hidden",
+                    "value": true
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "ID"
+                },
+                "properties": [
+                  {
+                    "id": "custom.width",
+                    "value": 82
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Ativo"
+                },
+                "properties": [
+                  {
+                    "id": "custom.wrapText",
+                    "value": true
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Achado"
+                },
+                "properties": [
+                  {
+                    "id": "custom.wrapText",
+                    "value": true
+                  }
+                ]
+              },
+              {
+                "matcher": {
+                  "id": "byName",
+                  "options": "Situação atual"
+                },
+                "properties": [
+                  {
+                    "id": "custom.wrapText",
+                    "value": true
+                  }
+                ]
+              }
+            ]
+          },
+          "options": {
+            "showHeader": true,
+            "cellHeight": "md",
+            "footer": {
+              "show": false
+            }
+          },
+          "links": [
+            {
+              "title": "Consultar fontes e localizadores",
+              "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true&viewPanel=panel-423",
+              "targetBlank": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "templating": {
+    "list": [
+      {
+        "name": "servico",
+        "label": "Serviço · infraestrutura",
+        "description": "Filtra as séries de contêineres na infraestrutura. O host mantém sua própria série.",
+        "type": "custom",
+        "query": "api,postgres,lab,prometheus,grafana,node-exporter,cadvisor,loki,alloy",
+        "includeAll": true,
+        "allValue": ".*",
+        "multi": false,
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        },
+        "hide": 2,
+        "skipUrlSync": false,
+        "options": [
+          {
+            "text": "All",
+            "value": "$__all",
+            "selected": true
+          },
+          {
+            "text": "api",
+            "value": "api",
+            "selected": false
+          },
+          {
+            "text": "postgres",
+            "value": "postgres",
+            "selected": false
+          },
+          {
+            "text": "lab",
+            "value": "lab",
+            "selected": false
+          },
+          {
+            "text": "prometheus",
+            "value": "prometheus",
+            "selected": false
+          },
+          {
+            "text": "grafana",
+            "value": "grafana",
+            "selected": false
+          },
+          {
+            "text": "node-exporter",
+            "value": "node-exporter",
+            "selected": false
+          },
+          {
+            "text": "cadvisor",
+            "value": "cadvisor",
+            "selected": false
+          },
+          {
+            "text": "loki",
+            "value": "loki",
+            "selected": false
+          },
+          {
+            "text": "alloy",
+            "value": "alloy",
+            "selected": false
+          }
+        ]
+      },
+      {
+        "name": "evento",
+        "label": "Evento · logs API",
+        "description": "Filtra logs da API; não altera métricas nem registros históricos.",
+        "type": "custom",
+        "query": "authentication,record_access,request_error",
+        "includeAll": true,
+        "allValue": ".*",
+        "multi": false,
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        },
+        "hide": 2,
+        "skipUrlSync": false,
+        "options": [
+          {
+            "text": "All",
+            "value": "$__all",
+            "selected": true
+          },
+          {
+            "text": "authentication",
+            "value": "authentication",
+            "selected": false
+          },
+          {
+            "text": "record_access",
+            "value": "record_access",
+            "selected": false
+          },
+          {
+            "text": "request_error",
+            "value": "request_error",
+            "selected": false
+          }
+        ]
+      },
+      {
+        "name": "correlacao",
+        "label": "Correlação · logs",
+        "description": "ID literal ou .* para todos. O detalhe preserva service, instance_id e correlation_id.",
+        "type": "textbox",
+        "query": ".*",
+        "current": {
+          "text": ".*",
+          "value": ".*"
+        },
+        "options": [],
+        "hide": 2,
+        "skipUrlSync": false
+      },
+      {
+        "name": "instancia",
+        "label": "Instância · logs",
+        "type": "textbox",
+        "query": ".*",
+        "current": {
+          "text": ".*",
+          "value": ".*"
+        },
+        "options": [],
+        "hide": 2,
+        "skipUrlSync": false
+      }
+    ]
+  },
+  "links": [
+    {
+      "title": "Executiva",
+      "type": "link",
+      "url": "/d/saude-v01?${__url_time_range}&${__all_variables}&kiosk=true",
+      "targetBlank": false
+    },
+    {
+      "title": "Infraestrutura e continuidade",
+      "type": "link",
+      "url": "/d/cypark-infra?${__url_time_range}&${__all_variables}&kiosk=true",
+      "targetBlank": false
+    },
+    {
+      "title": "Segurança e incidentes",
+      "type": "link",
+      "url": "/d/cypark-secops?${__url_time_range}&${__all_variables}&kiosk=true",
+      "targetBlank": false
+    },
+    {
+      "title": "Governança e privacidade",
+      "type": "link",
+      "url": "/d/cypark-governanca?${__url_time_range}&${__all_variables}&kiosk=true",
+      "targetBlank": false
+    }
+  ],
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+
+> governanca-saude-lab@0.1.0 simulate:db-outage
+> bash scripts/lab.sh fail-db 45
+
+2026-12-04T22:59:46Z interrupção de postgres por 45 s
+ Container governanca-saude-postgres-1 Stopping
+ Container governanca-saude-postgres-1 Stopped
+ Container governanca-saude-postgres-1 Starting
+ Container governanca-saude-postgres-1 Started

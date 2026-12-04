@@ -1,12 +1,39 @@
 # CyPark — Governança em Cibersegurança na Saúde
 
-Projeto da **Sprint 3 — Integrar e comunicar**, com consulta autenticada, logs centralizados e dois dashboards Grafana v1.0: governança executiva e operação/SecOps. Os dados assistenciais são fictícios. O [relatório da Sprint 2](docs/relatorio-sprint2.md) reúne baseline, anomalias, vulnerabilidades, riscos, incidentes e recomendações nas dez seções do modelo de entrega.
+Projeto da **Sprint 3 — Integrar e comunicar**, com consulta autenticada, logs centralizados e cinco dashboards Grafana v1.0 de continuidade, segurança, riscos e governança. Os dados assistenciais são fictícios. O [relatório da Sprint 2](docs/relatorio-sprint2.md) reúne baseline, anomalias, vulnerabilidades, riscos, incidentes e recomendações nas dez seções do modelo de entrega.
 
 Sprint 1 concluída e validada em 17/09/2026. Consulte o [relatório com a DoD](docs/relatorio-sprint1.md) e as [evidências revisadas](evidence/validated/sprint1/README.md). A entrega combina a sessão de falhas de 10/09 com a validação de retomada de 17/09, sem misturar os dois períodos.
 
 O refinamento prepara a análise com baseline separado, falha isolada do probe e exportações rastreáveis. Consulte o [planejamento das três sprints](docs/planejamento.md) e o [contrato das evidências](docs/evidencias.md).
 
-As duas visões combinam operação ao vivo, eventos da API no Loki, análise histórica da Sprint 2 e registros de controles, riscos e ações da Sprint 3. O período operacional, o checkpoint de governança e os ensaios preservados aparecem identificados; os registros históricos não mudam com o seletor de tempo. `npm run analysis:sprint2` preserva a reprodução da análise histórica; `npm run analysis:sprint3` consolida as novas evidências. Ambos atualizam as duas definições de dashboard. O relatório permanece como documento estático: a aplicação não gera nem serve relatórios. A limitação do verificador anterior está documentada no relatório; o resultado original foi mantido.
+As cinco visões combinam operação ao vivo, eventos da API no Loki, análise histórica da Sprint 2 e registros de controles, riscos e ações da Sprint 3. O período operacional, o checkpoint de governança e os ensaios preservados aparecem identificados; os registros históricos não mudam com o seletor de tempo. `npm run analysis:sprint2` preserva a reprodução da análise histórica; `npm run analysis:sprint3` consolida as novas evidências. Ambos atualizam as cinco definições de dashboard. O relatório permanece como documento estático: a aplicação não gera nem serve relatórios. A limitação do verificador anterior está documentada no relatório; o resultado original foi mantido.
+
+## Atendimento clínico na stack principal
+
+Com o laboratório configurado, execute `npm start` e abra a [clínica](http://localhost:3000/). Entre como `profissional2` com a senha local `PROF_2_PASSWORD`. Após entrar, abra o prontuário de demonstração. A mesma API que atende o simulador autentica o profissional e consulta o registro 1 do PostgreSQL existente com o usuário de leitura.
+
+No menu **Apresentação**, abra a segunda janela de login e o Grafana. Autentique-se no Grafana principal com a conta local indicada por `npm run access`. O painel **Investigação · eventos da API** filtra as respostas da rodada por um UUID compartilhado entre as janelas. A clínica mantém o token em memória. O painel mostra hora, operação, status e correlação. Os gráficos operacionais continuam incluindo a atividade normal do simulador e os registros históricos conservam o checkpoint.
+
+### Ensaio com manutenção do PostgreSQL
+
+1. Antes da manutenção, entre na primeira janela e abra o prontuário. Prepare a mesma conta na segunda janela.
+2. No terminal do laboratório, execute `npm run simulate:db-outage -- 45`. Isso interrompe o serviço PostgreSQL de toda a stack durante 45 segundos e o inicia novamente. O volume é preservado. A interface clínica não tem acesso ao Docker.
+3. Na sessão aberta, clique em **Atualizar prontuário**. Na segunda janela, tente entrar. Confira os quatro eventos da rodada no Grafana, em ordem temporal: login 200, consulta 200, consulta 503 e login 503.
+4. Depois da recuperação, repita o login e a consulta. Os dois 200 de recuperação aparecem na mesma rodada. O prazo de dois minutos vale para a apresentação dos primeiros quatro cliques. Para verificar a prontidão, use `npm run health`.
+
+Para repetir o aceite narrado com Chromium, prepare o navegador com `npm run browser:setup` e instale a biblioteca e a voz pt-BR do eSpeak NG conforme o roteiro da PoC. Em um terminal execute `npm run atendimento:verificar`. No segundo, aguarde a mensagem **PRONTO PARA MANUTENÇÃO** antes de iniciar a interrupção do passo 2. O verificador compara a resposta com o PostgreSQL, registra os cliques e os tempos e confere a recuperação no navegador, no Grafana e no Prometheus. As evidências ficam em uma nova pasta em `evidence/runs/`. Consulte o [resultado dos ensaios de 4 de dezembro](evidence/atendimento-integrado/2026-12-04/README.md).
+
+## PoC isolada de atendimento (versão anterior)
+
+Com as dependências do projeto instaladas e o Docker disponível, execute `npm run poc:start`. Abra [Atendimento](http://127.0.0.1:3320/) e use o menu **Apresentação** para preparar a segunda janela de login e o Grafana. Cada visita à URL inicial abre uma rodada. Os links compartilham o identificador dessa rodada.
+
+1. Entre com a conta de demonstração já preenchida. Na lista de prontuários, selecione **Abrir prontuário** para ver o resumo do paciente fictício.
+2. Abra **Apresentação** e clique em **Iniciar simulação de 45 s**. No prontuário aberto, clique em **Atualizar prontuário** e tente entrar com a mesma conta na segunda janela.
+3. Mostre o Grafana. A tabela exibe as quatro respostas reais da API em ordem de horário. O login e a primeira consulta retornam 200. Durante a janela simulada, a consulta e o novo login retornam 503.
+
+A PoC usa a autenticação e a consulta da API clínica com um repositório de dados fictícios em memória. A indisponibilidade é injetada nesse repositório e expira automaticamente. O Alloy lê as respostas da API, envia os eventos ao Loki e o Grafana filtra os identificadores da rodada. Para encerrar a instância, execute `npm run poc:stop`.
+
+Para repetir os dois ensaios automatizados em Linux, prepare o Chromium com `npm run browser:setup` e disponibilize a biblioteca e a voz portuguesa do eSpeak NG. Com a PoC ativa, execute `npm run poc:ensaio`. Cada ensaio reproduz a narração em português no navegador, cronometra os cliques e a troca de janela, confere as quatro linhas no painel e verifica a recuperação após a fala. Os relatórios JSON e as capturas ficam em `evidence/runs/poc/`. Consulte as [capturas da interface clínica e os dois ensaios cronometrados](evidence/poc-atendimento/2026-12-03-interface-clinica/).
 
 Este README concentra as instruções de execução. Os documentos técnicos e históricos estão no [índice de documentação](#documentação).
 
@@ -39,7 +66,7 @@ Cada comando tem uma função:
 
 1. **`./bootstrap.sh`** prepara apenas Node/npm. Preserva uma instalação funcional de Node 22+; quando ausente, instala Node 22.23.2 com npm a partir do [arquivo oficial](https://nodejs.org/dist/v22.23.2/), verificando SHA-256. Instala também ferramentas de download ausentes, se necessário. Não instala Docker nem inicia serviços.
 2. **`npm run setup`** verifica sistema e recursos, instala Docker/Compose/Buildx/Python e outros requisitos ausentes, inicia o daemon Docker se necessário e cria ou preserva `.env`. **Não sobe os contêineres do laboratório.**
-3. **`npm start`** constrói e sobe os nove serviços. Só informa que está pronto após confirmar a consulta autenticada, o Grafana, a cobertura de monitoramento de 100% e as métricas dos nove serviços. Aplica o tema nativo Aubergine, preservado nas preferências do Grafana, e mostra os dois painéis e onde consultar sua senha.
+3. **`npm start`** constrói e sobe os nove serviços. Só informa que está pronto após confirmar a consulta autenticada, o Grafana, a cobertura de monitoramento de 100% e as métricas dos nove serviços. Aplica o tema nativo Sapphire Dusk, preservado nas preferências do Grafana, e mostra as visões do projeto e onde consultar sua senha.
 
 **Não execute `npm ci` para operar o laboratório.** As dependências da aplicação são instaladas nas imagens Docker. `npm ci` é necessário somente para desenvolvimento e ferramentas visuais opcionais. Não é necessário pnpm ou Yarn.
 
@@ -62,7 +89,10 @@ Consulte [validação dos comandos npm](docs/validacao-comandos.md) para disting
 | O que você quer fazer | Comando ou local | Resultado |
 |---|---|---|
 | Acompanhar continuidade, riscos e prioridades | [CyPark · Executiva](http://localhost:3001/d/saude-v01) | Oito blocos de leitura executiva, com operação e avaliações identificadas |
-| Investigar desempenho, alertas e eventos | [CyPark · Operação & SecOps](http://localhost:3001/d/cypark-secops) | Nove blocos técnicos e aprofundamento dos registros e da infraestrutura |
+| Investigar desempenho e coleta | [Infraestrutura e continuidade](http://localhost:3001/d/cypark-infra) | Estado da jornada, latência, vazão e capacidade |
+| Investigar eventos e alertas | [Segurança e incidentes](http://localhost:3001/d/cypark-secops) | Eventos filtrados, alertas e cronologia dos ensaios |
+| Priorizar tratamentos | [Riscos e vulnerabilidades](http://localhost:3001/d/cypark-riscos) | Matrizes inerente e residual, achados e responsáveis |
+| Conferir decisões e registros | [Governança e privacidade](http://localhost:3001/d/cypark-governanca) | Critérios de controle, plano de ação, evidências e catálogos |
 | Ler a entrega da Sprint 2 | [Relatório estático](docs/relatorio-sprint2.md) | Documento histórico com dez seções e referências às fontes preservadas |
 | Descobrir todas as ações | `npm run help` | Catálogo com pré-requisitos, argumentos, duração e efeitos |
 | Consultar endereços e logins | `npm run access` | URLs, usuários e variáveis de senha; nenhum segredo impresso |
@@ -82,11 +112,11 @@ O gerador já produz uma consulta fictícia por segundo. Não é necessário dis
 
 ## Dashboards CyPark
 
-A **visão executiva** reúne oito blocos: disponibilidade do fluxo autenticado; detecção e recuperação dos ensaios; falhas estimadas de login; exposição dos riscos; continuidade clínica; achados por ativo; matriz inerente; e tratamentos prioritários. Os links levam ao detalhe correspondente na **visão técnica**, preservando período e contexto, inclusive em modo kiosk (`?kiosk`). O endereço executivo conserva o favorito anterior e continua sendo a página inicial do Grafana.
+A **Executiva** é a página inicial. Mostra a disponibilidade e o orçamento de falhas no intervalo escolhido, as respostas 503 do experimento e os riscos, controles e ações do checkpoint. Os links em cada visão levam às outras quatro e mantêm o intervalo e os filtros, inclusive em kiosk.
 
-A **visão técnica** reúne nove blocos: p95 junto dos erros 5xx; vazão/rede; capacidade de APP-01, DB-01 e HOST-01; cobertura da coleta; alertas/incidentes; vulnerabilidades; e autenticação/logs. Seções expansíveis mantêm controles, evolução, ações completas, risco residual, infraestrutura dos nove serviços e histórico das sprints. O filtro de serviço atua na infraestrutura; evento e correlação filtram os logs da API. Em **Correlação**, informe o ID literal ou `.*` para todos; o campo não aceita uma expressão regular arbitrária. O detalhamento conserva `instance_id` para interpretar a correlação.
+Cada visão tem oito blocos. Infraestrutura permite filtrar os serviços dos contêineres. Segurança permite escolher o tipo de evento e um ID literal de correlação (`.*` inclui todos). O detalhe de logs preserva a instância. Em Governança, o painel 423 reúne os arquivos e localizadores de evidência. A [tabela de rastreabilidade](docs/rastreabilidade-dashboards.md) relaciona cada bloco à fonte, janela, meta, responsável e decisão. O [registro de validação](docs/validacao-dashboards.md) apresenta os testes, as consultas e a conferência dos eventos.
 
-O tema **Aubergine** usa acentos ciano e lavanda. Verde, amarelo e vermelho continuam indicando estados; alto/crítico e demais níveis também possuem rótulos. Dados ausentes aparecem em cinza. A preferência é aplicada pela API nativa durante `npm start`, sem CSS personalizado nem desativação da sanitização HTML.
+O tema **Sapphire Dusk** mantém as superfícies azul-marinho. Os painéis distinguem operação, comparação histórica e estado pelas cores e pelos rótulos. Infraestrutura separa a jornada clínica da capacidade, mostra as oito maiores utilizações observadas no fim do período e oferece um detalhe para o percentual de 5xx. Consulte as [convenções visuais](docs/estilo-dashboards.md).
 
 O seletor controla métricas e logs operacionais. Riscos, achados, tratamentos e tempos dos ensaios exibem suas próprias datas. MTTD/MTTR aparecem separados entre indisponibilidade clínica (`INC-01`, n=1), perda de coleta (`INC-02`, n=1) e autenticação (`INC-03`/`INC-04`, n=2). A p95 mede consultas bem-sucedidas e deve ser lida junto dos erros. A rotação Docker de 10 MB × 3 e a retenção Loki de sete dias são configurações, não medições de volume armazenado. Consulte as [definições e limites dos indicadores](docs/indicadores.md#leitura-dos-dashboards-cypark).
 
@@ -95,7 +125,10 @@ O seletor controla métricas e logs operacionais. Riscos, achados, tratamentos e
 `npm run setup` cria `.env` com segredos aleatórios e permissão 0600, sem exibi-los. Não sobrescreve um arquivo existente válido. Abra esse arquivo **localmente** para obter `GRAFANA_PASSWORD`; não o inclua em screenshots ou relatórios. Login do painel: `admin`.
 
 - **Governança executiva:** http://localhost:3001/d/saude-v01
-- **Operação & SecOps:** http://localhost:3001/d/cypark-secops
+- **Infraestrutura e continuidade:** http://localhost:3001/d/cypark-infra
+- **Segurança e incidentes:** http://localhost:3001/d/cypark-secops
+- **Riscos e vulnerabilidades:** http://localhost:3001/d/cypark-riscos
+- **Governança e privacidade:** http://localhost:3001/d/cypark-governanca
 - **OpenAPI:** http://localhost:3000/openapi.json
 - **Recuperação:** http://localhost:3000/runbook
 - **Vitalidade / prontidão:** http://localhost:3000/health/live e http://localhost:3000/health/ready
@@ -225,15 +258,15 @@ Esta seção é opcional para quem vai alterar o projeto. Node/npm já são prep
 | `npm run build` | Compila TypeScript para `dist/` | Validar alterações na aplicação |
 | `npm test` | Executa testes de código e dos scripts com isolamento | Verificar alterações; não é a sessão real de uma hora |
 | `npm run test:evidence` | Testa exportação e análise offline com Python | Verificar integridade, recortes e critérios de aceite; usa fixtures sintéticas somente nos testes |
-| `npm run dashboard` | Gera `dashboards/saude.json` e `dashboards/secops.json` | Depois de editar os geradores de dashboard |
-| `npm run analysis:sprint2` | Recalcula `analysis/sprint2/analysis.json` e atualiza as duas visões | Reproduzir a análise a partir das fontes históricas, com Python 3.11+ e Node 22+, sem Docker ou nova coleta |
-| `npm run analysis:sprint3` | Consolida os registros e as evidências da Sprint 3 e gera as duas visões v1.0 | Após novas evidências ou atualização justificada de controles e ações; não gera relatório |
+| `npm run dashboard` | Gera as cinco definições em `dashboards/` e a tabela de rastreabilidade | Depois de editar os geradores de dashboard |
+| `npm run analysis:sprint2` | Recalcula `analysis/sprint2/analysis.json` e atualiza as cinco visões | Reproduzir a análise a partir das fontes históricas, com Python 3.11+ e Node 22+, sem Docker ou nova coleta |
+| `npm run analysis:sprint3` | Consolida os registros e as evidências da Sprint 3 e gera as cinco visões v1.0 | Após novas evidências ou atualização justificada de controles e ações; não gera relatório |
 | `npm run start:api` | Inicia apenas a API compilada fora do Compose | Desenvolvimento manual, com banco e variáveis preparados |
 | `npm run start:lab` | Inicia apenas gerador/verificador compilados fora do Compose | Desenvolvimento manual, com API e variáveis preparados |
 
-Os dashboards são provisionados automaticamente, com UIDs `saude-v01` (executiva) e `cypark-secops` (técnica), e são somente leitura pela interface. Ao alterar as definições, versione os geradores e os dois JSONs juntos; `npm start` mantém o laboratório e o tema configurados. Os comandos `analysis:sprint2` e `analysis:sprint3` não escrevem relatórios, imagens ou cópias TXT de fontes. A metodologia e a proveniência estão no [contrato das evidências](docs/evidencias.md#análise-histórica-da-sprint-2); a interpretação das visões está no [catálogo de indicadores](docs/indicadores.md#análise-da-sprint-2). `start:api` e `start:lab` são comandos avançados para componentes isolados; para usar o laboratório completo, execute `npm start`.
+Os dashboards são provisionados automaticamente, com os cinco UIDs listados em Acessos locais, e são somente leitura pela interface. Ao alterar as definições, versione os geradores e os cinco JSONs juntos; `npm start` mantém o laboratório e o tema configurados. Os comandos `analysis:sprint2` e `analysis:sprint3` não escrevem relatórios, imagens ou cópias TXT de fontes. A metodologia e a proveniência estão no [contrato das evidências](docs/evidencias.md#análise-histórica-da-sprint-2); a interpretação das visões está no [catálogo de indicadores](docs/indicadores.md#análise-da-sprint-2). `start:api` e `start:lab` são comandos avançados para componentes isolados; para usar o laboratório completo, execute `npm start`.
 
-O diretório `dashboards/` é montado como somente leitura. Após `npm run dashboard` escrever os dois JSONs, o provider os relê em até 30 s (`updateIntervalSeconds: 30`); atualize a página para ver a nova definição, sem recriar o Grafana. A leitura periódica evita depender dos eventos de alteração de arquivos em bind mounts Docker.
+O diretório `dashboards/` é montado como somente leitura. Após `npm run dashboard` escrever os cinco JSONs, o provider os relê em até 30 s (`updateIntervalSeconds: 30`); atualize a página para ver a nova definição, sem recriar o Grafana. A leitura periódica evita depender dos eventos de alteração de arquivos em bind mounts Docker.
 
 Alterações no Compose, nas configurações montadas do Prometheus/Loki/Alloy ou no provider do Grafana exigem recarregar os serviços: execute `npm stop` e depois `npm start`. Os volumes e históricos são preservados. Uma nova chamada de `npm start` sobre contêineres já ativos pode reutilizá-los; a verificação exige os nove jobs esperados e disponíveis, pois 100% de uma configuração antiga com sete jobs não comprova a coleta da Sprint 3.
 
@@ -260,7 +293,7 @@ Para capturar uma execução histórica específica, acrescente `--until ISO_FIM
 
 A captura não produz as falhas; `session:sprint3` executa o cenário. Os 300 segundos do observador cobrem a janela inicial e o período de disparo; o roteiro continua limitando a fase de tentativas a 120 segundos. Iniciar a captura junto à sessão e preservar `observation.json` com os horários reais.
 
-`dashboard:verify` confere os dois dashboards, consultas, CSVs analíticos, filtros, navegação e tema. Captura os modos normal e kiosk em 1366×1000 e 1920×1080, além dos detalhes para leitura das tabelas; valida períodos relativo/absoluto e ausência de dados. Os oito e nove blocos principais orientam o aceite, independentemente da quantidade de subpainéis nativos. `observation.json` separa o horário do alerta do horário da captura. Para novas capturas operacionais, o período precisa estar dentro da retenção do Prometheus; os dados já exportados continuam utilizáveis offline.
+`dashboard:verify` confere os cinco dashboards, consultas, CSVs analíticos, filtros, navegação e tema. Captura os modos normal e kiosk em 1366×768 e 1920×1080, além dos detalhes para leitura das tabelas; valida períodos relativo/absoluto e ausência de dados. Use `--alert-from ISO --alert-to ISO` para verificar um intervalo adicional com alertas observados e capturar o SOC nesse período. Os oito blocos de cada visão orientam o aceite, independentemente da quantidade de subpainéis nativos. `observation.json` separa o horário do alerta do horário da captura. Para novas capturas operacionais, o período precisa estar dentro da retenção do Prometheus; os dados já exportados continuam utilizáveis offline.
 
 Na seleção histórica para apresentação, preserve baseline, indisponibilidade, recuperação e falha isolada do probe. Para a Sprint 3, inclua eventos e alerta de login, timeline das duas execuções, riscos inerentes/residuais, controles e ações. Preserve intervalo, completude e limitações visíveis. Capture somente o dashboard, sem credenciais, console com tokens ou configuração expandida. A entrega acadêmica é um PDF estático montado externamente, com figuras, trechos e interpretações incorporados; links não substituem evidências visíveis no documento.
 

@@ -1,0 +1,13 @@
+{
+  "result": "passed",
+  "records": 100,
+  "identities": 3,
+  "targets": 9,
+  "container_metrics": 9,
+  "published_loopback_ports": [
+    "3000",
+    "3001"
+  ],
+  "cpu_limit": 6.5,
+  "memory_limit_gib": 7.75
+}

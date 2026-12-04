@@ -1,0 +1,113 @@
+{
+  "details": [
+    {
+      "name": "desktop-acesso",
+      "overflow": 0,
+      "width": 1440,
+      "title": "Acesso profissional · CyPark Clínica"
+    },
+    {
+      "name": "desktop-menu",
+      "overflow": 0,
+      "width": 1440,
+      "title": "Acesso profissional · CyPark Clínica"
+    },
+    {
+      "name": "desktop-lista",
+      "overflow": 0,
+      "width": 1440,
+      "title": "Prontuários · CyPark Clínica"
+    },
+    {
+      "name": "desktop-prontuario",
+      "overflow": 0,
+      "width": 1440,
+      "title": "Prontuário 01 · CyPark Clínica"
+    },
+    {
+      "name": "celular-acesso",
+      "overflow": 0,
+      "width": 390,
+      "title": "Acesso profissional · CyPark Clínica"
+    },
+    {
+      "name": "celular-menu",
+      "overflow": 0,
+      "width": 390,
+      "title": "Acesso profissional · CyPark Clínica"
+    },
+    {
+      "name": "celular-lista",
+      "overflow": 0,
+      "width": 390,
+      "title": "Prontuários · CyPark Clínica"
+    },
+    {
+      "name": "celular-prontuario",
+      "overflow": 0,
+      "width": 390,
+      "title": "Prontuário 01 · CyPark Clínica"
+    },
+    {
+      "name": "compacto-acesso",
+      "overflow": 0,
+      "width": 320,
+      "title": "Acesso profissional · CyPark Clínica"
+    },
+    {
+      "name": "compacto-menu",
+      "overflow": 0,
+      "width": 320,
+      "title": "Acesso profissional · CyPark Clínica"
+    },
+    {
+      "name": "compacto-lista",
+      "overflow": 0,
+      "width": 320,
+      "title": "Prontuários · CyPark Clínica"
+    },
+    {
+      "name": "compacto-prontuario",
+      "overflow": 0,
+      "width": 320,
+      "title": "Prontuário 01 · CyPark Clínica"
+    },
+    {
+      "name": "desktop-falha-prontuario",
+      "overflow": 0,
+      "width": 1440,
+      "title": "Prontuário 01 · CyPark Clínica"
+    },
+    {
+      "name": "desktop-falha-acesso",
+      "overflow": 0,
+      "width": 1440,
+      "title": "Acesso profissional · CyPark Clínica"
+    },
+    {
+      "name": "celular-falha-prontuario",
+      "overflow": 0,
+      "width": 390,
+      "title": "Prontuário 01 · CyPark Clínica"
+    },
+    {
+      "name": "celular-falha-acesso",
+      "overflow": 0,
+      "width": 390,
+      "title": "Acesso profissional · CyPark Clínica"
+    },
+    {
+      "name": "compacto-falha-prontuario",
+      "overflow": 0,
+      "width": 320,
+      "title": "Prontuário 01 · CyPark Clínica"
+    },
+    {
+      "name": "compacto-falha-acesso",
+      "overflow": 0,
+      "width": 320,
+      "title": "Acesso profissional · CyPark Clínica"
+    }
+  ],
+  "errors": []
+}

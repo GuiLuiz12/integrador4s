@@ -1,0 +1,46 @@
+{
+  "number": 2,
+  "run": "bbacc2a7-7524-45aa-8ab0-56a7e522e1dd",
+  "startedAt": "2026-12-03T22:48:58.782Z",
+  "marks": {
+    "login200": 11.212,
+    "record200": 20.462,
+    "simulation": 20.685,
+    "record503": 20.763,
+    "login503": 32.165,
+    "grafanaOpened": 43.328,
+    "fourRowsConfirmed": 43.45,
+    "finished": 67.201
+  },
+  "rows": [
+    [
+      "2026-12-03 19:49:09.971",
+      "Login",
+      "200 · Sucesso",
+      "bbacc2a7-7524-45aa-8ab0-56a7e522e1dd.e2fca178-7119-48b2-b766-1132f7fc1b31"
+    ],
+    [
+      "2026-12-03 19:49:19.216",
+      "Consulta ao prontuário",
+      "200 · Sucesso",
+      "bbacc2a7-7524-45aa-8ab0-56a7e522e1dd.3e6a4e29-4499-4e33-9006-bc6a2466e581"
+    ],
+    [
+      "2026-12-03 19:49:19.523",
+      "Consulta ao prontuário",
+      "503 · Indisponível",
+      "bbacc2a7-7524-45aa-8ab0-56a7e522e1dd.e3a50e50-97e2-44cc-8d0e-7f628916867c"
+    ],
+    [
+      "2026-12-03 19:49:30.927",
+      "Login",
+      "503 · Indisponível",
+      "bbacc2a7-7524-45aa-8ab0-56a7e522e1dd.71297a46-f331-4e32-8f2e-f8d3431c87e1"
+    ]
+  ],
+  "recovery": {
+    "login": 200,
+    "record": 200
+  },
+  "narration": "pt-BR, eSpeak NG, 155 palavras/min, Chromium headless"
+}
