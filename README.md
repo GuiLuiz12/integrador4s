@@ -1,6 +1,8 @@
 # CyPark — Governança em Cibersegurança na Saúde
 
-Projeto da **Sprint 3 — Integrar e comunicar**, com consulta autenticada, logs centralizados e cinco dashboards Grafana v1.0 de continuidade, segurança, riscos e governança. Os dados assistenciais são fictícios. O [relatório da Sprint 2](docs/relatorio-sprint2.md) reúne baseline, anomalias, vulnerabilidades, riscos, incidentes e recomendações nas dez seções do modelo de entrega.
+**[Roteiro completo da suíte e da apresentação](docs/roteiro-apresentacao.md)** · Preparar a stack, validar a entrega, apresentar os quatro cliques, confirmar a recuperação e mostrar os dados históricos.
+
+Projeto da **Sprint 3 — Integrar e comunicar**, com consulta autenticada, logs centralizados e cinco dashboards Grafana v4.1 de continuidade, segurança, riscos e governança. Os dados assistenciais são fictícios. O [relatório da Sprint 2](docs/relatorio-sprint2.md) reúne baseline, anomalias, vulnerabilidades, riscos, incidentes e recomendações nas dez seções do modelo de entrega.
 
 Sprint 1 concluída e validada em 17/09/2026. Consulte o [relatório com a DoD](docs/relatorio-sprint1.md) e as [evidências revisadas](evidence/validated/sprint1/README.md). A entrega combina a sessão de falhas de 10/09 com a validação de retomada de 17/09, sem misturar os dois períodos.
 
@@ -16,12 +18,7 @@ No menu **Apresentação**, abra a segunda janela de login e o Grafana. Autentiq
 
 ### Ensaio com manutenção do PostgreSQL
 
-1. Antes da manutenção, entre na primeira janela e abra o prontuário. Prepare a mesma conta na segunda janela.
-2. No terminal do laboratório, execute `npm run simulate:db-outage -- 45`. Isso interrompe o serviço PostgreSQL de toda a stack durante 45 segundos e o inicia novamente. O volume é preservado. A interface clínica não tem acesso ao Docker.
-3. Na sessão aberta, clique em **Atualizar prontuário**. Na segunda janela, tente entrar. Confira os quatro eventos da rodada no Grafana, em ordem temporal: login 200, consulta 200, consulta 503 e login 503.
-4. Depois da recuperação, repita o login e a consulta. Os dois 200 de recuperação aparecem na mesma rodada. O prazo de dois minutos vale para a apresentação dos primeiros quatro cliques. Para verificar a prontidão, use `npm run health`.
-
-Para repetir o aceite narrado com Chromium, prepare o navegador com `npm run browser:setup` e instale a biblioteca e a voz pt-BR do eSpeak NG conforme o roteiro da PoC. Em um terminal execute `npm run atendimento:verificar`. No segundo, aguarde a mensagem **PRONTO PARA MANUTENÇÃO** antes de iniciar a interrupção do passo 2. O verificador compara a resposta com o PostgreSQL, registra os cliques e os tempos e confere a recuperação no navegador, no Grafana e no Prometheus. As evidências ficam em uma nova pasta em `evidence/runs/`. Consulte o [resultado dos ensaios de 4 de dezembro](evidence/atendimento-integrado/2026-12-04/README.md).
+O [roteiro da apresentação](docs/roteiro-apresentacao.md) reúne o ensaio manual e o automatizado, com os comandos de cada terminal e os resultados esperados. Consulte também o [aceite de 4 de dezembro](evidence/atendimento-integrado/2026-12-04/README.md).
 
 ## PoC isolada de atendimento (versão anterior)
 
